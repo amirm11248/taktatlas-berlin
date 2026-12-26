@@ -8,6 +8,10 @@ Where would one more bus help most? Taktatlas Berlin compares 6,435 simulated Tu
 
 Open `?view=ranking` to choose a line, rank by district or search for a neighbourhood. A link such as `?view=ranking&line=169` opens that proposal. Move the departure time to see how the estimate changes, follow a sample walk to a stop and explore the affected neighbourhoods on the map. The map shows the original timetable, including school and business access. The ranking estimates access, not actual ridership. It cannot establish operating feasibility. The source retains the original single-line analysis for reproducibility.
 
+## Lizenz und Nachnutzung
+
+Der [Quellcode](LICENSE) steht unter der MIT-Lizenz. Eigene Texte, Grafiken und Visualisierungen stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) mit Namensnennung Taktatlas Berlin. Für die verwendeten [Datensätze](docs/sources.md), [Bibliotheken und Schriften](web/public/third-party.txt) gelten die jeweiligen Bedingungen der Anbieter.
+
 ## Local comparisons
 
 Choose a district to rerank every candidate by where residents live. For example, [line 101 in Steglitz-Zehlendorf](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&district=Steglitz-Zehlendorf&line=101&time=07%3A15) leads locally with 3,449 potential beneficiaries. The [full departure table](web/public/data/departures.csv) contains one row per proposal. On the method page a separate study compares access to school, transit and businesses in Mahlsdorf Nord.
