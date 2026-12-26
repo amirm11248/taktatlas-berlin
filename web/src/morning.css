@@ -1,0 +1,381 @@
+html:has(.morning),
+body:has(.morning) {
+  background: #e2f5fc;
+}
+.top:has(+ main .morning) {
+  background: var(--white);
+}
+.morning {
+  --midnight: #102436;
+  --sun: var(--yellow);
+  color: var(--midnight);
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+.film {
+  height: 365svh;
+}
+.panorama {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(#d3f0fc, #f9f8e9 85%);
+  --progress: 0;
+  --camera: 0;
+  --walk: 0;
+  --oldbus: 0;
+  --newbus: 0;
+  --morning: 0;
+}
+.frames {
+  position: absolute;
+  inset: 0 4% 52%;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+  transform: translateY(
+    calc(-0.43 * var(--head) * (1 - min(1, var(--progress) * 9)))
+  );
+}
+.caption {
+  grid-area: 1/1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.65rem, 1.8vh, 1.35rem);
+}
+.caption:not(:first-child) {
+  opacity: 0;
+}
+.morning :is(h1, h2) {
+  font-size: clamp(2.5rem, min(6vw, 9vh), 6.6rem);
+  line-height: 1.01;
+  font-weight: 805;
+  letter-spacing: -0.059em;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.morning h2 {
+  font-size: clamp(2.3rem, min(5.5vw, 7.8vh), 5.6rem);
+}
+.morning p {
+  font-size: clamp(1.05rem, min(1.55vw, 2.4vh), 1.52rem);
+  max-width: 36em;
+  text-wrap: pretty;
+  letter-spacing: -0.018em;
+}
+.morning footer,
+.morning footer > a,
+.morning footer > button,
+.morning small,
+.outcome figure a b,
+.outcome figure strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.morning footer {
+  gap: 1.7rem;
+  margin-top: 0.3rem;
+  flex-wrap: wrap;
+}
+.morning footer > a,
+.morning footer > button {
+  font-weight: 680;
+  min-height: 3.1rem;
+  text-decoration: none;
+}
+.morning footer :is(button, .full-list) {
+  background: var(--sun);
+  color: var(--on-yellow);
+  border-radius: 999rem;
+  padding: 0.8rem 1.4rem;
+  transition: transform 0.2s;
+}
+.morning footer :is(button, .full-list):hover {
+  transform: translateY(-0.18rem);
+}
+.morning footer a:not(.full-list):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.morning small {
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.panorama .skyline {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) scale(calc(1 + 0.21 * var(--camera)));
+  width: auto;
+
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  mask-image: none;
+  overflow: visible;
+}
+.panorama .skyline {
+  height: 51%;
+  bottom: calc(var(--head) * (1 - min(1, var(--progress) * 12)));
+}
+.panorama .coach,
+.panorama .drift {
+  animation: none;
+}
+.panorama .coach {
+  transform: translateX(calc(-220vw * (1 - var(--newbus))));
+}
+.panorama .scheduled {
+  transform: translateX(calc(220vw * var(--oldbus)));
+}
+.panorama .traveller {
+  transform: translateX(calc(-300px * (1 - var(--walk))));
+}
+.panorama .sunrise {
+  transform: translateY(calc(70px - var(--morning) * 96px));
+}
+.panorama :is(.drift, .outer-clouds) {
+  transform: translateX(calc(-150px * var(--morning)));
+}
+.panorama .far-city {
+  transform: translateX(calc(-47px * var(--camera)));
+}
+.panorama .houses {
+  transform: translateX(calc(-117px * var(--camera)));
+}
+.panorama .front-trees {
+  transform: translateX(calc(-259px * var(--camera)));
+}
+.film-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.3rem;
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  background: var(--sun);
+}
+.miss,
+.journey-line {
+  width: min(90%, 33rem);
+  font-variant-numeric: tabular-nums;
+}
+.miss {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 650;
+  margin-top: 1rem;
+}
+.miss time {
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+.miss i {
+  height: 0.19rem;
+  background: var(--midnight);
+  flex: 1;
+}
+.journey-line figcaption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.08rem;
+}
+.outcome {
+  background: var(--midnight);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 3rem 7%;
+  align-items: center;
+  padding: clamp(4rem, 9vw, 10rem) max(6vw, (100vw - 90rem)/2);
+}
+.outcome h2 {
+  font-size: clamp(2.5rem, 4.6vw, 5rem);
+  margin-block: 1.3rem;
+}
+.outcome small {
+  color: var(--sun);
+  justify-content: flex-start;
+  font-weight: 700;
+}
+.morning .note {
+  font-size: 1rem;
+  color: #c1d5e0;
+  margin-top: 1rem;
+}
+.outcome figure a {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.85rem 1rem;
+  margin-top: 1.7rem;
+  align-items: center;
+  font-size: 1.22rem;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.outcome figure a b {
+  background: var(--sun);
+  color: var(--on-yellow);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.42rem;
+}
+.outcome figure strong:last-of-type {
+  justify-self: end;
+}
+.outcome figure i {
+  grid-column: 1/-1;
+  background: var(--sun);
+  height: 0.68rem;
+  transform-origin: left;
+  border-radius: 1rem;
+}
+.outcome figure a:hover strong {
+  text-decoration: underline;
+}
+.outcome footer {
+  grid-column: 1/-1;
+  justify-content: flex-start;
+}
+@media (min-aspect-ratio: 24/10) {
+  .panorama .skyline {
+    height: 23vw;
+    max-height: 53%;
+  }
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .frames {
+    inset: 0 5% 43%;
+  }
+  .panorama .skyline {
+    height: min(42%, 66vw);
+    transform: translateX(-50%) scale(calc(1 + 0.1 * var(--camera)));
+  }
+  .morning h1 {
+    font-size: clamp(2.1rem, 9vw, 4.3rem);
+  }
+  .morning h2 {
+    font-size: clamp(2rem, 7.7vw, 3.8rem);
+  }
+  .morning footer {
+    gap: 0.4rem 1.15rem;
+    font-size: 0.92rem;
+  }
+  .morning footer button {
+    padding: 0.75rem 1rem;
+  }
+  .outcome {
+    display: block;
+  }
+  .outcome figure,
+  .outcome footer {
+    margin-top: 2.5rem;
+  }
+  .miss {
+    gap: 0.65rem;
+  }
+  .miss time {
+    font-size: 1.08rem;
+  }
+  .journey-line figcaption {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 520px) {
+  .panorama .skyline {
+    height: min(39%, 71vw);
+    bottom: calc(var(--head) * (1 - min(1, var(--progress) * 12)));
+    left: 48%;
+  }
+  .frames {
+    bottom: 38%;
+  }
+  .morning p {
+    font-size: 1rem;
+  }
+  .caption {
+    gap: 0.9rem;
+  }
+  .morning small {
+    font-size: 0.85rem;
+  }
+}
+.morning.still {
+  .film {
+    height: auto;
+  }
+  .panorama {
+    height: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .frames {
+    display: contents;
+  }
+  .panorama .skyline {
+    order: 2;
+    position: relative;
+    bottom: auto;
+    height: auto;
+    width: 100%;
+    max-width: 54rem;
+    align-self: center;
+    transform: none;
+    clip-path: inset(0 -220% 0 -220%);
+    left: auto;
+  }
+  .caption {
+    order: 3;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 2.3rem 5%;
+    text-align: center;
+  }
+  .opening {
+    order: 1;
+  }
+  .gap-story {
+    background: #fffaf0;
+  }
+  .solution {
+    background: #fff;
+  }
+  .morning .film-progress {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(.morning),
+  body:has(.morning) {
+    background: var(--white);
+  }
+  .morning {
+    color: var(--ink);
+  }
+  .panorama {
+    background: linear-gradient(
+      var(--white),
+      rgb(30 55 82) 52%,
+      rgb(91 94 124) 85%
+    );
+  }
+  .miss i {
+    background: currentColor;
+  }
+  .morning.still .gap-story {
+    background: var(--pale);
+  }
+  .morning.still .solution {
+    background: var(--white);
+  }
+}

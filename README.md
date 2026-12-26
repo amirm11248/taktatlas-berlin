@@ -1,0 +1,44 @@
+# Taktatlas Berlin
+
+[Interaktive Website · Interactive site](https://amirm11248.github.io/taktatlas-berlin/) · [Rangliste](https://amirm11248.github.io/taktatlas-berlin/?view=ranking) · [Daten und Methode](https://amirm11248.github.io/taktatlas-berlin/?view=method)
+
+Wo hilft ein zusätzlicher Bus am meisten? Die Berliner Rangliste und zwölf Bezirksranglisten vergleichen mögliche Abfahrten anhand der Wohnbevölkerung, die damit erstmals für mindestens eine getestete Startzeit innerhalb von 15 Minuten einsteigen könnte. Die Karte zeigt den bisherigen Fahrplan. Alle Schätzungen beruhen auf offenen Daten.
+
+Where would one more bus help most? Taktatlas Berlin compares 6,435 simulated Tuesday departures in 480 timetable gaps. The bilingual overview follows one simulated morning trip as you scroll. The separate ranking compares 92 existing bus lines by the number of residents who could newly board within 15 minutes for at least one tested morning start. One extra departure on line 256 at 06:50 leads with 4,821 potential beneficiaries.
+
+Open `?view=ranking` to choose a line, rank by district or search for a neighbourhood. A link such as `?view=ranking&line=169` opens that proposal. Move the departure time to see how the estimate changes, follow a sample walk to a stop and explore the affected neighbourhoods on the map. The map shows the original timetable, including school and business access. The ranking estimates access, not actual ridership. It cannot establish operating feasibility. The source retains the original single-line analysis for reproducibility.
+
+## Local comparisons
+
+Choose a district to rerank every candidate by where residents live. For example, [line 101 in Steglitz-Zehlendorf](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&district=Steglitz-Zehlendorf&line=101&time=07%3A15) leads locally with 3,449 potential beneficiaries. The [full departure table](web/public/data/departures.csv) contains one row per proposal. On the method page a separate study compares access to school, transit and businesses in Mahlsdorf Nord.
+
+## View the app
+
+The site runs entirely from static files. On the original Mac, double-click **Taktatlas.command** to open the built app. No account or map API is needed. The map, fonts and timetable results are local. Only the chosen language is stored in the browser.
+
+From a source download, use Node 22.23 or later, npm, make and Python 3.
+
+```sh
+cd web
+npm ci
+cd ..
+make web
+cd web
+npm run preview -- --host 127.0.0.1
+```
+
+Open the URL Vite prints. The source package includes aggregated results. This build requires no raw data. Serve the complete contents of `web/dist` over HTTP(S). Direct file opening of index.html cannot load the data. A static host must serve .mjs as JavaScript. Keep the downloadable source archive with the site.
+
+## Check the result
+
+- `python3 tests/check_data.py --public` verifies the ranking, manifest, city totals, all area/day records, scenario gains and the paired examples.
+- `make qa` after the web build starts a temporary local server, exercises the production UI with installed Chrome via Playwright and checks accessibility with axe. Screenshots go to `web/reports/`.
+- `make verify` in the analysis workspace checks the router fixtures and the raw feed as well. `make release` runs those tests, builds the app and runs browser QA.
+
+## Recompute
+
+Use Python 3.14, curl, a C++17 compiler and the locked Python packages. After installing npm dependencies run `make rebuild` in a separate clean workspace. The stages are `make pilot` (includes `make probe`), `make baseline`, `make scenarios` and `make release`. The inputs change on the publishers' servers. To reproduce this specific analysis, place the frozen files and paths directory under `data/raw/snapshot-01/` first. The original workspace retains them. The downloadable source excludes raw files, caches, personal contact data, individual business addresses and block-level traces. Never import untrusted pickle caches.
+
+The build is pinned to the study dates, input schema, population, 34 school sites and selected pilot. A later feed can have different identifiers, service dates and shapes. A changed snapshot requires a new audit, researcher review of the public copy and updated regression tests. The study configuration is a record of the fixed experiment. Changing it alone does not reconfigure the compiled router.
+
+Read [method and validation](docs/feasibility.md), [credits](docs/sources.md), [selection policy](docs/selection.md), [snapshot log](docs/audit.txt) and [code licence](LICENSE). The app contains the German and English explanation for visitors.

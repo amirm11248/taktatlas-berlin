@@ -1,0 +1,42 @@
+Mitte Heine-Viertel Ost 7:00:00 to 02B02 7:23:30
+  walk 0:23:30
+Pankow Rathaus Weißensee 7:00:00 to 03B10 7:17:36
+  314573706 156 0:04:33 Falkenberger Str./Berliner Allee (Berlin) 7:07:00 Günter-Litfin-Str. (Berlin) 7:16:00
+  walk 0:01:36
+Friedrichshain-Kreuzberg Niederbarnimstraße 7:00:00 to 02B05 7:16:56
+  315092000 21 0:02:45 Niederbarnimstr. (Berlin) 7:04:00 U Frankfurter Tor (Berlin) 7:07:00
+  315113278 M10 0:01:00 U Frankfurter Tor (Berlin) 7:10:00 Straßmannstr. (Berlin) 7:14:00
+  walk 0:02:56
+Charlottenburg-Wilmersdorf Paul-Hertz-Siedlung 7:00:00 to 04B04 7:29:41
+  314665500 M21 0:09:52 Berlin, Weltlingerbrücke 7:12:00 U Jakob-Kaiser-Platz (Berlin) 7:13:00
+  314721949 U7 0:01:51 U Jakob-Kaiser-Platz (Berlin) 7:18:00 U Bismarckstr. (Berlin) 7:24:00
+  314708336 U2 0:01:00 U Bismarckstr. (Berlin) 7:25:30 U Deutsche Oper (Berlin) 7:26:30
+  walk 0:03:11
+Spandau Gartenfelder Straße 7:00:00 to 05B01 7:10:53
+  walk 0:10:53
+Steglitz-Zehlendorf Thermometersiedlung 7:00:00 to 06B03 7:18:31
+  314589943 186 0:04:29 Celsiusstr. Süd (Berlin) 7:06:00 Ostpreußendamm/Königsberger Str. (Berlin) 7:16:00
+  walk 0:02:31
+Tempelhof-Schöneberg Frobenstraße 7:00:00 to 04B06 7:22:04
+  314597739 204 0:05:26 Goebenstr. (Berlin) 7:06:00 U Kleistpark (Berlin) 7:07:00
+  314721498 U7 0:01:57 U Kleistpark (Berlin) 7:09:00 U Berliner Str. (Berlin) 7:13:00
+  walk 0:09:04
+Neukölln Hasenheide 7:00:00 to 02B03 7:24:11
+  314723169 U8 0:03:59 U Boddinstr. (Berlin) 7:05:30 U Hermannplatz (Berlin) 7:07:00
+  314721500 U7 0:01:00 U Hermannplatz (Berlin) 7:08:00 U Mehringdamm (Berlin) 7:14:30
+  313915025 U6 0:01:00 U Mehringdamm (Berlin) 7:17:30 U Kochstr. (Checkpoint Charlie) (Berlin) 7:20:30
+  walk 0:03:41
+Treptow-Köpenick Helmholtz-Kiez 7:00:00 to 09B03 7:08:54
+  walk 0:08:54
+Lichtenberg Zingster Straße Ost 7:00:00 to 03B04 7:14:27
+  315123938 M4 0:03:55 Ahrenshooper Str. (Berlin) 7:05:00 Sulzfelder Str. (Berlin) 7:13:00
+  walk 0:01:27
+Reinickendorf Dannenwalder Weg 7:00:00 to 12B01 7:36:01
+  314665502 M21 0:02:17 Märkisches Zentrum (Berlin) 7:04:00 S+U Wittenau (Berlin) 7:09:00
+  313920258 U8 0:02:34 S+U Wittenau (Berlin) 7:16:30 U Franz-Neumann-Platz (Berlin) 7:25:30
+  walk 0:10:31
+Marzahn-Hellersdorf Springpfuhl 7:00:00 to 11B04 7:28:41
+  315091456 18 0:03:51 Boschpoler Str. (Berlin) 7:06:00 S Springpfuhl (Berlin) 7:08:00
+  314883495 S7 0:02:36 S Springpfuhl (Berlin) 7:11:18 S Nöldnerplatz (Berlin) 7:18:24
+  314606157 240 0:04:19 S Nöldnerplatz/Schlichtallee (Berlin) 7:23:00 Marktstr. (Berlin) 7:28:00
+  walk 0:00:41

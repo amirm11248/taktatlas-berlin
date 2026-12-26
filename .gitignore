@@ -1,0 +1,12 @@
+.venv/
+/data/
+web/.reference/
+web/node_modules/
+web/dist/
+web/reports/
+.DS_Store
+__pycache__/
+web/.hallmark/
+web/public/taktatlas-source.zip
+web/public/third-party.txt
+release/

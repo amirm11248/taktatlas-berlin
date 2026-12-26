@@ -1,0 +1,385 @@
+import Skyline from "./Skyline";
+import { Download } from "lucide-react";
+import { type Study, type T, num, clock, pilotResult } from "./model";
+const sources = [
+  [
+    "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+    "GTFS · CC BY",
+    "vbb-fahrplandaten-via-gtfs",
+  ],
+  [
+    "Amt für Statistik Berlin-Brandenburg / Einwohnerdichte 2025 (Umweltatlas)",
+    "CC BY 3.0 DE",
+    "einwohnerdichte-2025-umweltatlas-wfs-b2654f6b",
+  ],
+  [
+    "Amt für Statistik Berlin-Brandenburg / Lebensweltlich orientierte Räume (LOR) (01.01.2021)",
+    "CC BY 3.0 DE",
+    "lebensweltlich-orientierte-raume-lor-01-01-2021-wfs-34c86848",
+  ],
+  [
+    "Geoportal Berlin / Fußgängernetz",
+    "DL-DE Zero 2.0",
+    "fussgangernetz-wfs-f1995e5e",
+  ],
+  [
+    "Geoportal Berlin / Schulen 2026/27",
+    "DL-DE Zero 2.0",
+    "schulen-wfs-ebc64e18",
+  ],
+  ["IHK Berlin / Gewerbedaten", "CC0", "gewerbedaten-ihkberlin"],
+];
+export default function Details({
+  t,
+  de,
+  study,
+}: {
+  t: T;
+  de: boolean;
+  study: Study;
+}) {
+  const data = study.areas.Berlin;
+  const { pilot } = study;
+  const [work, board, school] = pilot.departures.map((_, i) =>
+    pilotResult(study, i, de),
+  );
+  const banner = (title: string, caption: string) => (
+    <header className="method-sky">
+      <section>
+        <h1>{title}</h1>
+        <p>{caption}</p>
+      </section>
+      <Skyline line="B" />
+    </header>
+  );
+
+  return (
+    <article className="story">
+      {banner(
+        t("So haben wir getestet", "How we tested the idea"),
+        t(
+          "Wir testen eine zusätzliche Fahrt pro Vorschlag und zählen, wie viele Menschen dadurch schneller einsteigen könnten.",
+          "We tried one extra bus at a time to see how many Berliners could catch a ride sooner.",
+        ),
+      )}
+      <section className="detail prose">
+        <ol className="process">
+          {[
+            [
+              t("Zu Hause losgehen", "Leave home"),
+              t(
+                "Wir starten morgens in verschiedenen Wohnblöcken in Berlin. Wir zählen auch die Zeit zu Fuß und an der Haltestelle.",
+                "We start in neighbourhoods across Berlin at different times in the morning. Walking and waiting both count.",
+              ),
+            ],
+            [
+              t("Eine Lücke finden", "Find a gap"),
+              t(
+                "Wir haben 480 Lücken von 16 bis 40 Minuten im Fahrplan am Dienstagmorgen gefunden und 6.435 zusätzliche Abfahrten einzeln getestet.",
+                "We found 480 gaps of 16 to 40 minutes between Tuesday morning buses. We tried 6,435 possible departures, one at a time.",
+              ),
+            ],
+            [
+              t("Einen Bus hinzufügen", "Try one extra bus"),
+              t(
+                "Schafft man es für mindestens eine Startzeit neu in 15 Minuten in Bus oder Bahn? Dann zählen wir die Bewohner des Blocks einmal pro Vorschlag.",
+                "If the extra bus lets people board within 15 minutes for at least one start time that previously failed, we count the residents of that block once.",
+              ),
+            ],
+          ].map(([label, body]) => (
+            <li key={label}>
+              <h2>{label}</h2>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+        <p>
+          {t(
+            "Alle Ergebnisse sind Schätzungen. Der zusätzliche Bus fährt nur in unserer Simulation.",
+            "These are estimates. The extra bus runs only in our simulation.",
+          )}
+        </p>
+        <section className="pilot-study">
+          <h2>
+            {t(
+              "Eine Linie, drei verschiedene Bestzeiten",
+              "One line, three different best times",
+            )}
+          </h2>
+          <p>
+            {t(
+              "Was bringt ein zusätzlicher Bus auf der Linie 395 ab S Mahlsdorf? Für Mahlsdorf Nord haben wir drei Abfahrten genauer untersucht. Welche am meisten hilft, hängt vom Ziel ab.",
+              "What would another 395 from S Mahlsdorf change? We looked closely at three departures for Mahlsdorf Nord. The best time depends on the goal.",
+            )}
+          </p>
+          <>
+            {[
+              [
+                t(
+                  "Erreichbare Gewerbeeinträge in 45 Minuten im Mittel",
+                  "Average business registrations within 45 minutes",
+                ),
+                work.workBefore,
+                work.workAfter,
+              ],
+              [
+                t(
+                  "Starts mit Einstieg in 15 Minuten",
+                  "Starts with boarding within 15 minutes",
+                ),
+                board.boardingBefore,
+                board.boardingAfter,
+              ],
+              [
+                t(
+                  "Starts mit Ankunft an einer Berufsschule bis 08:00 Uhr",
+                  "Starts reaching a vocational school by 08:00",
+                ),
+                school.schoolBefore,
+                school.schoolAfter,
+              ],
+            ].map(([label, before, after], i) => (
+              <dl key={i}>
+                <dt>
+                  <time>{clock(pilot.departures[i])}</time>
+                  {label}
+                </dt>
+                <dd>
+                  {before} → <strong>{after}</strong>
+                </dd>
+              </dl>
+            ))}
+          </>
+          <p>
+            {t(
+              "Links steht der bisherige Wert, rechts der Wert mit Zusatzfahrt. Hier zählt jede Startzeit. In der Rangliste zählt jede Person nur einmal. Die drei Bestzeiten blieben auch bei langsamerem und schnellerem Gehen, einminütigen Startabständen und am Donnerstag gleich.",
+              "Each row compares the timetable with and without the extra bus, starting with the existing service. Here we count each start, while the ranking counts each resident once. The same three times won when we varied walking speed, tested starts every minute or used Thursday’s timetable.",
+            )}
+          </p>
+          <a href="?view=map&area=10400938&metric=schools&day=tue">
+            {t(
+              "Schulwege in Mahlsdorf Nord ansehen",
+              "Explore school access in Mahlsdorf Nord",
+            )}
+          </a>
+        </section>
+        <details>
+          <summary>
+            {t("Wie entsteht die Rangliste?", "How are the lines ranked?")}
+          </summary>
+          <p>
+            {t(
+              "Wir betrachten nummerierte BVG-Buslinien am 5. Januar 2027 mit einer ersten Abfahrt zwischen 06:30 und 07:40 Uhr. Wir kopieren die frühere Fahrt mit allen Halten und testen Abfahrten in Minutenschritten mit mindestens vier Minuten Abstand zu beiden Nachbarfahrten am Start.",
+              "We looked at numbered BVG bus lines on 5 January 2027. The earlier bus had to leave between 06:30 and 07:40. We copied its stops and travel times and tried departures a minute apart, leaving at least four minutes on either side at the first stop.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Pro Linie gewinnt die Fahrt mit den meisten potenziell Begünstigten. Bei Gleichstand zählen zuerst die zusätzlichen Startmöglichkeiten nach Einwohnerzahl, dann die Nähe zur Mitte der Lücke. Kosten, verfügbare Fahrzeuge und das tatsächliche Ziel der Menschen bleiben offen.",
+              "We rank each line by its highest estimated number of residents helped. Ties within a line favour more new boarding opportunities weighted by population, then a time closer to the middle of the gap. This tells us about access in any direction. It cannot establish demand, costs or fleet availability.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            {t("Wie lesen sich die Zahlen?", "What do the numbers mean?")}
+          </summary>
+          <p>
+            {t(
+              "„70 von 100“ heißt, dass der Weg bei etwa 70 von 100 getesteten Starts gelingt. Wir zählen keine echten Fahrgäste.",
+              "“70 in 100” means the trip works for about 70 of every 100 starts we tested. We didn’t count actual passengers.",
+            )}
+          </p>
+          <h3>
+            {t(
+              "Was bedeutet der Prozentwert auf der Karte?",
+              "What does the percentage on the map mean?",
+            )}
+          </h3>
+          <p>
+            {t(
+              "Wir starten für jeden bewohnten Block 24 Mal, von 06:30 bis 08:25 im Fünf-Minuten-Takt. Ein Start zählt, wenn nach Fußweg und Wartezeit innerhalb von 15 Minuten eine Fahrt beginnt. Die Richtung spielt dabei keine Rolle. Je mehr Menschen in einem Block wohnen, desto stärker zählt sein Ergebnis.",
+              "For every residential block we test 24 departures, every five minutes from 06:30 to 08:25. A start counts if you can walk to a stop and board within 15 minutes, in any direction. Blocks with more residents carry more weight.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Jeder Balken steht für eine Startzeit. Die Farbe zeigt den Durchschnitt im Gebiet. Grau bedeutet weniger als 90 % Abdeckung oder keine Wohnbevölkerung.",
+              "Each bar shows one start time. Colour shows the neighbourhood average. Grey indicates under 90% coverage or no residents.",
+            )}
+          </p>
+          <h3>
+            {t(
+              "Wohin kommt man tatsächlich?",
+              "Which destinations are within reach?",
+            )}
+          </h3>
+          <p>
+            {t(
+              "OSZ steht für Oberstufenzentrum. Für die Schulkarte zählen wir, wie oft bei Starts vor 08:00 Uhr mindestens ein OSZ bis 08:00 Uhr erreichbar ist. Das Zusatzdiagramm zählt Schulen in 30 Minuten. Das Modell erlaubt bis zu zwei Umstiege und berücksichtigt reine Fußwege. 08:00 ist eine Testzeit, kein bestätigter Unterrichtsbeginn. Auch am Sonntag vergleichen wir nur den Fahrplan.",
+              "Berlin calls these public vocational schools Oberstufenzentren (OSZ). The school map counts how often a start before 08:00 reaches any of these schools by 08:00. The optional chart counts schools within 30 minutes. We allow two changes and include walking the entire way. 08:00 is a test deadline. Sunday measures timetable access even if a school is closed.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Wir nutzen 34 öffentliche OSZ-Hauptstandorte. Von 371.716 Gewerbeeinträgen liegen 371.700 in Berlin. Wir bündeln sie in 500-Meter-Rastern und wählen je Feld einen gemeldeten Standort nahe der Mitte. Davon sind ",
+              "We use 34 public vocational school main sites. Of 371,716 business registrations from Berlin’s Chamber of Commerce (IHK), 371,700 fall within Berlin. We group them in 500 m cells and use a registered address nearest each centre. The walking network covers ",
+            )}
+            {num(study.work, de)}
+            {t(
+              " Einträge ans Fußnetz angebunden. Einträge sagen nichts über die Zahl der Beschäftigten aus.",
+              " registrations. They do not measure jobs or vacancies.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>{t("Was bleibt offen?", "What can’t we tell?")}</summary>
+          <p>
+            {t(
+              "VBB-Sollfahrplan für den 5. und 10. Januar 2027. Verspätungen und Auslastung sind unbekannt. Wir gehen mit 1,2 m/s, höchstens zwölf Minuten je Zu- und Abgang und acht Minuten beim Umstieg. Stationswege und Mindestzeiten fließen ein. Bei Sonderregeln nehmen wir vorsichtshalber die längste Mindestzeit pro Haltepaar.",
+              "VBB schedules for 5 and 10 January 2027. Delays and crowding are unknown. Walking speed is 1.2 m/s, with up to 12 minutes at either end and eight minutes between stops. We use station pathways and the longest specified minimum per platform pair as a conservative approximation.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Ein Punkt je Wohnblock steht für alle Bewohner. Kurze direkte Verbindungen zum Fußnetz können Hindernisse übersehen. Wir schließen Wohnpunkte über 160 m vom Netz aus. Erfasst sind ",
+              "One point represents each residential block. Straight connectors to the walking network can miss barriers. Origins more than 160 m away are excluded. Coverage is ",
+            )}
+            {num(data.n, de)} / {num(data.pop, de)}.
+          </p>
+          <details>
+            <summary>
+              {t("Abdeckung je Bezirk", "Coverage by district")}
+            </summary>
+            {Object.values(study.areas)
+              .filter((a) => !a.district)
+              .map((a) => (
+                <p key={a.name}>
+                  {a.name}{" "}
+                  <strong>
+                    {num(a.n, de)} / {num(a.pop, de)}
+                  </strong>
+                </p>
+              ))}
+          </details>
+        </details>
+        <details>
+          <summary>
+            {t(
+              "Wie lassen sich die Ergebnisse prüfen?",
+              "How can I verify the results?",
+            )}
+          </summary>
+          <p>
+            {t(
+              "Wir haben sechs Datensätze mit Python, DuckDB, Shapely und PyProj verknüpft. Ein C++-Programm berechnet Fußwege und prüft Anschlüsse. Die Website nutzt React, TypeScript, Vite, MapLibre GL und Canvas.",
+              "We joined six datasets with Python, DuckDB, Shapely and PyProj. A C++ program computes walks and checks connections. The site uses React, TypeScript, Vite, MapLibre GL and Canvas.",
+            )}
+          </p>
+          <p>
+            {t(
+              "In departures.csv steht jede der 6.435 getesteten Abfahrten mit den Ergebnissen für Berlin und alle Bezirke. Wähle eine Linie und suche den höchsten Wert in deiner Spalte. So entsteht für jeden Bezirk eine eigene Rangliste. Linien ohne Zugewinn entfallen.",
+              "Each of the 6,435 rows in departures.csv gives one departure and the estimates for Berlin and all districts. Filter by line and find the maximum in your column. This gives each district its own ranking. Lines with no gain are omitted.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Wir haben die Einstiege für 358.536 Starts mit einer zweiten Berechnung abgeglichen. Der Quellcode enthält Tests, Prüfsummen und zwölf Beispielwege zum Nachprüfen. OpenAI Codex unterstützte Konzeption, Datenaufbereitung, Programmierung, Gestaltung, Texte, Übersetzung, Dokumentation und Tests. Auch Entwurf und Busillustration entstanden mit KI-Unterstützung.",
+              "We cross-checked boarding for 358,536 starts against a second calculation. The source archive includes tests, checksums and twelve sample journeys. OpenAI Codex assisted with planning, data processing, programming, design, copy, translation, documentation and tests. The design study and bus illustration also used generative AI.",
+            )}
+          </p>
+        </details>
+        <details className="files">
+          <summary>
+            {t("Daten und Quellcode herunterladen", "Download data and code")}
+          </summary>
+          <p>
+            {t(
+              "atlas.csv enthält die Gebietswerte, ranking.csv die besten Fahrten für Berlin und departures.csv alle Abfahrten je Bezirk. scenarios.csv und journeys.json dokumentieren den Vergleich für Linie 395.",
+              "Use atlas.csv for area results, ranking.csv for Berlin’s top trips and departures.csv for all departures by district. The line 395 comparison is in scenarios.csv and journeys.json.",
+            )}
+          </p>
+          <section className="downloads">
+            {[
+              "atlas.csv",
+              "ranking.csv",
+              "departures.csv",
+              "scenarios.csv",
+              "journeys.json",
+              "ranking.json",
+              "study.json",
+              "areas.geojson",
+              "manifest.json",
+            ].map((f) => (
+              <a key={f} href={"./data/" + f} download>
+                <Download size={16} />
+                {f}
+              </a>
+            ))}
+          </section>
+          <a
+            className="textlink"
+            href="https://github.com/amirm11248/taktatlas-berlin"
+          >
+            {t("Quellcode auf GitHub", "Source on GitHub")}
+          </a>
+          <a className="textlink" href="./taktatlas-source.zip" download>
+            <Download size={16} />
+            {t("Quellcode (MIT) und Anleitung", "Source code (MIT) and guide")}
+          </a>
+        </details>
+        <details>
+          <summary>
+            {t("Datenquellen und Lizenzen", "Data sources and licences")}
+          </summary>
+          <p>
+            {t(
+              "Datenabruf am 26. Dezember 2026. Die Anbieter aktualisieren ihre Daten. Der Stand der Auswertung ist im Abrufprotokoll dokumentiert.",
+              "Data retrieved on 26 December 2026. Providers update their feeds. The retrieval log identifies the snapshot used here.",
+            )}{" "}
+            <a href="./snapshot.txt" download>
+              {t(
+                "Abrufprotokoll und Direktquellen",
+                "Retrieval log and provider URLs",
+              )}{" "}
+              (TXT)
+            </a>
+          </p>
+          {sources.map(([s, l, u]) => (
+            <a
+              className="source"
+              key={u}
+              href={"https://daten.berlin.de/datensaetze/" + u}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {s}
+              <small>{l}</small>
+            </a>
+          ))}
+          <p>
+            {t(
+              "Auswertung und Kartendarstellung verändert. Eigene Inhalte",
+              "Data processed and maps adapted. Original content",
+            )}{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            .{" "}
+            <a href="https://creativecommons.org/licenses/by/3.0/de/">
+              CC BY 3.0 DE
+            </a>
+            .{" "}
+            <a href="./third-party.txt">
+              {t("Software und Schriften", "Software and fonts")}
+            </a>
+            .{" "}
+            {t(
+              "Namensnennung für eigene Inhalte",
+              "Credit for original content",
+            )}{" "}
+            Taktatlas Berlin. Build {study.id}
+          </p>
+        </details>
+      </section>
+    </article>
+  );
+}
