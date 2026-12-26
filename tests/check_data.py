@@ -48,22 +48,28 @@ with (out / "departures.csv").open() as f:
     departures = list(csv.DictReader(f))
 assert len(departures) == ranking["tested"] == 6435
 assert len({r["template_trip_id"] for r in departures}) == ranking["gaps"] == 480
-for r in departures:
-    assert sum(int(r[d]) for d in local) == int(r["Berlin"])
-for district, routes in {"Berlin":lines, **local}.items():
-    maxima = {}
+assert s["areas"]["Berlin"]["days"][0]["poor"] == 137392
+assert all(0<=int(r["limited_"+d])<=int(r[d]) for d in ["Berlin",*local] for r in departures)
+for prefix, group in [("",ranking),("limited_",ranking["limited"])]:
+    assert group["districts"].keys()==local.keys()
     for r in departures:
-        maxima[r["line"]] = max(maxima.get(r["line"],0), int(r[district]))
-    expected = sorted(((line,n) for line,n in maxima.items() if n), key=lambda x:(-x[1],x[0]))
-    assert [(r["line"],r["people"]) for r in routes] == expected
-    for route in routes:
-        assert len(route["variants"]) == (route["after"]-route["before"])//60-7
-        for i,v in enumerate(route["variants"]):
-            assert route["before"] + 240 + 60*i == v["time"]
-            assert sum(n for z,n in v["zones"]) == v["people"]
-            assert all(district=="Berlin" or s["areas"][z]["district"]==district for z,n in v["zones"])
-            assert bool(v["sample"]) == bool(v["people"])
-        assert any(v["time"]==route["time"] and v["people"]==route["people"] and v["zones"]==route["zones"] for v in route["variants"])
+        assert sum(int(r[prefix+d]) for d in local) == int(r[prefix+"Berlin"])
+    for district, routes in {"Berlin":group["routes"], **group["districts"]}.items():
+        maxima = {}
+        for r in departures:
+            maxima[r["line"]] = max(maxima.get(r["line"],0), int(r[prefix+district]))
+        expected = sorted(((line,n) for line,n in maxima.items() if n), key=lambda x:(-x[1],x[0]))
+        assert [(r["line"],r["people"]) for r in routes] == expected
+        for route in routes:
+            assert len(route["variants"]) == (route["after"]-route["before"])//60-7
+            for i,v in enumerate(route["variants"]):
+                assert route["before"] + 240 + 60*i == v["time"]
+                assert sum(n for z,n in v["zones"]) == v["people"]
+                assert all(district=="Berlin" or s["areas"][z]["district"]==district for z,n in v["zones"])
+                if prefix:
+                    assert all(n<=s["areas"][z]["days"][0]["poor"] for z,n in v["zones"])
+                assert bool(v["sample"]) == bool(v["people"])
+            assert any(v["time"]==route["time"] and v["people"]==route["people"] and v["zones"]==route["zones"] for v in route["variants"])
 print("Verified all district rankings and 6,435 city totals.")
 p = s["pilot"]
 areas = s["areas"]

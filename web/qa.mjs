@@ -78,6 +78,14 @@ async function run(width, height, locale) {
   assert.equal(new URL(p.url()).searchParams.get("view"), "ranking");
   assert.equal(await p.locator(".rank-row").count(), 6);
   assert.equal(await p.locator(".morning").count(), 0);
+  await click(".priority button:last-child");
+  assert.match(await text(".top-result"), /137[.,]392/);
+  assert.match(await p.locator(".rank-row").nth(1).innerText(), /169/);
+  assert.equal(new URL(p.url()).searchParams.get("focus"), "limited");
+  await p.locator(".tools select").selectOption("Steglitz-Zehlendorf");
+  assert.match(await text(".rank-row"), /112/);
+  if (width === 375 || width === 1440) await check("priority");
+  await click(".priority button:first-child");
   await p.locator(".tools select").selectOption("Lichtenberg");
   assert.equal(await p.locator(".tools select").inputValue(), "Lichtenberg");
   await p.locator(".tools select").selectOption("Steglitz-Zehlendorf");
@@ -167,7 +175,10 @@ async function run(width, height, locale) {
   await screenshot("home");
   if ([375, 1440].includes(width)) await check("main");
   await click(".lang button:last-child");
+  assert.match(await text(".access-gap"), /137,392/);
   await click(".days button:last-child");
+  assert.match(await text(".access-gap"), /524,801/);
+  assert.equal(await p.locator(".access-gap a").count(), 0);
   assert.equal(await text(".takeaway strong"), "93 in 100");
   await click(".days button:first-child");
   assert.equal(await text(".takeaway strong"), "98 in 100");

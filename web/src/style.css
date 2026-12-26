@@ -2430,10 +2430,7 @@ button:disabled {
   .drift {
     animation: drift 4.5s ease-out both;
   }
-  .proposal,
-  .estimate strong {
-    animation: reveal-route 0.27s ease-out;
-  }
+
   .rank-row i i {
     transform-origin: left;
     animation: grow-route 0.55s ease-out;
@@ -3180,4 +3177,49 @@ button:disabled {
 }
 .pilot-study a {
   font-weight: 650;
+}
+.priority {
+  display: inline-flex;
+  background: var(--pale);
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  margin-bottom: 1rem;
+}
+.priority button {
+  min-height: 2.75rem;
+  font-weight: 650;
+  padding: 0.55rem clamp(0.55rem, 1.35vw, 1.3rem);
+  border-radius: 0.65rem;
+  line-height: 1.22;
+}
+.priority [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.access-gap {
+  border-inline-start: 0.22rem solid var(--yellow);
+  padding-inline-start: 0.85rem;
+  margin-block: 1rem;
+}
+.access-gap a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.panel .finding .access-gap p {
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 30rem) {
+  .priority {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .priority button {
+    font-size: 0.92rem;
+  }
+}
+
+.former-rank {
+  display: block;
+  margin-top: 0.15rem;
 }

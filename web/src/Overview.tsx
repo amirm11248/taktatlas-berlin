@@ -33,6 +33,7 @@ export default function Overview({
   const lead = ranking.routes[0],
     variant = lead.variants.find((v) => v.time === lead.time)!,
     sample = variant.sample!;
+  const gaps = num(study.areas.Berlin.days[0]!.poor, de);
   const area = study.areas[lead.zones[0][0]].name;
   const leave = clock(sample.leave),
     board = clock(sample.board),
@@ -157,8 +158,8 @@ export default function Overview({
               </h1>
               <p>
                 {t(
-                  "Wir testen, wo eine zusätzliche Fahrt morgens den meisten Menschen hilft, innerhalb von 15 Minuten einzusteigen.",
-                  "We tested where an extra morning bus could help the most people catch a ride within 15 minutes of leaving home.",
+                  `Für ${gaps} Menschen reichen 15 Minuten oft nicht, um in Bus oder Bahn einzusteigen. Wir testen, wo eine zusätzliche Fahrt hilft.`,
+                  `For ${gaps} Berliners, 15 minutes often isn’t enough to catch a bus or train. We tested where one extra trip could help.`,
                 )}
               </p>
               <footer>
@@ -290,8 +291,8 @@ export default function Overview({
           </p>
           <p className="note">
             {t(
-              "Wir schätzen, wer profitieren könnte. Wie viele tatsächlich mitfahren würden, ist offen.",
-              "These are estimates of who could benefit. Actual ridership is unknown.",
+              `Bei mindestens 5 von 24 getesteten Starts verfehlen ${gaps} Menschen das 15-Minuten-Ziel. Wie viele tatsächlich mitfahren würden, ist offen.`,
+              `We estimate that ${gaps} residents miss the 15-minute window for at least 5 of 24 Tuesday starts. Actual ridership is unknown.`,
             )}
           </p>
         </section>
@@ -328,6 +329,10 @@ export default function Overview({
           <a className="full-list" href="?view=ranking">
             {t("Alle Linien vergleichen", "Compare all lines")}{" "}
             <ArrowRight size={20} />
+          </a>
+          <a href="?view=ranking&focus=limited">
+            {t("Nur häufige Lücken vergleichen", "Compare frequent gaps")}{" "}
+            <ArrowRight size={18} />
           </a>
           <a href="?view=map">
             <MapPinned size={20} />

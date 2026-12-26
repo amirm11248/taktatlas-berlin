@@ -379,3 +379,16 @@ body:has(.morning) {
     background: var(--white);
   }
 }
+
+@media (max-width: 22rem) {
+  .opening footer {
+    gap: 0.25rem 0.75rem;
+    font-size: 0.865rem;
+  }
+  .opening footer button {
+    padding-inline: 0.8rem;
+  }
+  .opening {
+    padding-top: 1.2rem;
+  }
+}

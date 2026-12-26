@@ -31,9 +31,12 @@ type Route = {
   }[];
   zones: [string, number][];
 };
-export type Ranking = {
+type Results = {
   routes: Route[];
   districts: Record<string, Route[]>;
+};
+export type Ranking = Results & {
+  limited: Results;
   gaps: number;
   tested: number;
   id: string;
@@ -45,9 +48,11 @@ function Proposal({
   de,
   rank,
   district,
+  comparison,
   departure,
   onTime,
 }: {
+  comparison?: { rank: number; time: number };
   district: string;
   departure: string;
   onTime: (value: string) => void;
@@ -86,6 +91,14 @@ function Proposal({
         </strong>
       </header>
       {district && <p className="scope">{district}</p>}
+      {comparison && (
+        <p className="scope">
+          {t(
+            `Für alle Wohnblöcke liegt diese Linie auf Platz ${comparison.rank} mit Abfahrt um ${clock(comparison.time)} Uhr.`,
+            `Across all blocks this line ranks #${comparison.rank} with a departure at ${clock(comparison.time)}.`,
+          )}
+        </p>
+      )}
       <h2>
         {r.start === r.end ? (
           t("Rundfahrt ab ", "Loop from ") + r.start
@@ -134,7 +147,12 @@ function Proposal({
             min={0}
             max={r.variants.length - 1}
             value={index}
-            aria-valuetext={clock(v.time)}
+            aria-valuetext={
+              clock(v.time) +
+              " · " +
+              num(v.people, de) +
+              t(" Menschen", " residents")
+            }
             style={{
               width: `calc(${step * (r.variants.length - 1)}% + 1.74rem)`,
               left: step * 4 + "%",
@@ -218,14 +236,14 @@ function Proposal({
   );
 }
 export default function RankingPage(props: Props & { ranking: Ranking }) {
-  const {
-    study,
-    t,
-    de,
-    ranking: { routes: city, gaps, districts: local },
-  } = props;
+  const { study, t, de, ranking } = props;
   const [query, filter] = useState("");
   const params = new URLSearchParams(location.search);
+  const [limited, setLimited] = useState(params.get("focus") === "limited");
+  const { routes: city, districts: local } = limited
+    ? ranking.limited
+    : ranking;
+  const { gaps } = ranking;
   const districts = Object.keys(local).sort((a, b) => a.localeCompare(b, "de"));
   const [district, changeDistrict] = useState(
     () => districts.find((d) => d === params.get("district")) ?? "",
@@ -235,7 +253,7 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
   const [departure, onTime] = useState(() =>
     initial ? (params.get("time") ?? "") : "",
   );
-  const scope = { district, departure, onTime };
+
   const [limit, more] = useState(
     Math.max(6, 1 + routes.findIndex((r) => r.line === initial)),
   );
@@ -264,6 +282,18 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
   );
   const current = matches.find((r) => r.line === line) ?? matches[0];
   const winner = routes[0];
+  const all = district ? ranking.districts[district] : ranking.routes;
+  const broader = all.findIndex((r) => r.line === current?.line);
+  const scope = {
+    district,
+    departure,
+    onTime,
+    comparison:
+      limited && broader >= 0
+        ? { rank: broader + 1, time: all[broader].time }
+        : undefined,
+  };
+  const residents = study.areas[district || "Berlin"].days[0]!.poor;
   function search(s: string) {
     filter(s);
     more(6);
@@ -279,6 +309,8 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
   }, []);
   useEffect(() => {
     const link = new URL(location.href);
+    if (limited) link.searchParams.set("focus", "limited");
+    else link.searchParams.delete("focus");
     if (district) link.searchParams.set("district", district);
     else link.searchParams.delete("district");
     if (departure && current?.variants.some((v) => clock(v.time) === departure))
@@ -288,7 +320,7 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
       link.searchParams.set("line", line || current!.line);
     else link.searchParams.delete("line");
     history.replaceState(null, "", link);
-  }, [line, district, departure, current]);
+  }, [line, district, departure, current, limited]);
   return (
     <article className="city-story rank-page">
       <section id="ranking">
@@ -297,24 +329,55 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
         </h1>
         <p className="rank-intro">
           {t(
-            `Wir vergleichen ${city.length} Linien. Wo könnten durch eine zusätzliche Fahrt die meisten Menschen in 15 Minuten einsteigen?`,
-            `We ranked ${city.length} lines by how many residents could newly catch a ride within 15 minutes of leaving home.`,
+            `Wo ermöglicht eine zusätzliche Fahrt am Dienstagmorgen den meisten Menschen einen Einstieg in 15 Minuten?`,
+            `Where would one extra Tuesday morning bus help the most residents board within 15 minutes of leaving home?`,
           )}
         </p>
-        <section className="top-result">
+        <section
+          className="priority"
+          role="group"
+          aria-label={t(
+            "Welche Wohnblöcke zählen?",
+            "Which blocks should count?",
+          )}
+        >
+          {[
+            t("Alle Wohnblöcke", "All residential blocks"),
+            t("Nur bei häufigen Lücken", "Frequent gaps only"),
+          ].map((label, i) => (
+            <button
+              key={i}
+              aria-pressed={limited === !!i}
+              onClick={() => {
+                if (limited !== !!i) {
+                  setLimited(!!i);
+                  search("");
+                }
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </section>
+        <section className="top-result" aria-live="polite">
           <b>
             <BusFront size={20} /> {winner.line}
           </b>
           <p className="lead">
-            {district
+            {limited
               ? t(
-                  `In ${district} liegt Linie ${winner.line} vorn. Um ${clock(winner.time)} Uhr könnten ${num(winner.people, de)} Menschen im Bezirk profitieren.`,
-                  `Line ${winner.line} leads in ${district}. An extra bus at ${clock(winner.time)} could help ${num(winner.people, de)} residents in this district.`,
+                  `In ${district || "Berlin"} scheitert der Einstieg für ${num(residents, de)} Menschen bei mindestens 5 von 24 Starts. Eine Fahrt der Linie ${winner.line} um ${clock(winner.time)} Uhr könnte ${num(winner.people, de)} von ihnen helfen.`,
+                  `In ${district || "Berlin"}, ${num(residents, de)} residents live in blocks where boarding fails for at least 5 of 24 starts. Line ${winner.line} at ${clock(winner.time)} leads for this group, reaching ${num(winner.people, de)} residents.`,
                 )
-              : t(
-                  `Linie ${winner.line} liegt vorn. Eine zusätzliche Fahrt um ${clock(winner.time)} Uhr könnte ${num(winner.people, de)} Menschen helfen. Das sind ${num(winner.people - routes[1].people, de)} mehr als bei Linie ${routes[1].line} auf Platz zwei.`,
-                  `Line ${winner.line} ranks first. One extra bus at ${clock(winner.time)} could help ${num(winner.people, de)} residents. That’s ${num(winner.people - routes[1].people, de)} more than line ${routes[1].line} in second place.`,
-                )}
+              : district
+                ? t(
+                    `In ${district} liegt Linie ${winner.line} vorn. Um ${clock(winner.time)} Uhr könnten ${num(winner.people, de)} Menschen im Bezirk profitieren.`,
+                    `Line ${winner.line} leads in ${district}. An extra bus at ${clock(winner.time)} could help ${num(winner.people, de)} residents in this district.`,
+                  )
+                : t(
+                    `Linie ${winner.line} liegt vorn. Eine zusätzliche Fahrt um ${clock(winner.time)} Uhr könnte ${num(winner.people, de)} Menschen helfen. Das sind ${num(winner.people - routes[1].people, de)} mehr als bei Linie ${routes[1].line} auf Platz zwei.`,
+                    `Line ${winner.line} ranks first. One extra bus at ${clock(winner.time)} could help ${num(winner.people, de)} residents. That’s ${num(winner.people - routes[1].people, de)} more than line ${routes[1].line} in second place.`,
+                  )}
           </p>
           <button
             onClick={() => {
@@ -347,6 +410,10 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
             {t(
               "Pro Linie zeigen wir die beste getestete Abfahrt. Da wir Startzeiten alle fünf Minuten prüfen, können die Werte sprunghaft wechseln. Dieselbe Person kann von mehreren Linien profitieren. Die Zahlen lassen sich daher nicht addieren.",
               "We show the best departure tested on each line. The estimate can change sharply because we tested leaving home every five minutes. The same people could benefit from several lines, so the numbers can’t be added together.",
+            )}{" "}
+            {t(
+              "Bei häufigen Lücken zählen nur Wohnblöcke mit mindestens fünf erfolglosen Starts im bisherigen Fahrplan. Das entspricht weniger als 80 % erfolgreichen Starts. Wir vergleichen alle Abfahrten für diese Gruppe neu.",
+              "Frequent gaps means at least five unsuccessful starts in the existing timetable, or fewer than 80% successful starts. We compare all departures again for residents of those blocks.",
             )}{" "}
             <a href="?view=method">{t("Zur Methode", "See the method")}</a>
           </p>
@@ -392,15 +459,20 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
               </select>
             </section>
             <p className="rank-hint">
-              {district
+              {limited
                 ? t(
-                    "Wir zählen nur Menschen in diesem Bezirk. Dadurch kann sich auch die beste Abfahrtszeit ändern.",
-                    "Only residents of this district count. The best departure time can change too.",
+                    "Die Liste zählt nur Menschen aus Blöcken mit häufigen Lücken. Die Plätze beziehen sich auf die beste getestete Fahrt je Linie.",
+                    "Only residents of blocks with frequent gaps count. Each line ranks by its best tested trip.",
                   )
-                : t(
-                    "Wähle eine Linie und verschiebe die Abfahrt.",
-                    "Choose a line to try a different departure.",
-                  )}
+                : district
+                  ? t(
+                      "Wir zählen nur Menschen in diesem Bezirk. Dadurch kann sich auch die beste Abfahrtszeit ändern.",
+                      "Only residents of this district count. The best departure time can change too.",
+                    )
+                  : t(
+                      "Wähle eine Linie und verschiebe die Abfahrt.",
+                      "Choose a line to try a different departure.",
+                    )}
             </p>
             <header>
               <b role="status">
@@ -420,6 +492,8 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
               {matches.slice(0, limit).map((r) => {
                 const rank = routes.indexOf(r) + 1;
                 const active = current === r;
+                const prevRank =
+                  all.findIndex((other) => other.line === r.line) + 1;
                 return (
                   <li key={r.line}>
                     <button
@@ -451,6 +525,14 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
                           <em>
                             {" "}
                             +{r.zones.length - 1} {t("weitere", "more")}
+                          </em>
+                        )}
+                        {limited && (
+                          <em className="former-rank">
+                            {t(
+                              `Platz ${prevRank} bei allen Wohnblöcken`,
+                              `#${prevRank} across all blocks`,
+                            )}
                           </em>
                         )}
                         <i aria-hidden="true">
@@ -494,7 +576,7 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
             <aside>
               <Proposal
                 {...scope}
-                key={district + current.line}
+                key={district + current.line + limited}
                 route={current}
                 rank={routes.indexOf(current) + 1}
                 {...props}
@@ -514,9 +596,13 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
           </a>
           <a
             download
-            href={district ? "./data/departures.csv" : "./data/ranking.csv"}
+            href={
+              district || limited
+                ? "./data/departures.csv"
+                : "./data/ranking.csv"
+            }
           >
-            {district
+            {district || limited
               ? t("Alle Abfahrten je Bezirk", "All departures by district")
               : t("Rangliste herunterladen", "Download ranking")}{" "}
             (CSV) <ArrowDown size={18} />

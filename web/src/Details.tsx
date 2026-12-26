@@ -169,6 +169,12 @@ export default function Details({
           </summary>
           <p>
             {t(
+              "Bei „Nur bei häufigen Lücken“ zählen wir Wohnblöcke, in denen bisher weniger als 80 % der 24 Starts gelingen. Mindestens fünf Starts scheitern dort. Diese Grenze haben wir für den Vergleich gewählt. Sie ist kein offizieller Versorgungsstandard. Ein einziger neuer Einstieg genügt weiterhin, damit der Block zählt.",
+              "Frequent gaps means boarding succeeds for fewer than 80% of 24 starts in a block. At least five starts fail. We chose this threshold for comparison. It is not an official service standard. One newly successful start still qualifies a block.",
+            )}
+          </p>
+          <p>
+            {t(
               "Wir betrachten nummerierte BVG-Buslinien am 5. Januar 2027 mit einer ersten Abfahrt zwischen 06:30 und 07:40 Uhr. Wir kopieren die frühere Fahrt mit allen Halten und testen Abfahrten in Minutenschritten mit mindestens vier Minuten Abstand zu beiden Nachbarfahrten am Start.",
               "We looked at numbered BVG bus lines on 5 January 2027. The earlier bus had to leave between 06:30 and 07:40. We copied its stops and travel times and tried departures a minute apart, leaving at least four minutes on either side at the first stop.",
             )}
@@ -278,8 +284,8 @@ export default function Details({
           </p>
           <p>
             {t(
-              "In departures.csv steht jede der 6.435 getesteten Abfahrten mit den Ergebnissen für Berlin und alle Bezirke. Wähle eine Linie und suche den höchsten Wert in deiner Spalte. So entsteht für jeden Bezirk eine eigene Rangliste. Linien ohne Zugewinn entfallen.",
-              "Each of the 6,435 rows in departures.csv gives one departure and the estimates for Berlin and all districts. Filter by line and find the maximum in your column. This gives each district its own ranking. Lines with no gain are omitted.",
+              "In departures.csv steht jede der 6.435 getesteten Abfahrten mit den Ergebnissen für Berlin und alle Bezirke. Wähle eine Linie und suche den höchsten Wert in deiner Spalte. Die Spalten mit „limited_“ zählen nur Blöcke mit häufigen Lücken. So entsteht für jeden Bezirk eine eigene Rangliste. Linien ohne Zugewinn entfallen.",
+              "Each of the 6,435 rows in departures.csv gives one departure and the estimates for Berlin and all districts. Filter by line and find the maximum in your column. Columns starting with “limited_” count only blocks with frequent gaps. This gives each district its own ranking. Lines with no gain are omitted.",
             )}
           </p>
           <p>

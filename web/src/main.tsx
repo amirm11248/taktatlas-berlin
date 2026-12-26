@@ -81,8 +81,8 @@ function App() {
             : t("Karte und Liste", "Map and list"));
   }, [de]);
   useEffect(() => {
-    fetchData("study")
-      .then(async (s: Study) => {
+    Promise.all([fetchData("study"), fetchData("ranking")])
+      .then(([s, ranking]: [Study, Ranking]) => {
         if (
           !s.areas?.Berlin ||
           !s.areas.Berlin.days?.[0] ||
@@ -102,13 +102,19 @@ function App() {
           )
         )
           throw Error();
-        const ranking: Ranking = await fetchData("ranking", s.id);
+        if (ranking.id !== s.id) throw Error("version");
         if (
           !ranking.routes?.[1] ||
+          !ranking.limited?.routes?.[1] ||
           !ranking.districts ||
+          !Object.keys(ranking.districts).every(
+            (d) => ranking.limited.districts[d]?.length,
+          ) ||
           Object.keys(ranking.districts).length !== 12 ||
           ![
             ...ranking.routes,
+            ...ranking.limited.routes,
+            ...Object.values(ranking.limited.districts).flat(),
             ...Object.values(ranking.districts).flat(),
           ].every(
             (r) =>
@@ -308,6 +314,9 @@ function Explorer({
   const city = areas.Berlin.days[day]![mapKeys[m]];
   const value = d?.[mapKeys[m]] ?? 0;
   const citywide = selected === "Berlin";
+  const district = a.district || (citywide ? "" : selected);
+  const localLink = new URLSearchParams({ view: "ranking", focus: "limited" });
+  if (district) localLink.set("district", district);
   const displayResult = (v: number) =>
     m === 2 ? num(v, de) : outOfHundred(v, de);
   const gap = Math.round(value) - Math.round(city);
@@ -578,6 +587,29 @@ function Explorer({
                             )
                           : ""}
                       </p>
+                      {m === 0 && (
+                        <section className="access-gap">
+                          <p>
+                            {d.poor === 0
+                              ? t(
+                                  "In keinem erfassten Wohnblock scheitert der Einstieg bei fünf oder mehr der 24 Starts.",
+                                  "No covered block misses boarding for five or more of the 24 starts.",
+                                )
+                              : t(
+                                  `Für ${num(d.poor, de)} Menschen in ${a.name} klappt der Einstieg bei mindestens 5 von 24 Starts nicht.`,
+                                  `For ${num(d.poor, de)} residents in ${a.name}, boarding fails for at least 5 of 24 starts.`,
+                                )}
+                          </p>
+                          {day === 0 && (
+                            <a href={"?" + localLink}>
+                              {t(
+                                `Wo hilft ein Bus in ${district || "Berlin"} bei häufigen Lücken?`,
+                                `Which bus could help with frequent gaps in ${district || "Berlin"}?`,
+                              )}
+                            </a>
+                          )}
+                        </section>
+                      )}
                       {selected === "Berlin" && (
                         <p className="reference">
                           {t(

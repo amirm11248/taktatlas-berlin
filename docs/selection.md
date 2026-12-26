@@ -13,3 +13,7 @@ The score measures potential reach in the model. It does not account for people'
 ## Original single-line pilot, retained for replication
 
 Before scenario runs, rank Tuesday BVG numeric bus patterns with consecutive matching runs 16–40 minutes apart, first departure in 06:30–07:40. Require no parallel departure of that route in the same direction at the start inside the gap. Score each gap by missed resident-starts at walkable stops between the passing times. Count each origin/start once. Select the highest score and its most affected planning area. Include every valid origin of that area. Round quarter, half and three-quarter offsets to the nearest minute. Do not select by simulated gains.
+
+## Frequent gaps
+
+The optional frequent gaps comparison applies the atlas’s existing below-80% threshold at block level. At 24 sampled starts, at least five failures qualify. We fix this group using the original Tuesday timetable and repeat every proposal, counting only gains within this group. A gain at a single start is enough. A block can still have frequent gaps after the change. The cutoff is an analytical choice, not a public service standard. In departures.csv, columns prefixed with limited_ contain these counts. In ranking.json, limited holds the corresponding citywide and district rankings. A change in position can reflect both the best time for that line and which other lines still have a positive gain.

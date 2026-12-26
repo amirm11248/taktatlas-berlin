@@ -12,6 +12,10 @@ Open `?view=ranking` to choose a line, rank by district or search for a neighbou
 
 Der [Quellcode](LICENSE) steht unter der MIT-Lizenz. Eigene Texte, Grafiken und Visualisierungen stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) mit Namensnennung Taktatlas Berlin. Für die verwendeten [Datensätze](docs/sources.md), [Bibliotheken und Schriften](web/public/third-party.txt) gelten die jeweiligen Bedingungen der Anbieter.
 
+## Frequent gaps
+
+[Compare residents with frequent gaps](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&focus=limited). In the Tuesday model, 137,392 people live in blocks where at least 5 of 24 morning starts miss the 15-minute boarding window. Repeating the ranking for this group leaves line 256 first, moves line 169 from third to second and moves line 161 from second to eighth. The 80% cutoff is an analytical choice. See the [selection method](docs/selection.md) for calculation details.
+
 ## Local comparisons
 
 Choose a district to rerank every candidate by where residents live. For example, [line 101 in Steglitz-Zehlendorf](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&district=Steglitz-Zehlendorf&line=101&time=07%3A15) leads locally with 3,449 potential beneficiaries. The [full departure table](web/public/data/departures.csv) contains one row per proposal. On the method page a separate study compares access to school, transit and businesses in Mahlsdorf Nord.
