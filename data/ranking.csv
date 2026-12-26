@@ -1,0 +1,93 @@
+rank,line,from,to,departure,potential_residents
+1,256,Siedlung Wartenberg/Straße 5,Zentralfriedhof,06:50,4821
+2,161,S Erkner Bhf/ZOB,"Schöneiche (bei Berlin), Dorfaue",06:59,4165
+3,169,U Elsterwerdaer Platz,Odernheimer Str.,07:39,4010
+4,101,Lübecker Str.,Sachtlebenstr.,07:34,3589
+5,395,S Mahlsdorf Bhf,Wodanstr.,07:26,3382
+6,358,S Blankenburg,S Blankenburg,07:46,3311
+7,398,S Mahlsdorf Bhf,U Elsterwerdaer Platz,06:54,3283
+8,165,U Märkisches Museum/Inselstr.,Müggelschlößchenweg,07:45,3277
+9,220,Hainbuchenstr.,Humboldt-Klinikum,06:52,3244
+10,125,Invalidensiedlung,U Kurt-Schumacher-Platz,07:07,3196
+11,163,S Schönefeld (bei Berlin),S Schöneweide/Sterndamm,07:53,2850
+12,166,Weisestr.,S Schöneweide/Sterndamm,07:40,2704
+13,269,Müggelschlößchenweg,U Kaulsdorf-Nord,07:44,2626
+14,112,Nahmitzer Damm,S Nikolassee,07:09,2608
+15,396,S Karlshorst,S Nöldnerplatz,07:09,2594
+16,399,S Kaulsdorf,S Kaulsdorf,07:47,2461
+17,124,"Berlin, Alt-Heiligensee","Berlin, Aubertstr.",07:25,2287
+18,108,S+U Lichtenberg Bhf,"Waldesruh, Mahlsdorfer Allee",07:45,2278
+19,147,S Ostbahnhof,U Leopoldplatz,06:41,2223
+20,271,Zittauer Str.,Zittauer Str.,06:46,2115
+21,222,Märkische Zeile,Tegelort,07:12,2012
+22,175,S Lichtenrade,S Lichtenrade,07:17,1908
+23,179,Gerlinger Str.,Forddamm,06:58,1861
+24,221,U Leopoldplatz,Märkische Zeile,06:56,1774
+25,265,S Schöneweide/Sterndamm,U Märkisches Museum,06:57,1757
+26,197,S Mahlsdorf [Treskowstr.],"Berlin, Prerower Platz",06:49,1703
+27,133,Neheimer Str.,"Berlin, Alt-Heiligensee",06:47,1661
+28,115,Mansfelder Str./Barstr.,Lissabonallee,06:44,1655
+29,353,Pölnitzweg,Campus Buch,06:49,1638
+30,171,U Hermannplatz,S Schönefeld (bei Berlin),07:44,1625
+31,191,S Marzahn,S+U Wuhletal,07:40,1582
+32,291,S Marzahn,S+U Wuhletal,07:45,1582
+33,130,"Berlin, Waldkrankenhaus",S Stresow,07:06,1543
+34,186,S Grunewald,S Lichterfelde Süd [Bus Réaumurstr.],06:45,1432
+35,194,Helene-Weigel-Platz,U Hermannplatz/Karl-Marx-Str.,06:55,1389
+36,347,Helsingforser Platz,"Berlin, Tunnelstr.",07:09,1353
+37,240,S Storkower Str.,S Ostbahnhof,06:55,1344
+38,284,S+U Rathaus Steglitz,S Lichterfelde Süd [Bus Réaumurstr.],07:24,1336
+39,139,Schlosspark-Klinik,Eschenweg,06:50,1277
+40,309,Schlosspark-Klinik,U Wilmersdorfer Str./S Charlottenburg,06:46,1265
+41,192,S Friedrichsfelde Ost,S Marzahn,07:50,1260
+42,114,S Wannsee Bhf,S Wannsee Bhf,06:48,1232
+43,118,Rathaus Zehlendorf,"Potsdam, Johannes-Kepler-Platz",06:51,1167
+44,275,S Lichtenrade,Kirchhainer Damm/Stadtgrenze,07:37,1148
+45,363,Krankenhaus Hedwigshöhe,S Grünau,06:49,1091
+46,158,Michelangelostr. [Bushafen],S Buch,07:14,1058
+47,168,Alt-Schmöckwitz,Moßkopfring,07:52,1036
+48,135,S+U Rathaus Spandau,Alt-Kladow,07:02,1015
+49,156,Stadion Buschallee/Hansastr.,Michelangelostr.,07:13,1012
+50,322,U Paracelsus-Bad/Aroser Allee,Titiseestr.,06:59,992
+51,326,S Hermsdorf,S Hermsdorf,07:00,949
+52,190,S Wuhlheide,U Elsterwerdaer Platz,07:17,908
+53,369,"Gosen, Eiche",Müggelheim/Dorf,08:09,887
+54,109,Urban Tech Republic,Hertzallee,06:37,874
+55,154,"Berlin, Aubertstr.",U Elsterwerdaer Platz,07:38,869
+56,324,"Berlin, Falkenplatz","Berlin, Alt-Heiligensee",06:58,804
+57,349,S Grunewald,S Grunewald,07:34,750
+58,246,Forsthausallee,U Friedrich-Wilhelm-Platz,07:40,728
+59,160,Hasselwerderstr.,Siriusstr./Uranusstr.,06:49,706
+60,150,Hofzeichendamm,U Osloer Str.,06:50,659
+61,250,U Franz-Neumann-Platz,Grumbkowstr.,07:25,586
+62,195,Klinikum Kaulsdorf,S Marzahn,06:58,528
+63,744,S Schönefeld (bei Berlin),Gesundheitszentrum,06:51,525
+64,283,Gutspark Marienfelde,S+U Rathaus Steglitz [Busbahnhof],07:17,504
+65,164,S Köpenick,Siriusstr./Uranusstr.,07:24,481
+66,134,Hottengrund,Wasserwerk Spandau,07:22,450
+67,107,"Schildow, Kirche",Grabbeallee/Pastor-Niemöller-Platz,07:21,437
+68,259,Malchow/Dorfstr.,Stadion Buschallee/Hansastr.,07:28,422
+69,215,S+U Heidelberger Platz [Barstr.],Elsterplatz,06:46,419
+70,893,"Berlin, Prerower Platz",S Zepernick,07:13,396
+71,131,Im Spektefeld/Schulzentrum,U Ruhleben,07:37,389
+72,285,Waldfriedhof Dahlem,S+U Rathaus Steglitz,07:50,369
+73,110,U Oskar-Helene-Heim,Hertzallee,06:50,361
+74,123,S+U Berlin Hauptbahnhof,Mäckeritzwiesen,07:10,255
+75,184,Saaleckplatz,S+U Tempelhof,07:47,212
+76,316,"Potsdam, Glienicker Brücke",S Wannsee Bhf,07:01,203
+77,136,Tongaweg,"Berlin, Galenstr.",06:49,194
+78,181,Kielingerstr.,U Walther-Schreiber-Platz,06:44,172
+79,142,U Leopoldplatz,S Ostbahnhof,06:48,169
+80,318,S Wannsee Bhf,Hahn-Meitner-Platz,07:01,160
+81,245,U Turmstr.,Hertzallee,07:34,140
+82,188,S+U Rathaus Steglitz [Busbahnhof],"Berlin, Appenzeller Str.",06:58,120
+83,334,Habichtswald,Alt-Gatow,06:50,117
+84,350,Lossebergplatz,S Karow Bhf,07:13,108
+85,277,U Alt-Mariendorf,Stadtrandsiedlung,06:56,106
+86,106,U Seestr.,Lindenhof,06:52,98
+87,294,Falkenberg,Marzahner Str.,06:50,79
+88,120,Wilhelmsruher Damm,U Leopoldplatz,06:47,40
+89,143,Brixplatz,Kottesteig,06:45,37
+90,371,U Rudow,U Rudow,06:43,30
+91,320,U Paracelsus-Bad/Aroser Allee,U Paracelsus-Bad/Aroser Allee,06:51,9
+92,365,S Baumschulenweg,S Baumschulenweg,06:40,6
