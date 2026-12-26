@@ -87,6 +87,7 @@ for _, k, h, _, x, y in scores:
                     best[scope, district][line] = (
                         key,
                         dict(
+                            trip=schedule[k][0],
                             line=line,
                             start=stops[calls[0][0]],
                             end=stops[calls[-1][0]],

@@ -178,8 +178,8 @@ export default function Overview({
                   {t("So funktioniert’s", "Scroll to see how")}{" "}
                   <ArrowDown size={18} />
                 </button>
-                <a className="jump" href="?view=ranking">
-                  {t("Zur Rangliste", "See the ranking")}{" "}
+                <a className="jump" href="?view=ranking&simulate=1">
+                  {t("Selbst testen", "Try it yourself")}{" "}
                   <ArrowRight size={18} />
                 </a>
               </footer>
@@ -329,6 +329,10 @@ export default function Overview({
           <a className="full-list" href="?view=ranking">
             {t("Alle Linien vergleichen", "Compare all lines")}{" "}
             <ArrowRight size={20} />
+          </a>
+          <a href="?view=ranking&simulate=1">
+            <MapPinned size={20} />
+            {t("Zusatzfahrt simulieren", "Simulate a bus trip")}
           </a>
           <a href="?view=ranking&focus=limited">
             {t("Nur häufige Lücken vergleichen", "Compare frequent gaps")}{" "}

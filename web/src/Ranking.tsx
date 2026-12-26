@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Search,
   Link2,
   MapPin,
+  MapPinned,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -15,7 +16,9 @@ import { clock, norm, num, type Study, type T } from "./model";
 import { Button } from "./ui";
 
 type Props = { study: Study; t: T; de: boolean };
-type Route = {
+const Simulation = lazy(() => import("./Simulation"));
+export type Route = {
+  trip: string;
   line: string;
   start: string;
   end: string;
@@ -36,11 +39,89 @@ type Results = {
   districts: Record<string, Route[]>;
 };
 export type Ranking = Results & {
+  destinations: {
+    line: string;
+    time: number;
+    boarding: number;
+    schools: number;
+    work: number;
+  }[];
   limited: Results;
   gaps: number;
   tested: number;
   id: string;
 };
+export function DepartureChart({
+  r,
+  index,
+  select,
+  t,
+  de,
+}: {
+  r: Route;
+  index: number;
+  select: (i: number) => void;
+  t: T;
+  de: boolean;
+}) {
+  const step = 6000 / (r.after - r.before);
+  const v = r.variants[index];
+  return (
+    <figure data-picture aria-label={t("Abfahrten", "Departures")}>
+      <figcaption>
+        {t("Abfahrt des zusätzlichen Busses", "Extra bus departure")}
+      </figcaption>
+      <section className="rail">
+        <time>{clock(r.before)}</time>
+        <time>{clock(r.after)}</time>
+        <section
+          aria-hidden="true"
+          className="minutes"
+          style={{ insetInline: step * 3.5 + "%" }}
+        >
+          {r.variants.map((item, i) => (
+            <i
+              key={item.time}
+              data-active={index === i}
+              style={{ height: (100 * item.people) / r.people + "%" }}
+            />
+          ))}
+        </section>
+        <output
+          style={{
+            left: (100 * (v.time - r.before)) / (r.after - r.before) + "%",
+          }}
+        >
+          {clock(v.time)}
+        </output>
+        <input
+          aria-label={t("Abfahrt ändern", "Change departure")}
+          type="range"
+          min={0}
+          max={r.variants.length - 1}
+          value={index}
+          aria-valuetext={
+            clock(v.time) +
+            " · " +
+            num(v.people, de) +
+            t(" Menschen", " residents")
+          }
+          style={{
+            width: `calc(${step * (r.variants.length - 1)}% + 1.74rem)`,
+            left: step * 4 + "%",
+          }}
+          onChange={(e) => select(+e.target.value)}
+        />
+      </section>
+      <p className="trytime">
+        {t(
+          "Jeder Balken zeigt, wie viele Menschen profitieren könnten. Verschiebe den Punkt für eine andere Minute.",
+          "Each bar shows how many residents could benefit. Move the dot to try another minute.",
+        )}
+      </p>
+    </figure>
+  );
+}
 function Proposal({
   route: r,
   study,
@@ -64,7 +145,7 @@ function Proposal({
   const index = chosen < 0 ? best : chosen;
   const [copied, setCopied] = useState("");
   const select = (i: number) => onTime(clock(r.variants[i].time));
-  const step = 6000 / (r.after - r.before);
+
   async function share() {
     const url = new URL(location.href);
     url.searchParams.set("line", r.line);
@@ -114,59 +195,7 @@ function Proposal({
           `There’s a ${(r.after - r.before) / 60}-minute gap at the first stop. What if we added a bus?`,
         )}
       </p>
-      <figure data-picture aria-label={t("Abfahrten", "Departures")}>
-        <figcaption>
-          {t("Abfahrt des zusätzlichen Busses", "Extra bus departure")}
-        </figcaption>
-        <section className="rail">
-          <time>{clock(r.before)}</time>
-          <time>{clock(r.after)}</time>
-          <section
-            aria-hidden="true"
-            className="minutes"
-            style={{ insetInline: step * 3.5 + "%" }}
-          >
-            {r.variants.map((item, i) => (
-              <i
-                key={item.time}
-                data-active={index === i}
-                style={{ height: (100 * item.people) / r.people + "%" }}
-              />
-            ))}
-          </section>
-          <output
-            style={{
-              left: (100 * (v.time - r.before)) / (r.after - r.before) + "%",
-            }}
-          >
-            {clock(v.time)}
-          </output>
-          <input
-            aria-label={t("Abfahrt ändern", "Change departure")}
-            type="range"
-            min={0}
-            max={r.variants.length - 1}
-            value={index}
-            aria-valuetext={
-              clock(v.time) +
-              " · " +
-              num(v.people, de) +
-              t(" Menschen", " residents")
-            }
-            style={{
-              width: `calc(${step * (r.variants.length - 1)}% + 1.74rem)`,
-              left: step * 4 + "%",
-            }}
-            onChange={(e) => select(+e.target.value)}
-          />
-        </section>
-        <p className="trytime">
-          {t(
-            "Jeder Balken zeigt, wie viele Menschen profitieren könnten. Verschiebe den Punkt für eine andere Minute.",
-            "Each bar shows how many residents could benefit. Move the dot to try another minute.",
-          )}
-        </p>
-      </figure>
+      <DepartureChart {...{ r, index, select, t, de }} />
       <section aria-live="polite" className="estimate">
         <strong key={index}>{num(v.people, de)}</strong>{" "}
         {t("Menschen könnten profitieren", "residents could benefit")}
@@ -190,6 +219,14 @@ function Proposal({
           </p>
         )}
       </section>
+      <a
+        className="launch-sim"
+        href={simulationLink(r.line, clock(v.time), district, !!comparison)}
+      >
+        <MapPinned size={20} />
+        {t("Vorher und nachher auf der Karte", "Compare on the map")}
+        <ArrowRight size={17} />
+      </a>
       <button className="share-time" onClick={share}>
         <Link2 size={17} />
         {copied && new URL(copied).searchParams.get("time") === clock(v.time)
@@ -234,6 +271,17 @@ function Proposal({
       )}
     </section>
   );
+}
+function simulationLink(
+  line: string,
+  time: string,
+  district: string,
+  limited: boolean,
+) {
+  const p = new URLSearchParams({ view: "ranking", simulate: "1", line, time });
+  if (district) p.set("district", district);
+  if (limited) p.set("focus", "limited");
+  return "?" + p;
 }
 export default function RankingPage(props: Props & { ranking: Ranking }) {
   const { study, t, de, ranking } = props;
@@ -321,6 +369,24 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
     else link.searchParams.delete("line");
     history.replaceState(null, "", link);
   }, [line, district, departure, current, limited]);
+  if (params.get("simulate") === "1")
+    return (
+      <Suspense
+        fallback={
+          <p className="loading">{t("Karte wird geladen…", "Loading map…")}</p>
+        }
+      >
+        <Simulation
+          {...{ study, t, de, routes, limited, district, departure, onTime }}
+          route={current}
+          destinations={ranking.destinations}
+          onPick={(id) => {
+            pick(id);
+            onTime("");
+          }}
+        />
+      </Suspense>
+    );
   return (
     <article className="city-story rank-page">
       <section id="ranking">
@@ -359,6 +425,18 @@ export default function RankingPage(props: Props & { ranking: Ranking }) {
             </button>
           ))}
         </section>
+        <a
+          className="sim-intro"
+          href={simulationLink(
+            winner.line,
+            clock(winner.time),
+            district,
+            limited,
+          )}
+        >
+          <MapPinned size={19} />
+          {t("Zusatzfahrt simulieren", "Simulate a bus trip")}
+        </a>
         <section className="top-result" aria-live="polite">
           <b>
             <BusFront size={20} /> {winner.line}

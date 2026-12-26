@@ -73,7 +73,9 @@ function App() {
     document.title =
       "Taktatlas Berlin | " +
       (ranked
-        ? t("Rangliste", "Line ranking")
+        ? prefs.has("simulate")
+          ? t("Simulation", "Simulation")
+          : t("Rangliste", "Line ranking")
         : prefs.get("view") === "method"
           ? t("Methode", "Method")
           : overview
@@ -104,6 +106,7 @@ function App() {
           throw Error();
         if (ranking.id !== s.id) throw Error("version");
         if (
+          ranking.destinations?.length !== 5 ||
           !ranking.routes?.[1] ||
           !ranking.limited?.routes?.[1] ||
           !ranking.districts ||

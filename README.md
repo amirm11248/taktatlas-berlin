@@ -12,6 +12,12 @@ Open `?view=ranking` to choose a line, rank by district or search for a neighbou
 
 Der [Quellcode](LICENSE) steht unter der MIT-Lizenz. Eigene Texte, Grafiken und Visualisierungen stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) mit Namensnennung Taktatlas Berlin. Für die verwendeten [Datensätze](docs/sources.md), [Bibliotheken und Schriften](web/public/third-party.txt) gelten die jeweiligen Bedingungen der Anbieter.
 
+## [Vorher und nachher · Interactive simulation](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&simulate=1)
+
+Compare a scheduled morning with one added departure. Change the departure minute, inspect an area and check the sensitivity of the result to walking speed and start times. The five leading citywide proposals also have a separate school and business comparison.
+
+Run `python3 src/replay.py` on Python 3.11+ to reproduce all 6,435 boarding estimates under five scenarios using the included coordinate-free network. See [validation and file formats](docs/feasibility.md#interactive-simulation-and-robustness-checks).
+
 ## Frequent gaps
 
 [Compare residents with frequent gaps](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&focus=limited). In the Tuesday model, 137,392 people live in blocks where at least 5 of 24 morning starts miss the 15-minute boarding window. Repeating the ranking for this group leaves line 256 first, moves line 169 from third to second and moves line 161 from second to eighth. The 80% cutoff is an analytical choice. See the [selection method](docs/selection.md) for calculation details.

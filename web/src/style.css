@@ -3223,3 +3223,495 @@ button:disabled {
   display: block;
   margin-top: 0.15rem;
 }
+.simulation {
+  padding: 1.65rem var(--edge) 4rem;
+}
+.simulation h1 {
+  font-size: clamp(2.2rem, 4vw, 4.35rem);
+}
+.simulation h2 {
+  font-size: clamp(1.45rem, 2.1vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+.sim-heading,
+.sim-heading button,
+.sim-heading a,
+.simulation a,
+.sim-controls label,
+.fit-route,
+.sim-route,
+.reset-time,
+.launch-sim,
+.sim-intro {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 680;
+}
+.sim-heading {
+  justify-content: space-between;
+  margin-bottom: 1.55rem;
+  font-size: 0.96rem;
+}
+.sim-heading button,
+.simulation a,
+.reset-time {
+  min-height: 2.55rem;
+  text-underline-offset: 0.24em;
+}
+.simulation a:hover,
+.reset-time:hover,
+.sim-intro:hover,
+.sim-heading button:hover {
+  text-decoration: underline;
+}
+.sim-context {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--grey);
+}
+.launch-sim,
+.sim-intro {
+  width: fit-content;
+  color: var(--on-yellow);
+  background: var(--yellow);
+  padding: 0.75rem 1rem;
+  border-radius: 0.72rem;
+  text-decoration: none;
+}
+.launch-sim {
+  margin-top: 1rem;
+}
+.sim-intro {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0 0 1rem 1rem;
+}
+.rank-page .priority {
+  vertical-align: middle;
+}
+.sim-layout,
+.sim-analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: clamp(1.35rem, 3vw, 3rem);
+}
+.sim-controls label {
+  font-size: 1.13rem;
+}
+.sim-controls select {
+  padding: 0.4rem 0.8rem;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  border-radius: 0.5rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.sim-controls h2 {
+  margin-top: 1rem;
+}
+.sim-total strong {
+  font-weight: 815;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-size: clamp(2.6rem, 4.2vw, 4.8rem);
+  color: var(--contrast);
+}
+.sim-total p {
+  font-size: 1.09rem;
+  margin-top: 0.35rem;
+}
+.best-time,
+.reset-time {
+  margin-top: 0.7rem;
+  font-size: 0.93rem;
+  color: var(--grey);
+}
+.reset-time {
+  text-decoration: underline;
+}
+.sim-visual {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sim-visual .priority {
+  align-self: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sim-geography {
+  flex: 1;
+  position: relative;
+  min-height: 23rem;
+  isolation: isolate;
+  border-radius: 1rem;
+  background: var(--pale);
+  overflow: hidden;
+}
+.sim-geography svg[role="img"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sim-geography .zone {
+  fill: var(--mist);
+  stroke: var(--white);
+}
+.study-zone {
+  fill: var(--hair);
+  stroke: var(--contrast);
+  cursor: pointer;
+}
+.study-zone[data-changed="true"] {
+  fill: color-mix(in srgb, var(--contrast) 54%, var(--mist));
+}
+.study-zone[data-active="true"][data-changed="true"] {
+  fill: var(--contrast);
+}
+.background-routes {
+  fill: none;
+  stroke: var(--grey);
+  opacity: 0.2;
+}
+.sim-water {
+  fill: color-mix(in srgb, var(--focus) 25%, var(--white));
+}
+.route-outline,
+.route-path {
+  stroke: var(--on-yellow);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.route-path {
+  stroke: var(--yellow);
+}
+.sim-stop {
+  fill: var(--light);
+  stroke: var(--on-yellow);
+}
+.zone-key {
+  cursor: pointer;
+}
+.zone-key circle {
+  fill: var(--light);
+  stroke: var(--on-yellow);
+}
+.zone-key text {
+  fill: var(--on-yellow);
+}
+.zone-key[data-active="true"] circle,
+.zone-key:hover circle {
+  fill: var(--yellow);
+}
+.fit-route,
+.sim-route {
+  position: absolute;
+  top: 0.85rem;
+  padding: 0.54rem 0.75rem;
+  line-height: 1.3;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  box-shadow: 0 0.2rem 0.7rem var(--shadow);
+}
+.fit-route {
+  right: 0.85rem;
+  background: var(--white);
+}
+.sim-route {
+  left: 0.85rem;
+  color: var(--on-yellow);
+  background: var(--yellow);
+}
+.sim-legend {
+  font-size: 0.9rem;
+  color: var(--grey);
+  padding: 0.7rem 0;
+}
+.sim-readout {
+  padding-block: 0.8rem;
+  border-top: thin solid var(--hair);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  font-size: 1.18rem;
+  overflow-wrap: anywhere;
+}
+.sim-readout strong {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+.sim-readout small {
+  grid-column: 2;
+  text-align: right;
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+.sim-analysis {
+  grid-template-columns: 1fr 1fr;
+  margin-block: 3rem;
+  padding-top: 2rem;
+  border-top: thin solid var(--hair);
+}
+.sim-analysis p,
+.sim-planning p {
+  margin-block: 1rem;
+}
+.sim-analysis a,
+.sim-planning a {
+  text-decoration: underline;
+}
+.zone-list button,
+.zone-list header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 5.25rem);
+  gap: 0.45rem;
+  width: 100%;
+  text-align: right;
+  padding: 0.8rem 0.5rem;
+  border-top: thin solid var(--hair);
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.zone-list b:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.zone-list header {
+  color: var(--grey);
+  font-size: 0.85rem;
+}
+.zone-list button:hover,
+.zone-list button[aria-pressed="true"] {
+  background: var(--mist);
+  box-shadow: inset 0.2rem 0 var(--contrast);
+}
+.tests li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.42rem;
+  padding-block: 0.45rem;
+}
+.tests i {
+  height: 0.5rem;
+  grid-column: 1/-1;
+  background: var(--contrast);
+  border-radius: 0.4rem;
+}
+.tests li:first-child i {
+  background: var(--ink);
+}
+.sim-planning {
+  background: var(--mist);
+  padding: clamp(1rem, 2.4vw, 2.2rem);
+  border-radius: 1rem;
+}
+.sim-planning p {
+  max-width: 70ch;
+}
+@media (max-width: 70rem) {
+  .sim-analysis {
+    grid-template-columns: 1fr;
+  }
+  .sim-layout {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+@media (max-width: 53.75rem) {
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+  .sim-intro {
+    margin-left: 0;
+    display: flex;
+  }
+  .sim-geography {
+    min-height: clamp(18rem, 75vw, 28rem);
+  }
+  .sim-controls {
+    padding: 1rem;
+  }
+  .sim-controls figure {
+    margin: 0.85rem 0;
+  }
+  .sim-context {
+    margin-bottom: 1rem;
+  }
+  .sim-heading {
+    margin-bottom: 0.8rem;
+    font-size: 0.88rem;
+  }
+  .simulation {
+    padding-top: 0.8rem;
+  }
+  .sim-analysis {
+    margin-block: 1.5rem;
+  }
+  .sim-heading a,
+  .sim-heading button {
+    gap: 0.22rem;
+  }
+}
+@media (max-width: 32rem) {
+  .sim-readout {
+    font-size: 1rem;
+  }
+  .sim-readout strong {
+    font-size: 1.35rem;
+  }
+  .sim-readout small {
+    grid-column: 1/-1;
+  }
+  .zone-list button,
+  .zone-list header {
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 0.92rem;
+    text-align: left;
+    padding: 0.6rem;
+  }
+  .zone-list b:first-child {
+    grid-column: 1/-1;
+  }
+  .zone-list strong,
+  .zone-list header b:last-child {
+    text-align: right;
+  }
+  .sim-visual .priority {
+    width: 100%;
+    font-size: 0.92rem;
+  }
+}
+.pin-guide {
+  stroke: var(--on-yellow);
+  fill: var(--yellow);
+}
+.zone-key rect {
+  fill: var(--light);
+  stroke: var(--on-yellow);
+}
+.zone-key[data-active="true"] rect,
+.zone-key:hover rect {
+  fill: var(--yellow);
+}
+.tests small {
+  font-size: 0.94rem;
+  color: var(--grey);
+}
+.rank-range {
+  font-weight: 620;
+}
+@media (max-width: 53.75rem) {
+  .sim-controls {
+    display: flex;
+    flex-direction: column;
+  }
+  .sim-controls figure {
+    order: 4;
+    margin-bottom: 0;
+  }
+  .sim-controls h2 {
+    margin-bottom: 1rem;
+  }
+  .sim-total {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .sim-total strong {
+    font-size: 2rem;
+  }
+  .sim-total p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+}
+.sim-walk,
+.destinations {
+  margin-block: 2.5rem;
+}
+.sim-walk ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1rem 0;
+  padding: 0;
+}
+.sim-walk li {
+  padding: 1rem 1rem 0 0;
+  border-top: 0.25rem solid var(--contrast);
+  position: relative;
+}
+.sim-walk li::before {
+  content: "";
+  position: absolute;
+  top: -0.62rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 100%;
+  border: 0.2rem solid var(--ink);
+  background: var(--white);
+}
+.sim-walk li:nth-child(2)::before {
+  background: var(--yellow);
+}
+.sim-walk time {
+  display: block;
+  font-weight: 780;
+  font-size: 1.2rem;
+}
+.destinations p {
+  max-width: 76ch;
+  margin-block: 1rem;
+}
+.destinations caption {
+  text-align: left;
+  color: var(--grey);
+  margin-bottom: 0.5rem;
+}
+.destinations table {
+  max-width: 55rem;
+}
+.destinations :is(td, th):not(:first-child) {
+  text-align: right;
+}
+.destinations th a {
+  min-height: 1.8rem;
+  flex-wrap: wrap;
+}
+.destinations th b {
+  color: var(--on-yellow);
+  background: var(--yellow);
+  padding: 0.1rem 0.42rem;
+  border-radius: 0.28rem;
+}
+.destinations > a {
+  text-decoration: underline;
+}
+@media (max-width: 40rem) {
+  .sim-walk ol {
+    display: block;
+  }
+  .sim-walk li {
+    border-left: 0.25rem solid var(--contrast);
+    border-top: 0;
+    padding: 0 0 1rem 1rem;
+  }
+  .sim-walk li::before {
+    left: -0.62rem;
+    top: 0.42rem;
+  }
+  .destinations table {
+    font-size: 0.82rem;
+  }
+  .destinations :is(td, th) {
+    padding: 0.55rem 0.18rem;
+  }
+  .destinations th a {
+    max-width: 3.25rem;
+    gap: 0.22rem;
+  }
+}

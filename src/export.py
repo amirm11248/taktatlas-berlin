@@ -251,6 +251,10 @@ export(
     },
 )
 import rank  # regenerate proposals before hashing the public files
+from freeze import build_replay
+build_replay(build)
+from check_destinations import verify as check_destinations
+check_destinations()
 export(
     "manifest.json",
     dict(

@@ -4,7 +4,7 @@ import { readFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { preview } from "vite";
 const service = await preview({ preview: { host: "127.0.0.1", port: 0 } });
-const url = service.resolvedUrls.local[0];
+const url = process.env.TAKTATLAS_TEST_URL || service.resolvedUrls.local[0];
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || "chrome",
 });
@@ -21,7 +21,7 @@ async function run(width, height, locale) {
     permissions: ["clipboard-read", "clipboard-write"],
   });
   const p = await ctx.newPage();
-  p.setDefaultTimeout(7500);
+  p.setDefaultTimeout(process.env.TAKTATLAS_TEST_URL ? 20000 : 10000);
   p.on("pageerror", (e) => errors.push(String(e)));
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
@@ -73,6 +73,36 @@ async function run(width, height, locale) {
     await p.locator(".morning:not(.still)").waitFor();
   }
   await click(".opening .jump");
+  await p.locator(".sim-readout").waitFor();
+  assert.match(await text(".sim-total strong"), /4[.,]821/);
+  assert.equal(await p.locator(".zone-key").count(), 4);
+  assert.equal(await p.locator(".tests li").count(), 5);
+  assert.equal(await p.locator(".study-zone[data-changed=true]").count(), 4);
+  assert.match(await text(".sim-readout strong"), /93[.,]95/);
+  assert.equal(await p.locator(".destinations tbody tr").count(), 5);
+  assert.match(await text(".destinations tbody tr:last-child"), /2[.,]171/);
+  assert.equal(await p.locator(".sim-walk time").count(), 3);
+  assert(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
+  await screenshot("simulation");
+  if ([375, 1440].includes(width)) await check("simulation");
+  await click(".sim-visual .priority button:first-child");
+  assert.match(await text(".sim-readout strong"), /92[.,]44/);
+  assert.equal(await p.locator(".study-zone[data-changed=true]").count(), 0);
+  await click(".zone-key:nth-last-child(2)");
+  assert.match(await text(".sim-readout b"), /Nibelungenviertel/);
+  await click(".fit-route");
+  await p.locator(".rail input").press("Home");
+  assert.match(await text(".sim-total strong"), /2[.,]495/);
+  await click(".reset-time");
+  await p.locator(".sim-controls select").selectOption("169");
+  assert.match(await text(".sim-total strong"), /4[.,]010/);
+  assert(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
+  await p.locator(".sim-controls select").selectOption("256");
+  await click(".sim-heading a");
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.locator(".rank-row").first().waitFor();
   assert.equal(new URL(p.url()).searchParams.get("view"), "ranking");
@@ -85,6 +115,11 @@ async function run(width, height, locale) {
   await p.locator(".tools select").selectOption("Steglitz-Zehlendorf");
   assert.match(await text(".rank-row"), /112/);
   if (width === 375 || width === 1440) await check("priority");
+  await click(".sim-intro");
+  await p.locator(".sim-readout").waitFor();
+  assert.equal(await p.locator(".sim-controls select").inputValue(), "112");
+  assert.equal(new URL(p.url()).searchParams.get("focus"), "limited");
+  await click(".sim-heading a");
   await click(".priority button:first-child");
   await p.locator(".tools select").selectOption("Lichtenberg");
   assert.equal(await p.locator(".tools select").inputValue(), "Lichtenberg");

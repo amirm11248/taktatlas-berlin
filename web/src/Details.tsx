@@ -295,6 +295,32 @@ export default function Details({
             )}
           </p>
         </details>
+        <details className="verification">
+          <summary>
+            {t("Wie sicher ist Platz eins?", "How reliable is first place?")}
+          </summary>
+          <p>
+            {t(
+              "Wir haben alle 6.435 Abfahrten unter fünf Annahmen neu berechnet. Vergleichen wir dieselben 92 Vorschläge aus der Berliner Rangliste, bleibt Linie 256 um 06:50 Uhr in drei Tests vorn. Bei 1,0 m/s liegt Linie 399 vorn, bei 1,4 m/s Linie 169. Die Gehgeschwindigkeit kann also die Empfehlung ändern.",
+              "We ran all 6,435 departures under five sets of assumptions. Comparing the same 92 citywide proposals, line 256 at 06:50 leads in three tests. At 1.0 m/s line 399 leads, and at 1.4 m/s line 169 leads. Walking speed can change the recommendation.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Neben dem Gehtempo variieren wir die Startzeiten. Wir testen 120 Starts im Minutentakt oder 24 Starts um 150 Sekunden versetzt. Bei häufigen Lücken bleibt die Gruppe aus dem Grundmodell fest. Für die Karte teilen wir erfolgreiche, nach Bevölkerung gewichtete Starts durch alle gewichteten Starts des jeweiligen Gebiets und der Gruppe. Die Auswahl der 480 Fahrplanlücken bleibt gleich.",
+              "Two tests change the start grid to 120 one-minute starts or 24 starts shifted by 150 seconds. The frequent-gap cohort stays fixed. Map percentages divide population-weighted successful starts by all weighted starts in the selected area and group. The same 480 timetable gaps are used throughout.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Ein zweites Rechenverfahren bestätigt alle 6.435 Ausgangswerte. SciPy bestätigt 2.838 Weglängen von 144 Wohnblöcken im selben Netz. Das prüft die Berechnung. Für eine Prüfung vor Ort fehlen Beobachtungen zu Barrieren und Fahrgastzahlen. Mit Python und dem eingefrorenen Netz im Quellcode lässt sich der Vergleich wiederholen.",
+              "A separate algorithm matched all 6,435 baseline estimates. SciPy verified 2,838 distances from 144 blocks on the same network. These are computational checks. Street barriers and passenger demand require field observations. Reproduce the comparison using Python and the frozen network in the source archive.",
+            )}
+          </p>
+          <a href="?view=ranking&simulate=1&line=256">
+            {t("Linie 256 selbst testen", "Test line 256")}
+          </a>
+        </details>
         <details className="files">
           <summary>
             {t("Daten und Quellcode herunterladen", "Download data and code")}
@@ -309,6 +335,10 @@ export default function Details({
             {[
               "atlas.csv",
               "ranking.csv",
+              "sensitivity.csv",
+              "destinations.csv",
+              "simulation.json",
+              "network.json.gz",
               "departures.csv",
               "scenarios.csv",
               "journeys.json",
