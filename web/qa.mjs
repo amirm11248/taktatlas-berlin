@@ -220,6 +220,18 @@ async function run(width, height, locale) {
   await click(".days button:first-child");
   assert.equal(await text(".takeaway strong"), "98 in 100");
   await click(".extra-map summary");
+  if (width > 860) {
+    const results = p.locator(".panel");
+    const map = p.locator(".mapbox");
+    await results.evaluate((el) => el.scrollTo(0, 0));
+    const bounds = await map.boundingBox();
+    assert.equal(bounds.y + bounds.height, height);
+    await p.mouse.move(bounds.x / 2, height / 2);
+    await p.mouse.wheel(0, height);
+    await p.waitForFunction(() => document.querySelector(".panel").scrollTop > 0);
+    assert.equal(await p.evaluate(() => window.scrollY), 0);
+    assert.deepEqual(await map.boundingBox(), bounds);
+  }
   await p.locator(".bars button").first().focus();
   await p.keyboard.press("ArrowRight");
   assert((await text(".chartlabel")).includes("06:35"));

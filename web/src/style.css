@@ -274,7 +274,7 @@ nav :is(button, a):hover:after {
   display: grid;
   grid-template-columns: clamp(378px, 32.4vw, 540px) minmax(0, 1fr);
   height: calc(100dvh - var(--head));
-  min-height: 550px;
+  grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
 }
 .panel {
@@ -2014,12 +2014,10 @@ button:disabled {
 }
 .workspace {
   grid-template-columns: clamp(25rem, 37vw, 38rem) 1fr;
-  min-height: 42rem;
-  height: auto;
 }
 .panel {
   padding: clamp(1.5rem, 3vw, 3.8rem);
-  overflow: visible;
+  overscroll-behavior-y: contain;
 }
 .panel .modes {
   position: static;
@@ -2118,10 +2116,7 @@ button:disabled {
   --borderOver: var(--white);
   --edge: var(--white);
   background: rgb(238 246 250);
-  height: max(42rem, calc(100dvh - var(--head)));
-  position: sticky;
-  top: 0;
-  align-self: start;
+  min-height: 0;
 }
 .mapbox .legend,
 .mapbox .zoom button,
