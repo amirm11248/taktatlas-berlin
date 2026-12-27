@@ -202,9 +202,11 @@ async function run(width, height, locale) {
       p.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const light = await background();
     await p.emulateMedia({ colorScheme: "dark" });
+    await p.waitForSelector('html[data-theme="dark"]');
     assert.notEqual(await background(), light);
     await check("dark map");
     await p.emulateMedia({ colorScheme: "light" });
+    await p.waitForSelector('html[data-theme="light"]');
     assert.equal(await background(), light);
   }
   await screenshot("home");
@@ -313,6 +315,16 @@ async function run(width, height, locale) {
       );
     }
   }
+  const toggle = p.locator(".theme-switch");
+  const original = width === 375 ? "dark" : "light";
+  const chosen = original === "light" ? "dark" : "light";
+  await toggle.press("Enter");
+  await p.waitForSelector('html[data-theme="' + chosen + '"]');
+  await p.reload();
+  await toggle.waitFor();
+  assert.equal(await p.locator("html").getAttribute("data-theme"), chosen);
+  await toggle.click();
+  await p.waitForSelector('html[data-theme="' + original + '"]');
   await ctx.close();
   console.log("Passed", width, height, locale);
 }

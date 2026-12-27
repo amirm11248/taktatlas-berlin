@@ -354,8 +354,8 @@ body:has(.morning) {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  html:has(.morning),
+html[data-theme="dark"] {
+  &:has(.morning),
   body:has(.morning) {
     background: var(--white);
   }

@@ -166,7 +166,6 @@ export default function Atlas(props: Input) {
       ctx = cv.getContext("2d")!;
     const style = getComputedStyle(el),
       color = (s: string) => style.getPropertyValue("--" + s).trim();
-    const scheme = matchMedia("(prefers-color-scheme: dark)");
     let teardown = () => {};
     async function setup() {
       const geo: Geo = await fetchData("map", study.id);
@@ -594,9 +593,12 @@ export default function Atlas(props: Input) {
       el.addEventListener("pointerup", end);
       el.addEventListener("pointerleave", leave);
       el.addEventListener("pointercancel", leave);
-      scheme.addEventListener("change", draw);
+      const scheme = new MutationObserver(() => draw());
+      scheme.observe(document.documentElement, {
+        attributeFilter: ["data-theme"],
+      });
       teardown = () => {
-        scheme.removeEventListener("change", draw);
+        scheme.disconnect();
         cancelAnimationFrame(frame);
         el.removeEventListener("pointerdown", start);
         el.removeEventListener("pointermove", move);

@@ -7,6 +7,8 @@ import {
   SegmentedControlItem,
 } from "@astryxdesign/core/SegmentedControl";
 import {
+  Sun,
+  Moon,
   BusFront,
   MapPin,
   Share,
@@ -63,6 +65,39 @@ function device() {
   }
 }
 const local = device().toLowerCase().startsWith("de");
+function ThemeSwitch({ t }: { t: T }) {
+  const root = document.documentElement;
+  const [dark, setDark] = useState(root.dataset.theme === "dark");
+  useEffect(() => {
+    const observer = new MutationObserver(() =>
+      setDark(root.dataset.theme === "dark"),
+    );
+    observer.observe(root, { attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, [root]);
+  const label = dark
+    ? t("Hellen Modus aktivieren", "Switch to light mode")
+    : t("Dunklen Modus aktivieren", "Switch to dark mode");
+  const Icon = dark ? Sun : Moon;
+  return (
+    <button
+      className="theme-switch"
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={() => {
+        const next = dark ? "light" : "dark";
+        root.dataset.preference = next;
+        try {
+          localStorage.setItem("takt-theme", next);
+        } catch {}
+      }}
+    >
+      <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
+    </button>
+  );
+}
+
 function App() {
   const [de, language] = useState(local),
     t: T = (a, b) => (de ? a : b);
@@ -431,18 +466,24 @@ function Explorer({
             {info}
           </a>
         </nav>
-        <section className="lang" aria-label="Sprache / Language">
-          {["DE", "EN"].map((l, i) => (
-            <button
-              key={l}
-              lang={l.toLowerCase()}
-              aria-label={i ? "EN English" : "DE Deutsch"}
-              aria-pressed={i === Number(!de)}
-              onClick={() => lang(!i)}
-            >
-              {l}
-            </button>
-          ))}
+        <section
+          className="preferences"
+          aria-label={t("Einstellungen", "Preferences")}
+        >
+          <ThemeSwitch t={t} />
+          <section className="lang" aria-label="Sprache / Language">
+            {["DE", "EN"].map((l, i) => (
+              <button
+                key={l}
+                lang={l.toLowerCase()}
+                aria-label={i ? "EN English" : "DE Deutsch"}
+                aria-pressed={i === Number(!de)}
+                onClick={() => lang(!i)}
+              >
+                {l}
+              </button>
+            ))}
+          </section>
         </section>
       </header>
       <main id="content" tabIndex={-1}>

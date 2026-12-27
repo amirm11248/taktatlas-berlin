@@ -28,7 +28,7 @@ Choose a district to rerank every candidate by where residents live. For example
 
 ## View the app
 
-The site runs entirely from static files. On the original Mac, double-click **Taktatlas.command** to open the built app. No account or map API is needed. The map, fonts and timetable results are local. Only the chosen language is stored in the browser.
+The site runs entirely from static files. On the original Mac, double-click **Taktatlas.command** to open the built app. No account or map API is needed. The map, fonts and timetable results are local. The site follows your device’s appearance until you use the sun or moon beside the language selector. Only your language and appearance choices are saved in the browser.
 
 From a source download, use Node 22.23 or later, npm, make and Python 3.
 

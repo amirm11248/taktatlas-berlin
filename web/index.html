@@ -4,16 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#ffffff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="rgb(16 22 29)"
-    />
+    <meta name="theme-color" content="white" />
+    <script>
+      // Resolve appearance before the first paint, even if storage is blocked.
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const bar = document.querySelector('meta[name="theme-color"]');
+        try {
+          const saved = localStorage.getItem("takt-theme");
+          if (saved === "dark" || saved === "light")
+            root.dataset.preference = saved;
+        } catch {}
+        function apply() {
+          const theme =
+            root.dataset.preference || (system.matches ? "dark" : "light");
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          bar.content = theme === "dark" ? "rgb(16 22 29)" : "white";
+        }
+        apply();
+        system.addEventListener("change", apply);
+        new MutationObserver(apply).observe(root, {
+          attributeFilter: ["data-preference"],
+        });
+      })();
+    </script>
     <meta
       name="description"
       content="Wo hilft ein zusätzlicher Bus in Berlin den meisten Menschen? Vergleiche Linien und erkunde deinen Kiez."
