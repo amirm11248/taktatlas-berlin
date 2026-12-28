@@ -1,3 +1,5 @@
+[Deutsch](method-v2.de.md) | **English**
+
 # Taktatlas Berlin · Four objectives
 
 The competition candidate uses the 26 December 2026 frozen inputs and Europe/Berlin local time. It compares scheduled morning service on Tuesday 5 and Thursday 7 January 2027, both after the Berlin Christmas school break. The atlas retains the legacy five-minute Tuesday and Sunday study. [Berlin school calendar](https://www.berlin.de/tourismus/infos/1887651-1721039-feiertage-schulferien.html)

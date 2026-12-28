@@ -1,3 +1,5 @@
+[Deutsch](data-dictionary.de.md) | **English**
+
 # Data contract
 
 The schema-2 artifacts live at `web/public/v2/`. Text files are UTF-8. CSV headers are the field names below. Files with .gz use gzip. Times are integer seconds after local midnight in Europe/Berlin, service dates YYYYMMDD, distances in whole millimetres in the replay. The legacy atlas, map and pilot remain in `web/public/data/` under legacy ID `5a9841750d9d38`. All geographic GeoJSON uses WGS84 longitude then latitude.

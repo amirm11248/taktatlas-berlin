@@ -1,3 +1,5 @@
+[Deutsch](validation.de.md) | **English**
+
 # Local verification
 
 The frozen inputs and route model were checked on 27 December 2026 on Darwin arm64 with 8 GiB RAM. See the [baseline log](../evidence/base.log) for exact starting versions, checksums and test timings.
@@ -14,7 +16,7 @@ The frozen inputs and route model were checked on 27 December 2026 on Darwin arm
 | First-party destination reroutes | Four objective leaders tested citywide on the five-minute grid. The Access leader also tested every minute. All before/after destination sums are additive. [Reroute evidence](../evidence/destinations.log) |
 | Browser | Production Chromium suite at 320, 375, 768, 1024, 1280 and 1440 widths with axe, keyboard, dark and light, motion variants and stale-data tests. Independent benchmark exercises the Pages path, sharing, navigation, touch emulation and 200% zoom. [Browser benchmark](../evidence/performance.log) |
 
-These checks use the same frozen public VBB timetable. They independently verify arithmetic, routing and that source's timetables. They do not measure planner agreement on independent feeds, personal mobility, physical barriers or operational feasibility. No field visits, screen-reader audit or actual iOS device test were performed. The field observation step was declined. Remote GitHub CI and live verification for this candidate require an approved publication.
+These checks use the same frozen public VBB timetable. They independently verify arithmetic, routing and that source's timetables. They do not measure planner agreement on independent feeds, personal mobility, physical barriers or operational feasibility. No field visits, screen-reader audit or actual iOS device test were performed. The field observation step was declined. At the time of this local audit, remote CI and live checks were still pending.
 
 The input manifest records the date of retrieval. The original process did not log exact UTC retrieval timestamps. The raw archive includes input records whose redistribution is unnecessary. Public reproducibility covers all boarding metrics through anonymised links and weights. The exact raw files are required for rebuilding geometry and destinations.
 

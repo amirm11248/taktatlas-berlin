@@ -1,10 +1,10 @@
+**Deutsch** | [English](README.en.md)
+
 # Taktatlas Berlin
 
 **Wo hilft ein zusätzlicher Bus am meisten?** In Berlin hängt die Antwort davon ab, ob möglichst viele Menschen profitieren sollen oder ob vor allem dort mehr Einstiegszeit entstehen soll, wo heute häufig eine Verbindung fehlt. Taktatlas zeigt, welche Fahrten sich für eine genauere betriebliche Prüfung anbieten.
 
 **[Taktatlas öffnen](https://amirm11248.github.io/taktatlas-berlin/)** · [Rangliste nach Reichweite](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach) · [Karte](https://amirm11248.github.io/taktatlas-berlin/?view=map)
-
-*English* · Where would one extra bus trip help most? Compare potential improvements in morning transit access across Berlin’s twelve districts. [English overview](docs/submission/Short_description_EN.md) · [Methods and results](docs/method-v2.md) · [Validation](docs/validation.md)
 
 ![Startseite mit der Berliner Stadtsilhouette, Bus 256 und dem Untersuchungszeitraum von 06:30 bis 08:30 Uhr](docs/screenshots/start.webp)
 
@@ -21,7 +21,7 @@ Die **256 um 07:31 Uhr Richtung Zentralfriedhof** eröffnet in Wohnblöcken mit 
 | Einstiegszeit in Blöcken mit häufigen Lücken verbessern | 395 um 07:29 Uhr |
 | Pro planmäßiger Fahrminute am meisten Einstiegszeit gewinnen | 353 um 06:48 Uhr |
 
-Die späte 395 bringt insgesamt mehr Einstiegszeit als die 256. Wer bis 08:00 Uhr an einer Berufsschule sein muss, profitiert in den getesteten Fällen aber nur von der früheren der beiden Fahrten. [Vergleich der Ziele und Schulwege](docs/method-v2.md)
+Die späte 395 bringt insgesamt mehr Einstiegszeit als die 256. Wer bis 08:00 Uhr an einer Berufsschule sein muss, profitiert in den getesteten Fällen aber nur von der früheren der beiden Fahrten. [Vergleich der Ziele und Schulwege](docs/method-v2.de.md)
 
 ![Berliner Rangliste nach Reichweite mit der Linie 256 an erster Stelle und den Ergebnissen für benachbarte Abfahrtsminuten](docs/screenshots/rangliste.webp)
 
@@ -35,7 +35,7 @@ Die späte 395 bringt insgesamt mehr Einstiegszeit als die 256. Wer bis 08:00 Uh
 
 ![Dieselbe Strecke mit der Zusatzfahrt um 07:31 Uhr und den betroffenen Planungsräumen](docs/screenshots/zusatzfahrt.webp)
 
-[Alle vier Ziele](docs/screenshots/ziele.webp) · [Beispiel Pankow](docs/screenshots/pankow.webp) · [Mobile Ansicht](docs/screenshots/mobil.webp) · [Fünf-Minuten-Demo](docs/submission/5-minute_demo_script_DE.md)
+[Alle vier Ziele](docs/screenshots/ziele.webp) · [Beispiel Pankow](docs/screenshots/pankow.webp) · [Mobile Ansicht](docs/screenshots/mobil.webp) · [Anleitung](docs/guide.de.md) · [Fünf-Minuten-Demo](docs/submission/5-minute_demo_script_DE.md)
 
 ## Wie die Rechnung funktioniert
 
@@ -43,7 +43,7 @@ Für jeden Wohnblock ermittelt das Modell, wann man zwischen 06:30 und 08:30 Uhr
 
 Bei 16 bis 40 Minuten Abstand zwischen vergleichbaren Fahrten kopiert das Modell die frühere Fahrt und verschiebt sie minutenweise. Zu beiden Fahrten bleiben mindestens vier Minuten Abstand. Nur neu abgedeckte Startzeiten zählen. Für die gesamte Einstiegszeit gewichtet das Modell jede gewonnene Sekunde mit der Bevölkerung des Blocks. Als häufig gelten Lücken dort, wo der Einstieg zuvor bei weniger als 80 Prozent der Startzeiten gelang.
 
-[Rechenregeln und Sensitivitätsanalysen](docs/method-v2.md) · [Datenfelder und Einheiten](docs/data-dictionary.md) · [Methodenbeschreibung auf Deutsch](docs/submission/Methodenbeschreibung_DE.md)
+[Rechenregeln und Sensitivitätsanalysen](docs/method-v2.de.md) · [Datenfelder und Einheiten](docs/data-dictionary.de.md) · [Methodenbeschreibung zum Wettbewerb](docs/submission/Methodenbeschreibung_DE.md)
 
 ## Offene Daten
 
@@ -53,13 +53,13 @@ Bei 16 bis 40 Minuten Abstand zwischen vergleichbaren Fahrten kopiert das Modell
 | Einwohnerdichte 2025 und lebensweltlich orientierte Räume (LOR) | Bevölkerung der Wohnblöcke und räumliche Zuordnung |
 | Schulstandorte und Gewerbedaten | Zielanalysen und Kontext im Atlas |
 
-[Sechs Quellen mit Lizenzen und Urhebern](docs/sources.md) · [Quellenverzeichnis der Wettbewerbsfassung](web/public/v2/sources.json) · [Datenfeedback](docs/submission/Datenfeedback_DE.md)
+[Sechs Quellen mit Lizenzen und Urhebern](docs/sources.de.md) · [Quellenverzeichnis der Wettbewerbsfassung](web/public/v2/sources.json) · [Datenfeedback](docs/submission/Datenfeedback_DE.md)
 
 ## Prüfung und Reproduzierbarkeit
 
 Der [geprüfte Tag](https://github.com/amirm11248/taktatlas-berlin/tree/competition-audited-faa0979cc8e0f652) gehört zum [Manifest faa0979cc8e0f652](web/public/v2/manifest.json). Die [erste Studie](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&legacy=1) verglich 6.435 Varianten am Dienstag. Dort führte die 256 um 06:50 Uhr mit 4.821 Menschen. Der frühere Atlas mit Dienstag und Sonntag bleibt erhalten. Die Wettbewerbsfassung erweitert die Auswahl und wertet Startzeiten kontinuierlich aus.
 
-Nach der Installation im Projektverzeichnis ausführen.
+Nach der [Installation](#lokal-starten) im Projektverzeichnis ausführen.
 
 | Befehl | Was geprüft wird |
 | --- | --- |
@@ -70,7 +70,7 @@ Nach der Installation im Projektverzeichnis ausführen.
 
 **Vollständiger Neuaufbau der Wettbewerbsrechnung** erfordert zusätzlich Python 3.14 und die ursprünglichen Rohdaten unter `data/raw/snapshot-01/`. Die Dateien müssen zum [Eingabemanifest](config/snapshot.json) passen. `make rebuild` installiert die Python-Abhängigkeiten in einer virtuellen Umgebung, prüft die Eingaben und vergleicht die neu berechneten Ausgaben mit den Referenzwerten. Die Rohdaten sind im Repository nicht enthalten. Ein aktueller Download kann andere Fahrpläne enthalten.
 
-[Validierung](docs/validation.md) · [Prüfprotokoll des Neuaufbaus](evidence/final-rebuild-audit.log) · [Freigabecheckliste](docs/release-checklist.md) · [Version und Prüfsummen](release/RELEASE-faa0979cc8e0f652.md)
+[Validierung](docs/validation.de.md) · [Prüfprotokoll des Neuaufbaus](evidence/final-rebuild-audit.log) · [Freigabecheckliste (Englisch)](docs/release-checklist.md) · [Version und Prüfsummen](release/RELEASE-faa0979cc8e0f652.md)
 
 ## Grenzen der Aussage
 
@@ -99,6 +99,6 @@ Die von Vite ausgegebene Adresse öffnen. Die statische Website liegt in `web/di
 
 ## Lizenzen und KI-Einsatz
 
-Der [Quellcode](LICENSE) steht unter der MIT-Lizenz. Eigene Texte, Grafiken und Visualisierungen stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) mit Namensnennung **Taktatlas Berlin**. Für [Daten](docs/sources.md), [Bibliotheken und Schriften](web/public/third-party.txt) gelten die jeweiligen Bedingungen der Anbieter.
+Der [Quellcode](LICENSE) steht unter der MIT-Lizenz. Eigene Texte, Grafiken und Visualisierungen stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) mit Namensnennung **Taktatlas Berlin**. Für [Daten](docs/sources.de.md), [Bibliotheken und Schriften](web/public/third-party.txt) gelten die jeweiligen Bedingungen der Anbieter.
 
 OpenAI Codex unterstützte die Entwicklung und Prüfung des Modells und der Web-App sowie die Arbeit an Dokumentation und Wettbewerbsunterlagen. Die Bildschirmaufnahmen stammen aus der geprüften Anwendung.

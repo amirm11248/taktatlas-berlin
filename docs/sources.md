@@ -1,3 +1,5 @@
+[Deutsch](sources.de.md) | **English**
+
 # Data and reuse
 
 Downloaded 26 December 2026 in Berlin. The figures, simplified outlines, derived walking links and modelled journeys are transformations. The publishers do not endorse the results.
