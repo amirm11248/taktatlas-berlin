@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "pop": 3913505,
+  "valid": 3897829,
+  "snapMetres": [
+    41.716772864185145,
+    86.61955504634314,
+    160.2607422640825,
+    2018.1281432541389
+  ],
+  "excludedBlocks": 153,
+  "schoolCodes": 34,
+  "schoolMaxMetres": 86.28422637883659,
+  "retainedRegistrations": 370846,
+  "cells": 2805,
+  "excludedCells": 62,
+  "weakComponents": 18172,
+  "oneWay": 128481,
+  "wfs": {
+    "a_lor_plr_2021": 542,
+    "a_verbindungspunkte": 152704,
+    "b_strassenelemente": 209194,
+    "schulen": 929,
+    "ua_einwohnerdichte_2025": 26613
+  },
+  "wfsReported": {
+    "a_verbindungspunkte": 152704,
+    "b_strassenelemente": 209194,
+    "schulen": 929,
+    "ua_einwohnerdichte_2025": 26613
+  },
+  "platformsAtSharedPoints": 78,
+  "noCoordinates": 0,
+  "active": {
+    "20270105": 69095,
+    "20270110": 38232,
+    "20270107": 69193
+  },
+  "transferTypes": {
+    "2": 48512,
+    "1": 3898
+  },
+  "specificTransfers": 7743,
+  "blockIds": 31151,
+  "shapeWarnings": {
+    "20270105": 45,
+    "20270107": 45
+  },
+  "frequencyRows": 0
+}

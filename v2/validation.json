@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "serviceDates": [
+    "20270105",
+    "20270107"
+  ],
+  "platformCases": 36,
+  "thresholdFlips": 0,
+  "schoolCases": 36,
+  "comparable": 36,
+  "medianSeconds": 0.0,
+  "within480": 36,
+  "sameSource": true,
+  "fieldVerified": false,
+  "independentExternalFeed": false
+}
