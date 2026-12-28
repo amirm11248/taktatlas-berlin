@@ -4,7 +4,7 @@
 
 **Where would one extra bus help most?** The answer depends on whether Berlin wants to reach as many people as possible or improve access where gaps in service are frequent. Taktatlas helps planners identify trips worth examining for operational feasibility.
 
-**[Open Taktatlas](https://amirm11248.github.io/taktatlas-berlin/)** · [Rank by reach](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach) · [Map](https://amirm11248.github.io/taktatlas-berlin/?view=map)
+**[Open Taktatlas](https://amirm11248.github.io/taktatlas-berlin/)** · **[90-second walkthrough](docs/guide.en.md)** · [Rank by reach](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach) · [Map](https://amirm11248.github.io/taktatlas-berlin/?view=map)
 
 ![Overview showing the Berlin skyline, bus 256 and the study period from 06:30 to 08:30](docs/screenshots/en/start.webp)
 
@@ -35,7 +35,7 @@ The later 395 creates more boarding time overall than the 256. Of these two trip
 
 ![The same route with the extra 07:31 trip and affected planning areas](docs/screenshots/en/zusatzfahrt.webp)
 
-[All four objectives](docs/screenshots/en/ziele.webp) · [Pankow example](docs/screenshots/en/pankow.webp) · [Mobile view](docs/screenshots/en/mobil.webp) · [User guide](docs/guide.en.md) · [Five-minute demo in German](docs/submission/5-minute_demo_script_DE.md)
+[All four objectives](docs/screenshots/en/ziele.webp) · [Pankow example](docs/screenshots/en/pankow.webp) · [Mobile view](docs/screenshots/en/mobil.webp)
 
 ## How the model works
 

@@ -4,7 +4,7 @@
 
 **Wo hilft ein zusätzlicher Bus am meisten?** In Berlin hängt die Antwort davon ab, ob möglichst viele Menschen profitieren sollen oder ob vor allem dort mehr Einstiegszeit entstehen soll, wo heute häufig eine Verbindung fehlt. Taktatlas zeigt, welche Fahrten sich für eine genauere betriebliche Prüfung anbieten.
 
-**[Taktatlas öffnen](https://amirm11248.github.io/taktatlas-berlin/)** · [Rangliste nach Reichweite](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach) · [Karte](https://amirm11248.github.io/taktatlas-berlin/?view=map)
+**[Taktatlas öffnen](https://amirm11248.github.io/taktatlas-berlin/)** · **[Rundgang in 90 Sekunden](docs/guide.de.md)** · [Rangliste nach Reichweite](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach) · [Karte](https://amirm11248.github.io/taktatlas-berlin/?view=map)
 
 ![Startseite mit der Berliner Stadtsilhouette, Bus 256 und dem Untersuchungszeitraum von 06:30 bis 08:30 Uhr](docs/screenshots/start.webp)
 
@@ -35,7 +35,7 @@ Die späte 395 bringt insgesamt mehr Einstiegszeit als die 256. Wer bis 08:00 Uh
 
 ![Dieselbe Strecke mit der Zusatzfahrt um 07:31 Uhr und den betroffenen Planungsräumen](docs/screenshots/zusatzfahrt.webp)
 
-[Alle vier Ziele](docs/screenshots/ziele.webp) · [Beispiel Pankow](docs/screenshots/pankow.webp) · [Mobile Ansicht](docs/screenshots/mobil.webp) · [Anleitung](docs/guide.de.md) · [Fünf-Minuten-Demo](docs/submission/5-minute_demo_script_DE.md)
+[Alle vier Ziele](docs/screenshots/ziele.webp) · [Beispiel Pankow](docs/screenshots/pankow.webp) · [Mobile Ansicht](docs/screenshots/mobil.webp)
 
 ## Wie die Rechnung funktioniert
 

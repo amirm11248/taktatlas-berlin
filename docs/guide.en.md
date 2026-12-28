@@ -1,21 +1,25 @@
 [Deutsch](guide.de.md) | **English**
 
-# Explore Taktatlas Berlin
+# 90-second walkthrough
 
-[Project overview](../README.en.md) · [Open the app](https://amirm11248.github.io/taktatlas-berlin/)
+Which extra trip should Berlin investigate first? Compare two planning objectives for Tuesday, 5 January 2027.
 
-Choose **EN** at the top. The app remembers your language and light or dark appearance in the browser. No account is required.
+## 0:00–0:30 · Who gains time?
 
-## Compare two trips
+Open the [Berlin line ranking](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach&date=20270105) and select **EN** if needed. Under **Reach**, **line 256 at 07:31** comes first. In blocks home to **9,215 residents**, at least one new window opens for boarding within 15 minutes of leaving home.
 
-1. Open the [ranking by reach](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach). Select 5 January 2027 and Berlin. Line 256 at 07:31 comes first. The bars show how the result changes with the departure minute.
-2. Below the chart, compare **Timetable** and **With extra trip**. The map shows where residents gain time to board. The [before](screenshots/en/fahrplan.webp) and [after](screenshots/en/zusatzfahrt.webp) screenshots show the same route.
-3. Switch to **Access**. Line 395 at 08:11 now comes first. This objective measures the total time gained across all residents. Reach counts each resident who gains time once.
+Below the bar chart, switch from **Timetable** to **With extra trip**. The map shows where access improves.
 
-## Change the home district
+## 0:30–1:00 · How does the objective change the choice?
 
-Select **Reach** again and choose **Pankow**. In the [example](screenshots/en/pankow.webp), line 358 at 07:39 ranks first. The ranking counts people who live in Pankow even if they board outside the district. Use **Copy link** to share your selection.
+Select [**Access**](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=access&date=20270105) at the top. **Line 395 at 08:11** now leads. It reaches fewer people, **6,339 residents**, but creates more time to board overall.
 
-## Interpret the results
+If the aim is to benefit as many people as possible, investigate the 256 first. If the aim is to maximise the total minutes gained across all residents, the 395 is the stronger candidate.
 
-The [map](https://amirm11248.github.io/taktatlas-berlin/?view=map) from the original study shows the existing timetable. Use the ranking to compare it with an extra trip. A missing value differs from a measured zero. [Methods and limitations](method-v2.md) · [Data fields](data-dictionary.md)
+## 1:00–1:30 · What helps Pankow?
+
+Select **Reach** again and choose [**Pankow**](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach&date=20270105&district=Pankow) under **Home district**. **Line 358 at 07:39** now leads with **4,618 residents**. The ranking counts people who live in the district even if they board elsewhere.
+
+These figures describe opportunities under the timetable. Demand and operational feasibility require separate checks.
+
+[Project overview](../README.en.md) · [Methods and limitations](method-v2.md)

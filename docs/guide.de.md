@@ -1,21 +1,25 @@
 **Deutsch** | [English](guide.en.md)
 
-# Taktatlas Berlin erkunden
+# Rundgang in 90 Sekunden
 
-[Zur Projektübersicht](../README.md) · [Anwendung öffnen](https://amirm11248.github.io/taktatlas-berlin/)
+Welche Zusatzfahrt sollte Berlin zuerst prüfen? Vergleichen Sie zwei Ziele für Dienstag, den 5. Januar 2027.
 
-Wählen Sie oben **DE**. Die Anwendung merkt sich die Sprache und das helle oder dunkle Erscheinungsbild im Browser. Sie benötigen kein Konto.
+## 0:00–0:30 · Wer gewinnt Zeit?
 
-## Zwei Fahrten vergleichen
+Öffnen Sie die [Rangliste für Berlin](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach&date=20270105) und wählen Sie bei Bedarf **DE**. Bei **Reichweite** führt die **256 um 07:31 Uhr**. In Wohnblöcken mit **9.215 Menschen** entsteht mindestens ein neues Zeitfenster für den Einstieg binnen 15 Minuten.
 
-1. Öffnen Sie die [Rangliste nach Reichweite](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach). Wählen Sie den 5. Januar 2027 und Berlin. Die 256 um 07:31 Uhr führt. Die Balken zeigen, wie sich das Ergebnis mit der Abfahrtsminute ändert.
-2. Vergleichen Sie unter der Grafik **Fahrplan** und **Mit Zusatzfahrt**. Auf der Karte sehen Sie, wo Zeit zum Einsteigen hinzukommt. Die [Aufnahmen vor](screenshots/fahrplan.webp) und [nach der Änderung](screenshots/zusatzfahrt.webp) zeigen dieselbe Strecke.
-3. Wechseln Sie zu **Erreichbarkeit**. Jetzt führt die 395 um 08:11 Uhr. Hier zählt, wie viel Zeit alle Menschen zusammen gewinnen. Bei der Reichweite zählt jede Person mit einem Zeitgewinn einmal.
+Wechseln Sie unter dem Balkendiagramm von **Fahrplan** zu **Mit Zusatzfahrt**. Die Karte zeigt, wo sich der Zugang verbessert.
 
-## Den Wohnbezirk wechseln
+## 0:30–1:00 · Was ändert das Planungsziel?
 
-Wählen Sie erneut **Reichweite** und dann **Pankow**. Im [Beispiel](screenshots/pankow.webp) liegt die 358 um 07:39 Uhr vorn. Die Rangliste berücksichtigt Menschen mit Wohnort in Pankow, auch wenn sie außerhalb des Bezirks einsteigen. Über **Link kopieren** können Sie die Auswahl teilen.
+Wählen Sie oben [**Erreichbarkeit**](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=access&date=20270105). Jetzt führt die **395 um 08:11 Uhr**. Sie erreicht mit **6.339 Menschen** weniger Personen, schafft aber insgesamt mehr Zeit zum Einsteigen.
 
-## Ergebnisse einordnen
+Für möglichst viele Begünstigte wäre also die 256 zuerst zu prüfen. Soll die Summe der gewonnenen Minuten möglichst groß sein, spricht das Ergebnis für die 395.
 
-Die [Karte](https://amirm11248.github.io/taktatlas-berlin/?view=map) der ersten Studie zeigt den bestehenden Fahrplan. Für den Vergleich mit einer Zusatzfahrt verwenden Sie die Rangliste. Ein fehlender Wert ist kein gemessener Nullwert. [Methode und Grenzen](method-v2.de.md) · [Datenfelder](data-dictionary.de.md)
+## 1:00–1:30 · Was hilft in Pankow?
+
+Wählen Sie wieder **Reichweite** und unter **Wohnbezirk** den Bezirk [**Pankow**](https://amirm11248.github.io/taktatlas-berlin/?view=ranking&objective=reach&date=20270105&district=Pankow). Nun führt die **358 um 07:39 Uhr** mit **4.618 Menschen**. Entscheidend ist der Wohnort, auch wenn der Einstieg außerhalb des Bezirks liegt.
+
+Die Zahlen beschreiben Möglichkeiten laut Fahrplan. Nachfrage und betriebliche Machbarkeit müssen gesondert geprüft werden.
+
+[Projektübersicht](../README.md) · [Methode und Grenzen](method-v2.de.md)
