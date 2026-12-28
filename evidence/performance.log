@@ -1,0 +1,69 @@
+benchmark.mjs 55ms
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2928 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.90 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-PIs-apBa.css                             480.78 kB │ gzip:  80.69 kB
+dist/assets/download-ID1VV7NO.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-CRkjPzyO.js                          15.70 kB │ gzip:   6.73 kB
+dist/assets/Decision-B8rekdMP.js                            18.15 kB │ gzip:   7.62 kB
+dist/assets/Details-DZadxgKN.js                             21.01 kB │ gzip:   8.78 kB
+dist/assets/index-BS1bcCGt.js                              673.87 kB │ gzip: 217.51 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.57s
+159.0.8154.113 /taktatlas-berlin/
+{
+  mobile: false,
+  query: '',
+  ready: 271.90000000596046,
+  cls: 0,
+  lcp: 276,
+  longestTask: 0
+}
+{
+  mobile: false,
+  query: '?view=ranking',
+  ready: 882.2999999970198,
+  cls: 0.00003043607232992541,
+  lcp: 452,
+  longestTask: 0
+}
+{ latency: 23, changed: true }
+{
+  mobile: true,
+  query: '',
+  ready: 1616.199999988079,
+  cls: 0.00010278966669902207,
+  lcp: 1596,
+  longestTask: 67
+}
+{
+  mobile: true,
+  query: '?view=ranking',
+  ready: 1568.7999999970198,
+  cls: 0,
+  lcp: 1272,
+  longestTask: 69
+}
+{ latency: 27.099999994039536, changed: true }

@@ -1,0 +1,186 @@
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/walk.cpp -o data/cache/walk
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+src/route.cpp:185:21: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  185 |     trips.push_back(move(v));
+      |                     ^
+      |                     std::
+1 warning generated.
+315124156 [('Antonplatz (Berlin)', 'de:11000:900140011::8', 25620), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::6', 25740), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::2', 25860), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::13', 25980), ('S Hackescher Markt (Berlin)', 'de:11000:900100002::1', 26880)]
+315123644 [('S Hackescher Markt (Berlin)', 'de:11000:900100002::2', 24600), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::12', 25380), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::1', 25500), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::5', 25620), ('Antonplatz (Berlin)', 'de:11000:900140011::7', 25740)]
+19703 trips in analysis horizon
+542 areas 2805 business cells 371700 registrations in Berlin
+208269 edges 23449 map lines
+origin snap distances [  41.71677286   70.09137562   86.61955505  160.26074226 2018.12814325] OSZ max 86.28422637883659 business excluded 62
+8116 12892 ('314634650', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 26340 27540
+8089 12890 ('314634649', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 25140 26340
+8089 12888 ('314634648', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 23940 25140
+8021 7876 ('314582140', 5, '169', '700', 'U Elsterwerdaer Platz', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 26820 28020
+7844 7845 ('314582348', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 26580 27780
+7585 7841 ('314582364', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 24240 25380
+7447 7843 ('314582352', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 25380 26580
+7275 7872 ('314582138', 5, '169', '700', 'U Elsterwerdaer Platz', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 24420 25620
+cd data/cache && ./route 1 -1 0 300 1.2 0 >tue && ./route 2 -1 0 300 1.2 0 >sun
+.venv/bin/python src/scenarios.py
+10400938 ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 134 10306 [('S Mahlsdorf Bhf', 26340), ('Fritz-Reuter-Str.', 26400), ('Donizettistr./Lemkestr.', 26460), ('Menzelstr.', 26520), ('Löwestr.', 26580), ('Lemkestr./Lenbachstr.', 26700), ('Lemkestr./Kieler Str.', 26820), ('Lemkestr./Lübecker Str.', 26880), ('Lemkestr./Greifswalder Str.', 26940), ('Wacholderheide', 27000), ('An den Siedlergärten', 27060), ('Hönower Str./Riesaer Str.', 27120), ('Riesaer Str.', 27240), ('Riesaer Str.', 27300), ('Hönow, Mahlsdorfer Str./Thälmannstr.', 27420), ('U Hönow', 27480), ('Hönow, An der Heide', 27600), ('Hönow, Hoppegartener Str.', 27660), ('Hönow, Libellenstr.', 27720), ('Lemkestr./Greifswalder Str.', 27780), ('Lemkestr./Lübecker Str.', 27840), ('Lemkestr./Kieler Str.', 27900), ('Lemkestr./Lenbachstr.', 28020), ('Löwestr.', 28080), ('Menzelstr.', 28140), ('Donizettistr./Lemkestr.', 28260), ('Fritz-Reuter-Str.', 28320), ('S Mahlsdorf Bhf', 28380), ('Wodanstr.', 28500)]
+1 300 1.2 [[191.75, 107.3333, 238.5828, 0.0104], [278.2083, 358.6667, 75.0106, 0.0124], [184.0417, 642.0, 137.5362, 0.0292]]
+1 60 1.2 [[154.9083, 105.1889, 269.6045, 0.0098], [232.125, 329.3556, 82.3223, 0.0136], [149.8083, 605.8111, 147.0591, 0.0211]]
+1 300 1 [[212.9583, 134.8333, 183.0362, 0.0086], [310.7083, 362.1111, 97.4196, 0.0096], [182.0833, 631.3889, 159.9146, 0.0257]]
+1 300 1.4 [[172.0833, 85.6111, 360.6797, 0.0057], [242.4583, 282.5556, 124.9099, 0.0102], [173.25, 519.2222, 141.7022, 0.0247]]
+4 300 1.2 [[191.75, 107.3333, 238.5828, 0.0104], [278.2083, 358.6667, 75.0106, 0.0124], [184.0417, 642.0, 137.5362, 0.0292]]
+.venv/bin/python src/trace.py
+10400938 ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 134 10306 [('S Mahlsdorf Bhf', 26340), ('Fritz-Reuter-Str.', 26400), ('Donizettistr./Lemkestr.', 26460), ('Menzelstr.', 26520), ('Löwestr.', 26580), ('Lemkestr./Lenbachstr.', 26700), ('Lemkestr./Kieler Str.', 26820), ('Lemkestr./Lübecker Str.', 26880), ('Lemkestr./Greifswalder Str.', 26940), ('Wacholderheide', 27000), ('An den Siedlergärten', 27060), ('Hönower Str./Riesaer Str.', 27120), ('Riesaer Str.', 27240), ('Riesaer Str.', 27300), ('Hönow, Mahlsdorfer Str./Thälmannstr.', 27420), ('U Hönow', 27480), ('Hönow, An der Heide', 27600), ('Hönow, Hoppegartener Str.', 27660), ('Hönow, Libellenstr.', 27720), ('Lemkestr./Greifswalder Str.', 27780), ('Lemkestr./Lübecker Str.', 27840), ('Lemkestr./Kieler Str.', 27900), ('Lemkestr./Lenbachstr.', 28020), ('Löwestr.', 28080), ('Menzelstr.', 28140), ('Donizettistr./Lemkestr.', 28260), ('Fritz-Reuter-Str.', 28320), ('S Mahlsdorf Bhf', 28380), ('Wodanstr.', 28500)]
+(14775, 27) ('10B02', 'Rahel-Hirsch-Schule (OSZ Gesundheit/Medizin)', [405584.7, 5821854.7]) (3, 4, 900, -2, 246) [{'start': 26400, 'end': 27936, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': False, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 26820, 'arrival': 27120, 'walk': 169}, {'trip': '314595419', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27420, 'arrival': 27840, 'walk': 120}]}, {'start': 26700, 'end': 28296, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27120, 'arrival': 27420, 'walk': 169}, {'trip': '314595267', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27780, 'arrival': 28200, 'walk': 120}]}, {'start': 27000, 'end': 28561, 'last': 301, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Riesaer Str.', 'toId': 'de:11000:900175013::1', 'departure': 27420, 'arrival': 27840, 'walk': 169}, {'trip': '315128572', 'line': 'M6', 'add': False, 'origin': 'Riesaer Str.', 'fromId': 'de:11000:900175013::4', 'to': 'U Hellersdorf', 'toId': 'de:11000:900175007::3', 'departure': 28020, 'arrival': 28260, 'walk': 60}]}, {'start': 27300, 'end': 28716, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27720, 'arrival': 28020, 'walk': 169}, {'trip': '314595381', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 28200, 'arrival': 28620, 'walk': 120}]}]
+(14753, 27) ('10B02', 'Rahel-Hirsch-Schule (OSZ Gesundheit/Medizin)', [405584.7, 5821854.7]) (3, 4, 900, -2, 222) [{'start': 26100, 'end': 27936, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': False, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 26820, 'arrival': 27120, 'walk': 462}, {'trip': '314595419', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27420, 'arrival': 27840, 'walk': 120}]}, {'start': 26400, 'end': 28296, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27120, 'arrival': 27420, 'walk': 462}, {'trip': '314595267', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27780, 'arrival': 28200, 'walk': 120}]}, {'start': 26700, 'end': 28561, 'last': 301, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Riesaer Str.', 'toId': 'de:11000:900175013::1', 'departure': 27420, 'arrival': 27840, 'walk': 462}, {'trip': '315128572', 'line': 'M6', 'add': False, 'origin': 'Riesaer Str.', 'fromId': 'de:11000:900175013::4', 'to': 'U Hellersdorf', 'toId': 'de:11000:900175007::3', 'departure': 28020, 'arrival': 28260, 'walk': 60}]}, {'start': 27000, 'end': 28716, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Kieler Str.', 'fromId': 'de:11000:900176005::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27720, 'arrival': 28020, 'walk': 462}, {'trip': '314595381', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 28200, 'arrival': 28620, 'walk': 120}]}]
+(14698, 27) ('10B02', 'Rahel-Hirsch-Schule (OSZ Gesundheit/Medizin)', [405584.7, 5821854.7]) (3, 4, 900, -2, 141) [{'start': 26100, 'end': 27936, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': False, 'origin': 'Lemkestr./Lenbachstr.', 'fromId': 'de:11000:900176510::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 26700, 'arrival': 27120, 'walk': 566}, {'trip': '314595419', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27420, 'arrival': 27840, 'walk': 120}]}, {'start': 26400, 'end': 28296, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Lenbachstr.', 'fromId': 'de:11000:900176510::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27000, 'arrival': 27420, 'walk': 566}, {'trip': '314595267', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 27780, 'arrival': 28200, 'walk': 120}]}, {'start': 26700, 'end': 28561, 'last': 301, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Lenbachstr.', 'fromId': 'de:11000:900176510::1', 'to': 'Riesaer Str.', 'toId': 'de:11000:900175013::1', 'departure': 27300, 'arrival': 27840, 'walk': 566}, {'trip': '315128572', 'line': 'M6', 'add': False, 'origin': 'Riesaer Str.', 'fromId': 'de:11000:900175013::4', 'to': 'U Hellersdorf', 'toId': 'de:11000:900175007::3', 'departure': 28020, 'arrival': 28260, 'walk': 60}]}, {'start': 27000, 'end': 28716, 'last': 96, 'legs': [{'trip': '314634650', 'line': '395', 'add': True, 'origin': 'Lemkestr./Lenbachstr.', 'fromId': 'de:11000:900176510::1', 'to': 'Hönower Str./Riesaer Str.', 'toId': 'de:11000:900176009::2', 'departure': 27600, 'arrival': 28020, 'walk': 566}, {'trip': '314595381', 'line': '195', 'add': False, 'origin': 'Hönower Str./Riesaer Str.', 'fromId': 'de:11000:900176009::2', 'to': 'Janusz-Korczak-Str.', 'toId': 'de:11000:900175517::2', 'departure': 28200, 'arrival': 28620, 'walk': 120}]}]
+.venv/bin/python src/export.py
+tue {'rate': 97.78, 'walk': 5.27, 'wait': 1.51, 'schools': 2.759, 'work': 131076.614, 'deadline': 76.086, 'poor': 137392, 'series': [[97.76, 97.63, 97.45, 98.05, 97.84, 97.94, 97.77, 97.92, 98.02, 97.97, 97.8, 97.94, 98.05, 97.86, 97.8, 97.75, 97.75, 97.7, 97.61, 97.63, 97.72, 97.72, 97.55, 97.54], [2.822, 2.658, 2.834, 2.709, 2.765, 2.732, 2.878, 2.77, 2.819, 2.655, 2.926, 2.785, 2.856, 2.729, 2.817, 2.699, 2.722, 2.677, 2.87, 2.714, 2.714, 2.637, 2.757, 2.667], [130445.942, 130835.462, 131676.152, 131285.317, 131884.323, 130655.539, 131301.054, 130976.363, 132305.291, 131413.138, 131967.116, 131118.739, 132026.303, 130733.067, 131319.913, 131001.582, 131481.989, 130785.809, 131027.132, 129911.857, 130950.629, 130180.212, 130427.748, 130128.074]]}
+rate [ 36.03   91.188  98.26  100.    100.    100.    100.   ]
+schools [0.     0.009  0.754  2.057  4.253  5.8396 8.479 ]
+work [  1226.557   21168.8158  46177.833  115936.032  202185.607  236448.0278
+ 269682.892 ]
+coverage [('Berlin', 3897829, 3913505, 0.996), ('Mitte', 397797, 397879, 0.9998), ('Pankow', 426525, 428894, 0.9945), ('Friedrichshain-Kreuzberg', 292776, 292776, 1.0), ('Charlottenburg-Wilmersdorf', 342885, 343625, 0.9978), ('Spandau', 257250, 261260, 0.9847), ('Steglitz-Zehlendorf', 309087, 309326, 0.9992), ('Tempelhof-Schöneberg', 358442, 358835, 0.9989), ('Neukölln', 330948, 331604, 0.998), ('Treptow-Köpenick', 300206, 302609, 0.9921), ('Lichtenberg', 316026, 318255, 0.993), ('Reinickendorf', 269278, 271755, 0.9909), ('Marzahn-Hellersdorf', 296609, 296687, 0.9997)]
+sun {'rate': 92.8, 'walk': 6.15, 'wait': 2.02, 'schools': 1.913, 'work': 101334.226, 'deadline': 73.621, 'poor': 524801, 'series': [[85.65, 87.43, 90.19, 90.77, 91.86, 92.51, 94.19, 92.83, 93.42, 93.83, 94.66, 93.07, 93.16, 93.73, 94.93, 93.17, 93.57, 93.79, 94.91, 93.22, 93.67, 93.95, 95.09, 93.48], [1.589, 1.567, 1.881, 1.868, 1.79, 1.948, 1.997, 1.93, 1.944, 1.919, 2.02, 1.912, 1.959, 1.905, 2.028, 1.866, 2.044, 1.924, 2.054, 1.895, 2.046, 1.854, 2.029, 1.934], [86917.567, 90267.213, 94363.026, 97282.395, 97917.651, 99640.517, 101317.676, 103206.524, 102335.202, 102858.072, 103406.605, 104026.676, 102719.394, 102932.245, 103559.122, 104398.336, 103279.073, 103489.894, 103746.817, 104655.26, 104044.914, 104734.856, 104742.185, 106180.197]]}
+rate [ 16.91   72.626  88.9    97.68   99.95  100.    100.   ]
+schools [0.     0.0074 0.411  1.438  3.038  3.9004 6.89  ]
+work [  1365.236   14991.8684  30653.33    84816.012  161293.164  194314.9594
+ 242951.202 ]
+coverage [('Berlin', 3897829, 3913505, 0.996), ('Mitte', 397797, 397879, 0.9998), ('Pankow', 426525, 428894, 0.9945), ('Friedrichshain-Kreuzberg', 292776, 292776, 1.0), ('Charlottenburg-Wilmersdorf', 342885, 343625, 0.9978), ('Spandau', 257250, 261260, 0.9847), ('Steglitz-Zehlendorf', 309087, 309326, 0.9992), ('Tempelhof-Schöneberg', 358442, 358835, 0.9989), ('Neukölln', 330948, 331604, 0.998), ('Treptow-Köpenick', 300206, 302609, 0.9921), ('Lichtenberg', 316026, 318255, 0.993), ('Reinickendorf', 269278, 271755, 0.9909), ('Marzahn-Hellersdorf', 296609, 296687, 0.9997)]
+8116 12892 ('314634650', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 26340 27540
+8089 12890 ('314634649', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 25140 26340
+8089 12888 ('314634648', 5, '395', '700', 'Wodanstr. (Berlin)', '17412_700') ['Mahlsdorf Nord', 'Marzahn-Hellersdorf', 'Mahlsdorf', [13.63172, 52.52137]] 23940 25140
+8021 7876 ('314582140', 5, '169', '700', 'U Elsterwerdaer Platz', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 26820 28020
+7844 7845 ('314582348', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 26580 27780
+7585 7841 ('314582364', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 24240 25380
+7447 7843 ('314582352', 5, '169', '700', 'Odernheimer Str. (Berlin)', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 25380 26580
+7275 7872 ('314582138', 5, '169', '700', 'U Elsterwerdaer Platz', '18374_700') ['Müggelheim', 'Treptow-Köpenick', 'Müggelheim', [13.68848, 52.40537]] 24420 25620
+256 Siedlung Wartenberg/Straße 5 Zentralfriedhof 4821 Wartenberg Nord
+161 S Erkner Bhf/ZOB Schöneiche (bei Berlin), Dorfaue 4165 Rahnsdorf
+169 U Elsterwerdaer Platz Odernheimer Str. 4010 Müggelheim
+101 Lübecker Str. Sachtlebenstr. 3589 Zehlendorf Süd
+395 S Mahlsdorf Bhf Wodanstr. 3382 Mahlsdorf Nord
+358 S Blankenburg S Blankenburg 3311 Blankenburg
+398 S Mahlsdorf Bhf U Elsterwerdaer Platz 3283 Pilgramer Straße
+165 U Märkisches Museum/Inselstr. Müggelschlößchenweg 3277 Oberspree
+220 Hainbuchenstr. Humboldt-Klinikum 3244 Frohnau West
+125 Invalidensiedlung U Kurt-Schumacher-Platz 3196 Frohnau Ost
+163 S Schönefeld (bei Berlin) S Schöneweide/Sterndamm 2850 Alt-Bohnsdorf
+166 Weisestr. S Schöneweide/Sterndamm 2704 Treptower Straße Nord
+269 Müggelschlößchenweg U Kaulsdorf-Nord 2626 Kaulsdorf Süd
+112 Nahmitzer Damm S Nikolassee 2608 Nikolassee
+396 S Karlshorst S Nöldnerplatz 2594 Dolgenseestraße
+399 S Kaulsdorf S Kaulsdorf 2461 Kaulsdorf Nord
+124 Berlin, Alt-Heiligensee Berlin, Aubertstr. 2287 Alt-Heiligensee
+108 S+U Lichtenberg Bhf Waldesruh, Mahlsdorfer Allee 2278 Pilgramer Straße
+147 S Ostbahnhof U Leopoldplatz 2223 Heidestraße
+271 Zittauer Str. Zittauer Str. 2115 Alt-Rudow
+222 Märkische Zeile Tegelort 2012 Konradshöhe/Tegelort
+175 S Lichtenrade S Lichtenrade 1908 Horstwalder Straße
+179 Gerlinger Str. Forddamm 1861 Buckow West
+221 U Leopoldplatz Märkische Zeile 1774 Dannenwalder Weg
+265 S Schöneweide/Sterndamm U Märkisches Museum 1757 Späthsfelde
+197 S Mahlsdorf [Treskowstr.] Berlin, Prerower Platz 1703 Kaulsdorf Nord
+133 Neheimer Str. Berlin, Alt-Heiligensee 1661 Heiligensee
+115 Mansfelder Str./Barstr. Lissabonallee 1655 Flinsberger Platz
+353 Pölnitzweg Campus Buch 1638 Bucher Forst
+171 U Hermannplatz S Schönefeld (bei Berlin) 1625 Treptower Straße Nord
+191 S Marzahn S+U Wuhletal 1582 Teterower Ring
+291 S Marzahn S+U Wuhletal 1582 Teterower Ring
+130 Berlin, Waldkrankenhaus S Stresow 1543 Amorbacher Weg
+186 S Grunewald S Lichterfelde Süd [Bus Réaumurstr.] 1432 Hundekehle
+194 Helene-Weigel-Platz U Hermannplatz/Karl-Marx-Str. 1389 Dolgenseestraße
+347 Helsingforser Platz Berlin, Tunnelstr. 1353 Stralauer Kiez
+240 S Storkower Str. S Ostbahnhof 1344 Stralauer Kiez
+284 S+U Rathaus Steglitz S Lichterfelde Süd [Bus Réaumurstr.] 1336 Schütte-Lanz-Straße
+139 Schlosspark-Klinik Eschenweg 1277 Klausenerplatz
+309 Schlosspark-Klinik U Wilmersdorfer Str./S Charlottenburg 1265 Klausenerplatz
+192 S Friedrichsfelde Ost S Marzahn 1260 Oberfeldstraße
+114 S Wannsee Bhf S Wannsee Bhf 1232 Wannsee
+118 Rathaus Zehlendorf Potsdam, Johannes-Kepler-Platz 1167 Krumme Lanke
+275 S Lichtenrade Kirchhainer Damm/Stadtgrenze 1148 Franziusweg
+363 Krankenhaus Hedwigshöhe S Grünau 1091 Alt-Bohnsdorf
+158 Michelangelostr. [Bushafen] S Buch 1058 Blankenburg
+168 Alt-Schmöckwitz Moßkopfring 1036 Schmöckwitz/Rauchfangswerder
+135 S+U Rathaus Spandau Alt-Kladow 1015 Weinmeisterhornweg
+156 Stadion Buschallee/Hansastr. Michelangelostr. 1012 Bühringstraße
+322 U Paracelsus-Bad/Aroser Allee Titiseestr. 992 Wittenau Nord
+326 S Hermsdorf S Hermsdorf 949 Hermsdorf Ost/Waldsee
+190 S Wuhlheide U Elsterwerdaer Platz 908 Biesdorf Süd
+369 Gosen, Eiche Müggelheim/Dorf 887 Müggelheim
+109 Urban Tech Republic Hertzallee 874 Droysenstraße
+154 Berlin, Aubertstr. U Elsterwerdaer Platz 869 Oberfeldstraße
+324 Berlin, Falkenplatz Berlin, Alt-Heiligensee 804 Konradshöhe/Tegelort
+349 S Grunewald S Grunewald 750 Eichkamp
+246 Forsthausallee U Friedrich-Wilhelm-Platz 728 Grazer Platz
+160 Hasselwerderstr. Siriusstr./Uranusstr. 706 Landschaftspark Adlershof
+150 Hofzeichendamm U Osloer Str. 659 Karow Ost
+250 U Franz-Neumann-Platz Grumbkowstr. 586 Tiroler Viertel
+195 Klinikum Kaulsdorf S Marzahn 528 Alt-Kaulsdorf
+744 S Schönefeld (bei Berlin) Gesundheitszentrum 525 Zittauer Straße
+283 Gutspark Marienfelde S+U Rathaus Steglitz [Busbahnhof] 504 Belßstraße
+164 S Köpenick Siriusstr./Uranusstr. 481 Dorf Altglienicke
+134 Hottengrund Wasserwerk Spandau 450 Kladower Damm
+107 Schildow, Kirche Grabbeallee/Pastor-Niemöller-Platz 437 Uhlandstraße
+259 Malchow/Dorfstr. Stadion Buschallee/Hansastr. 422 Orankesee
+215 S+U Heidelberger Platz [Barstr.] Elsterplatz 419 Forckenbeckstraße
+893 Berlin, Prerower Platz S Zepernick 396 Dörfer Malchow-Wartenberg
+131 Im Spektefeld/Schulzentrum U Ruhleben 389 Tiefwerder
+285 Waldfriedhof Dahlem S+U Rathaus Steglitz 369 Hüttenweg
+110 U Oskar-Helene-Heim Hertzallee 361 Dahlem
+123 S+U Berlin Hauptbahnhof Mäckeritzwiesen 255 Jungfernheide/Plötzensee
+184 Saaleckplatz S+U Tempelhof 212 Schütte-Lanz-Straße
+316 Potsdam, Glienicker Brücke S Wannsee Bhf 203 Wannsee
+136 Tongaweg Berlin, Galenstr. 194 Hakenfelde Nord
+181 Kielingerstr. U Walther-Schreiber-Platz 172 Vogelviertel Nord
+142 U Leopoldplatz S Ostbahnhof 169 Heidestraße
+318 S Wannsee Bhf Hahn-Meitner-Platz 160 Wannsee
+245 U Turmstr. Hertzallee 140 Huttenkiez
+188 S+U Rathaus Steglitz [Busbahnhof] Berlin, Appenzeller Str. 120 Schweizer Viertel
+334 Habichtswald Alt-Gatow 117 Alt-Gatow
+350 Lossebergplatz S Karow Bhf 108 Karow Nord
+277 U Alt-Mariendorf Stadtrandsiedlung 106 Marienfelde Nordost
+106 U Seestr. Lindenhof 98 Afrikanische Straße
+294 Falkenberg Marzahner Str. 79 Malchower Weg
+120 Wilhelmsruher Damm U Leopoldplatz 40 Lübars
+143 Brixplatz Kottesteig 37 Güterbahnhof Grunewald
+371 U Rudow U Rudow 30 Waßmannsdorfer Chaussee
+320 U Paracelsus-Bad/Aroser Allee U Paracelsus-Bad/Aroser Allee 9 Teichstraße
+365 S Baumschulenweg S Baumschulenweg 6 Helmholtz-Kiez
+92 480 6435
+Interval replay agrees with all 6435 departures in both populations.
+['256', '314614656', 24600, 303, 4821, 0, 807.96]
+['161', '314577019', 25140, 160, 4165, 1674, 140.06]
+['169', '314582348', 27540, 438, 4010, 341, 13.42]
+['101', '314544684', 27240, 652, 3589, 0, 21.86]
+['395', '314634650', 26760, 169, 3382, 2171, 233.46]
+.venv/bin/python tests/test_router.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.136s
+
+OK
+.venv/bin/python tests/check_data.py
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+Raw VBB calendar, M4 and every leg of the eight exported journeys verified.
+      279.94 real       473.80 user         9.71 sys
+           744030208  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              956382  page reclaims
+               11361  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  10  signals received
+               10061  voluntary context switches
+              613675  involuntary context switches
+            85076759  instructions retired
+            72126554  cycles elapsed
+             1458536  peak memory footprint

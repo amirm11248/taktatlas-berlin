@@ -1,0 +1,20 @@
+20270105 [3897829, 27392363141, 131311, 376211489] [['256', 6457, 27060, 'Zentralfriedhof (Berlin)', 2460, [9215, 1598855, 531484, 2007, 7199]], ['395', 12541, 29460, 'Wodanstr. (Berlin)', 2160, [6339, 1881747, 1205611, 2457, 6153]], ['395', 12513, 26940, 'Wodanstr. (Berlin)', 2160, [4008, 1803805, 1439925, 2457, 3738]], ['353', 4638, 24480, 'Campus Buch (Berlin)', 540, [1650, 870963, 315053, 795, 1650]]]
+20270107 [3897829, 27392363141, 131311, 376211489] [['256', 6457, 27060, 'Zentralfriedhof (Berlin)', 2460, [9215, 1598855, 531484, 2007, 7199]], ['395', 12541, 29460, 'Wodanstr. (Berlin)', 2160, [6339, 1881747, 1205611, 2457, 6153]], ['395', 12513, 26940, 'Wodanstr. (Berlin)', 2160, [4008, 1803805, 1439925, 2457, 3738]], ['353', 4638, 24480, 'Campus Buch (Berlin)', 540, [1650, 870963, 315053, 795, 1650]]]
+       36.01 real        32.74 user         0.88 sys
+           606224384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              116315  page reclaims
+                 117  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 224  voluntary context switches
+               43723  involuntary context switches
+        217452417718  instructions retired
+         71470251246  cycles elapsed
+           619316064  peak memory footprint

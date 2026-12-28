@@ -1,0 +1,171 @@
+.venv/bin/python tests/test_router.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.129s
+
+OK
+.venv/bin/python tests/check_data.py
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+Raw VBB calendar, M4 and every leg of the eight exported journeys verified.
+python3 src/replay.py
+Interval replay agrees with all 6435 departures in both populations.
+All five runs reproduced for every interactive departure.
+python3 src/replay_v2.py
+20270105 [12, 900, 23400, 0, 0] 31757 matched
+20270105 [12, 600, 23400, 0, 0] 31757 matched
+20270105 [12, 1200, 23400, 0, 0] 31757 matched
+20270105 [10, 900, 23400, 0, 0] 31757 matched
+20270105 [10, 600, 23400, 0, 0] 31757 matched
+20270105 [10, 1200, 23400, 0, 0] 31757 matched
+20270105 [14, 900, 23400, 0, 0] 31757 matched
+20270105 [14, 600, 23400, 0, 0] 31757 matched
+20270105 [14, 1200, 23400, 0, 0] 31757 matched
+20270105 [12, 900, 22500, 0, 0] 31757 matched
+20270105 [12, 900, 23400, 60, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 150] 31757 matched
+20270107 [12, 900, 23400, 0, 0] 31757 matched
+20270107 [12, 600, 23400, 0, 0] 31757 matched
+20270107 [12, 1200, 23400, 0, 0] 31757 matched
+20270107 [10, 900, 23400, 0, 0] 31757 matched
+20270107 [10, 600, 23400, 0, 0] 31757 matched
+20270107 [10, 1200, 23400, 0, 0] 31757 matched
+20270107 [14, 900, 23400, 0, 0] 31757 matched
+20270107 [14, 600, 23400, 0, 0] 31757 matched
+20270107 [14, 1200, 23400, 0, 0] 31757 matched
+20270107 [12, 900, 22500, 0, 0] 31757 matched
+20270107 [12, 900, 23400, 60, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 150] 31757 matched
+/Applications/Xcode.app/Contents/Developer/usr/bin/make web
+python3 tests/test_router.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.093s
+
+OK
+python3 tests/test_intervals.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.077s
+
+OK
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+python3 tests/check_v2.py
+20270105 31757 140 lines, all 52 rankings and area sums passed
+20270107 31757 140 lines, all 52 rankings and area sums passed
+faa0979cc8e0f652 63514 distinct candidates, manifest, destinations and paired chronology passed
+python3 tools/package.py
+445 source archive entries verified
+cd web && npm run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2928 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.91 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-CPs_8MXk.css                             480.38 kB │ gzip:  80.61 kB
+dist/assets/download-BUjKy7ED.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-BOmgxxnH.js                          15.70 kB │ gzip:   6.73 kB
+dist/assets/Decision-BfOHaZyN.js                            18.45 kB │ gzip:   7.72 kB
+dist/assets/Details-CTa7XOkd.js                             22.19 kB │ gzip:   9.21 kB
+dist/assets/index-DVw2k3no.js                              674.06 kB │ gzip: 217.63 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.53s
+/Applications/Xcode.app/Contents/Developer/usr/bin/make qa
+cd web && npm test
+
+> test
+> node qa.mjs
+
+Passed 1440 900 en-GB
+Passed 375 812 de-DE
+Passed 768 1024 de-DE
+Passed 1024 768 en-US
+Passed 1280 720 de-DE
+Passed 320 700 fr-FR
+No script, HTTP, console or automated accessibility errors. Invalid study and stale map rejected.
+Errors: []
+python3 tools/check_release.py
+Source, distribution and checksums agree for faa0979cc8e0f652
+      152.71 real       111.40 user        20.69 sys
+           593117184  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1780695  page reclaims
+               66007  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               80590  messages sent
+               43987  messages received
+                 288  signals received
+               34405  voluntary context switches
+             1210050  involuntary context switches
+           178896725  instructions retired
+           111380653  cycles elapsed
+             1589608  peak memory footprint
+159.0.8154.113 /taktatlas-berlin/
+{
+  mobile: false,
+  query: '',
+  ready: 229.70000000298023,
+  cls: 0,
+  lcp: 244,
+  longestTask: 0
+}
+{
+  mobile: false,
+  query: '?view=ranking',
+  ready: 855.8999999910593,
+  cls: 0.00003043607232992541,
+  lcp: 424,
+  longestTask: 0
+}
+{ latency: 9, changed: true }
+{
+  mobile: true,
+  query: '',
+  ready: 1594.9000000059605,
+  cls: 0.00010278966669902207,
+  lcp: 1572,
+  longestTask: 54
+}
+{
+  mobile: true,
+  query: '?view=ranking',
+  ready: 1523.1000000089407,
+  cls: 0,
+  lcp: 1232,
+  longestTask: 56
+}
+{ latency: 25.200000002980232, changed: true }
+WebKit 27.2 iPhone 13 emulation, dark German, ranking and Sunday map passed
+found 0 vulnerabilities

@@ -1,0 +1,5 @@
+Wo hilft Berlin eine zusätzliche Busfahrt am meisten? Taktatlas Berlin vergleicht 31.757 mögliche Abfahrten je Fahrplantag am 5. und 7. Januar 2027. Das Modell verbindet sechs offene Datensätze zu Fahrplan, Fußwegen, Bevölkerung, Planungsräumen, Schulen und Gewerbe.
+
+Am Dienstag öffnet Linie 256 um 07:31 für Wohnblöcke mit 9.215 Menschen ein zusätzliches Zeitfenster, in dem der Einstieg binnen 15 Minuten gelingt. Linie 395 um 08:11 erreicht weniger Menschen und schafft insgesamt mehr neue Einstiegszeit. Die Fahrt um 07:29 auf derselben Linie hilft der Gruppe mit häufigen Lücken am meisten. Linie 353 um 06:48 erzielt den höchsten Zugewinn je planmäßiger Fahrminute. Beim Ziel Berufsschule zeigen sich andere Prioritäten. Die späte 395 verbessert für keinen getesteten Start die Ankunft bis 08:00, die 256 schon.
+
+Die Web-App vergleicht Ziele, Wohnbezirke und Fahrplanvarianten und zeigt für ausgewählte Fahrten den Zugang zu Oberstufenzentren. Alle Zahlen beschreiben modellierte Möglichkeiten. Fahrgastnachfrage, Betriebskosten und örtliche Barrieren benötigen eigene Daten. Daten, Quellcode und Prüfergebnisse sind zur Nachnutzung aufbereitet.

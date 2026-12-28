@@ -4,7 +4,7 @@ import { type Study, type T, num, clock, pilotResult } from "./model";
 const sources = [
   [
     "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
-    "GTFS · CC BY",
+    "GTFS · CC BY 4.0",
     "vbb-fahrplandaten-via-gtfs",
   ],
   [
@@ -18,12 +18,12 @@ const sources = [
     "lebensweltlich-orientierte-raume-lor-01-01-2021-wfs-34c86848",
   ],
   [
-    "Geoportal Berlin / Fußgängernetz",
+    "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt / Fußgängernetz",
     "DL-DE Zero 2.0",
     "fussgangernetz-wfs-f1995e5e",
   ],
   [
-    "Geoportal Berlin / Schulen 2026/27",
+    "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen / Schulen",
     "DL-DE Zero 2.0",
     "schulen-wfs-ebc64e18",
   ],
@@ -58,11 +58,100 @@ export default function Details({
       {banner(
         t("So haben wir getestet", "How we tested the idea"),
         t(
-          "Wir testen eine zusätzliche Fahrt pro Vorschlag und zählen, wie viele Menschen dadurch schneller einsteigen könnten.",
-          "We tried one extra bus at a time to see how many Berliners could catch a ride sooner.",
+          "Wir testen eine zusätzliche Fahrt pro Vorschlag. Dadurch können bisher erfolglose Startzeiten zum Einstieg innerhalb von 15 Minuten führen.",
+          "We test one extra trip at a time. This can make it possible to board within 15 minutes from start times that previously failed.",
         ),
       )}
       <section className="detail prose">
+        <h2>
+          {t(
+            "Vier Ziele · 5. und 7. Januar 2027",
+            "Four objectives · 5 and 7 January 2027",
+          )}
+        </h2>
+        <p>
+          {t(
+            "Für jeden Wohnblock verbinden wir alle Startzeiten von 06:30 bis 08:30, bei denen nach höchstens zwölf Minuten Fußweg und insgesamt höchstens 15 Minuten der Einstieg gelingt. Alle Verkehrsmittel und Richtungen zählen. Jede zusätzliche BVG-Busfahrt kopiert die frühere von zwei Fahrten mit demselben Haltemuster und 16–40 Minuten Abstand. Wir prüfen volle Minuten mit beidseits mindestens vier Minuten Abstand, wenn ein möglicher Einstieg zur untersuchten Zeit passt. Fälle ohne Zugewinn bleiben in der Auswertung.",
+            "We combine all start intervals from 06:30 to 08:30 in each block with at most twelve minutes of walking and fifteen minutes to board, in any direction or mode. Each additional BVG bus copies the earlier of two trips with matching stops and permissions 16–40 minutes apart. We test whole minutes at least four minutes from either trip with a possible pickup in the search window. Zero gains remain in the analysis.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Neue Sekunden je Block mal Einwohner, geteilt durch 7.200, ergeben die zusätzliche Erreichbarkeit. Reichweite zählt jeden betroffenen Block einmal nach Bevölkerung. Wir testen auch den Zugewinn in Blöcken unter 80 % Ausgangserfolg und die Wirkung pro Fahrminute. Jedes Ziel und jeder Wohnbezirk erhält eine eigene Rangfolge.",
+            "New seconds per block times population, divided by 7,200, give added access. Reach counts the population of each affected block once. We also measure access gains in blocks initially below 80% success and access per scheduled minute. Each objective and home district gets a new ranking.",
+          )}
+        </p>
+        <figure className="interval-example">
+          <figcaption>
+            {t(
+              "Beispiel: Abfahrt um 07:15, Fußweg fünf Minuten",
+              "Example: 07:15 departure and a five-minute walk",
+            )}
+          </figcaption>
+          <p>
+            07:00 <span aria-hidden="true">━━</span> 07:10{" "}
+            <span aria-hidden="true">···</span> 07:15
+          </p>
+          <p>
+            {t(
+              "Wer zwischen 07:00 und 07:10 losgeht, kann in höchstens 15 Minuten einsteigen. Wir zählen aus dieser Spanne nur die Zeit, in der zuvor kein Einstieg möglich war.",
+              "Leaving between 07:00 and 07:10 allows boarding within 15 minutes. Only parts of that interval where boarding previously failed count as a gain.",
+            )}
+          </p>
+        </figure>
+        <h2>{t("Was Berlin damit prüfen kann", "What Berlin can test")}</h2>
+        <p>
+          {t(
+            "Welche Lücken verdienen eine Ortsprüfung? Wo ändern Fußwege die Priorität? Der Zehn-Minuten-Takt im Nahverkehrsplan beschreibt die Bedienhäufigkeit. Unsere 15 Minuten umfassen Gehen und Warten und sind kein amtlicher Standard.",
+            "Which gaps merit a site visit? Where do walks change priorities? The ten-minute network describes service frequency. Our independent 15-minute test includes walking and waiting and is not an official standard.",
+          )}{" "}
+          <a href="https://www.berlin.de/sen/uvk/mobilitaet-und-verkehr/verkehrsplanung/oeffentlicher-personennahverkehr/nahverkehrsplan/">
+            Nahverkehrsplan Berlin
+          </a>
+        </p>
+        <p>
+          {t(
+            "Ein unabhängiges Rechenverfahren bestätigt die Einstiegswerte. 36 Vergleiche ab Haltestelle stimmen mit dem VBB-Rohfahrplan überein. Ein zweiter Router bestätigte bei denselben 36 Starts alle Ankunftszeiten an erreichbaren OSZ. Gleiche Quelldaten, keine Ortsprüfung. Die Zielberechnung bündelt Umstiegsregeln je Haltestellenpaar. Einzelne linien- oder fahrtbezogene Umstiege können im Modell zu früh oder zu spät möglich sein. Geplante Anschlüsse sind nicht garantiert.",
+            "Independent arithmetic confirmed boarding totals. All 36 platform checks matched the raw VBB timetable. A second router confirmed every reachable school arrival at the same 36 starts. Both use the same source. No field checks. Destination routing combines transfer rules by stop pair. Individual route- or trip-specific connections can be too early or too late in this model. Timed connections are not guaranteed.",
+          )}
+        </p>
+        <details>
+          <summary>
+            {t("Neue Daten herunterladen", "Download new data")}
+          </summary>
+          {[
+            "manifest.json",
+            "sources.json",
+            "quality.json",
+            "network.json.gz",
+            "candidates.csv.gz",
+            "rankings.csv.gz",
+            "areas.csv.gz",
+            "scenarios.csv.gz",
+            "destinations.csv",
+            "destinations.json",
+            "timetable.csv",
+            "school-check.csv",
+            "boarding-audit.json",
+            "representative.json",
+            "validation.json",
+            "areas.geojson",
+            "leaders.json",
+            "summary.json",
+          ].map((f) => (
+            <p key={f}>
+              <a download href={"./v2/" + f}>
+                {f}
+              </a>
+            </p>
+          ))}
+        </details>
+        <h2>
+          {t(
+            "Frühere Studie · Raster mit 24 Starts",
+            "Legacy study · 24 sampled starts",
+          )}
+        </h2>
         <ol className="process">
           {[
             [

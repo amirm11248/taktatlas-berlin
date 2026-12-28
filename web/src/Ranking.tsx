@@ -278,7 +278,13 @@ function simulationLink(
   district: string,
   limited: boolean,
 ) {
-  const p = new URLSearchParams({ view: "ranking", simulate: "1", line, time });
+  const p = new URLSearchParams({
+    view: "ranking",
+    legacy: "1",
+    simulate: "1",
+    line,
+    time,
+  });
   if (district) p.set("district", district);
   if (limited) p.set("focus", "limited");
   return "?" + p;

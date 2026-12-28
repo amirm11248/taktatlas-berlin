@@ -1,0 +1,54 @@
+.venv/bin/python tools/rebuild.py
+Stage ./data/stage-yaovqv9i
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/walk.cpp -o data/cache/walk
+.venv/bin/python src/schedule.py
+315124156 [('Antonplatz (Berlin)', 'de:11000:900140011::8', 25620), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::6', 25740), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::2', 25860), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::13', 25980), ('S Hackescher Markt (Berlin)', 'de:11000:900100002::1', 26880)]
+315123644 [('S Hackescher Markt (Berlin)', 'de:11000:900100002::2', 24600), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::12', 25380), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::1', 25500), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::5', 25620), ('Antonplatz (Berlin)', 'de:11000:900140011::7', 25740)]
+19703 trips in analysis horizon
+.venv/bin/python src/schedule.py --wide
+315124156 [('Antonplatz (Berlin)', 'de:11000:900140011::8', 25620), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::6', 25740), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::2', 25860), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::13', 25980), ('S Hackescher Markt (Berlin)', 'de:11000:900100002::1', 26880)]
+315123644 [('S Hackescher Markt (Berlin)', 'de:11000:900100002::2', 24600), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::12', 25380), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::1', 25500), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::5', 25620), ('Antonplatz (Berlin)', 'de:11000:900140011::7', 25740)]
+24807 trips in analysis horizon
+Traceback (most recent call last):
+  File "./data/stage-yaovqv9i/src/schedule.py", line 87, in <module>
+    save("wide" if wide else "schedule", result)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./data/stage-yaovqv9i/src/common.py", line 52, in save
+    pickle.dump(obj, f)
+    ~~~~~~~~~~~^^^^^^^^
+OSError: [Errno 28] No space left on device
+when serializing tuple item 1
+when serializing list item 4
+when serializing tuple item 6
+when serializing list item 4081
+make[1]: *** [frozen-analysis] Error 1
+Traceback (most recent call last):
+  File "./tools/rebuild.py", line 24, in <module>
+    subprocess.run(["make", "frozen-analysis"], cwd=stage, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.10/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['make', 'frozen-analysis']' returned non-zero exit status 2.
+make: *** [rebuild] Error 1
+      110.34 real        51.16 user         5.86 sys
+           817283072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              900823  page reclaims
+                5805  page faults
+                   0  swaps
+                   0  block input operations
+                   7  block output operations
+                   0  messages sent
+                   0  messages received
+                   7  signals received
+                6894  voluntary context switches
+              221313  involuntary context switches
+           139737928  instructions retired
+            82032031  cycles elapsed
+             1540456  peak memory footprint

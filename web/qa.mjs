@@ -54,7 +54,7 @@ async function run(width, height, locale) {
   assert((await p.title()).includes("Taktatlas Berlin"));
   assert.equal(await p.locator(".morning h1").count(), 1);
   assert.equal(await p.locator(".rank-row").count(), 0);
-  assert.equal(await p.locator(".outcome figure a").count(), 3);
+  assert.equal(await p.locator(".outcome figure a").count(), 4);
   assert.equal(
     await p
       .locator(".morning")
@@ -73,6 +73,40 @@ async function run(width, height, locale) {
     await p.locator(".morning:not(.still)").waitFor();
   }
   await click(".opening .jump");
+  await p.locator(".brief output").waitFor();
+  assert.match(await text(".brief h2"), /395.*08:11/);
+  await p.locator(".decision aside input").fill("Muggelheim");
+  assert((await p.locator(".decision li").count()) > 0);
+  await p.locator(".decision aside input").fill("");
+  await screenshot("objectives");
+  await check("objectives");
+  for (const [j, l] of ["256", "395", "395", "353"].entries()) {
+    await p.locator(".decision header button").nth(j).click();
+    await p.waitForFunction(
+      (line) =>
+        document.querySelector(".brief h2")?.textContent.startsWith(line),
+      l,
+    );
+  }
+  await p.locator(".filters select").last().selectOption("Pankow");
+  await p.locator(".filters select").first().selectOption("20270107");
+  await p.locator(".brief input").press("Home");
+  const before = await text(".brief h2");
+  await p.reload();
+  assert.equal(await text(".brief h2"), before);
+  await p.locator(".brief .choices button").first().click();
+  assert.equal(await p.locator(".brief [data-changed=true]").count(), 0);
+  await p.locator(".brief .actions button").first().click();
+  await p.locator(".decision aside input").fill("no-such-line");
+  assert.equal(await p.locator(".decision li").count(), 0);
+  assert(
+    await p.evaluate(
+      () =>
+        document.querySelector(".decision").scrollWidth <=
+        document.querySelector(".decision").clientWidth,
+    ),
+  );
+  await p.goto(url + "?view=ranking&legacy=1&simulate=1");
   await p.locator(".sim-readout").waitFor();
   assert.match(await text(".sim-total strong"), /4[.,]821/);
   assert.equal(await p.locator(".zone-key").count(), 4);
@@ -228,7 +262,9 @@ async function run(width, height, locale) {
     assert.equal(bounds.y + bounds.height, height);
     await p.mouse.move(bounds.x / 2, height / 2);
     await p.mouse.wheel(0, height);
-    await p.waitForFunction(() => document.querySelector(".panel").scrollTop > 0);
+    await p.waitForFunction(
+      () => document.querySelector(".panel").scrollTop > 0,
+    );
     assert.equal(await p.evaluate(() => window.scrollY), 0);
     assert.deepEqual(await map.boundingBox(), bounds);
   }
@@ -279,7 +315,7 @@ async function run(width, height, locale) {
   if (width === 1440) await check("table");
   await click("tbody button");
   await click('nav a[href="?view=ranking"]');
-  await p.locator(".rank-row").first().waitFor();
+  await p.locator(".brief").waitFor();
   await click("nav a:last-child");
   await p.locator(".prose").waitFor();
   if (width === 1440) await check("method");
@@ -305,7 +341,7 @@ async function run(width, height, locale) {
     await p.goto(
       new URL("?area=12400618&metric=schools&day=tue&view=trip", url).href,
     );
-    await p.locator(".rank-row").first().waitFor();
+    await p.locator(".brief").waitFor();
     assert.equal(new URL(p.url()).search, "?view=ranking");
     await p.goto(
       new URL("?area=09401635&metric=rate&day=tue&view=map", url).href,
@@ -344,6 +380,7 @@ try {
   for (const [w, h, l] of [
     [1440, 900, "en-GB"],
     [375, 812, "de-DE"],
+    [768, 1024, "de-DE"],
     [1024, 768, "en-US"],
     [1280, 720, "de-DE"],
     [320, 700, "fr-FR"],
@@ -368,6 +405,16 @@ try {
     }
     await p.close();
   }
+  const fallback = await browser.newPage();
+  await fallback.route("**/v2/manifest.json", (route) =>
+    route.fulfill({ json: { id: "stale" } }),
+  );
+  await fallback.goto(url + "?view=ranking");
+  await fallback
+    .getByText("Data version unavailable.", { exact: false })
+    .first()
+    .waitFor();
+  await fallback.close();
   assert.deepEqual(errors, []);
   console.log(
     "No script, HTTP, console or automated accessibility errors. Invalid study and stale map rejected.",

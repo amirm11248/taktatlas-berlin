@@ -71,6 +71,27 @@ class Tests(unittest.TestCase):
             route(both, access + "0 1 120\n", trace=True), [0, 23400, 0, 23500, 100]
         )
 
+    def test_rides_and_transfer_floor(self):
+        # The second leg is catchable only with a 30-second explicit minimum.
+        short = trip(2, 3, 25030, 25130)
+        links = via.replace("37 38 60", "37 38 0")
+        self.assertEqual(route(first + short, links)[3], 0)
+        self.assertEqual(route(first + short, links, "1 2 30")[3], 1)
+        # A fourth ride would be required to reach the final stop.
+        legs = "".join(
+            trip(i, i + 1, 23500 + 200 * i, 23600 + 200 * i) for i in range(3)
+        )
+        chain = "0 36 0\n37 37 0\n38 38 0\n39 39 0\n"
+        self.assertEqual(route(legs, chain + "39 1 0\n")[3], 1)
+        self.assertEqual(
+            route(legs + trip(3, 0, 24100, 24200), chain + "36 1 0\n")[3], 0
+        )
+
+    def test_dropoff_prohibited(self):
+        result = route(first.replace("0 1\n", "0 0\n"), access)
+        self.assertEqual(result[1], -1)
+        self.assertEqual(result[3], 0)
+
     def test_duplicate_platform(self):
         self.assertEqual(route(first, access + access), route(first, access))
 

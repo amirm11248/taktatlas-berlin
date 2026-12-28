@@ -62,7 +62,7 @@ function box(points: Point[]) {
 }
 const path = (points: Point[]) =>
   "M" + points.map((p) => p.map(Math.round).join(",")).join("L");
-function prepare(map: MapData, context: Context) {
+export function prepare(map: MapData, context: Context) {
   const areas = Object.entries(map.areas).map(([id, g]) => {
     const shape = rings(g).map((r) => r.map(xy));
     return {
@@ -86,7 +86,7 @@ function prepare(map: MapData, context: Context) {
   };
 }
 type Layers = ReturnType<typeof prepare>;
-function ComparisonMap({
+export function ComparisonMap({
   layers,
   trip,
   rows,
@@ -691,7 +691,7 @@ function Experiment({
                 t("Linie", "Line"),
                 t("Einstieg", "Boarding"),
                 t("Schule", "School"),
-                t("Betriebe", "Businesses"),
+                t("Gewerbe", "Registrations"),
               ].map((label) => (
                 <th key={label} scope="col">
                   {label}
@@ -703,7 +703,7 @@ function Experiment({
             {props.destinations.map((d) => (
               <tr key={d.line}>
                 <th scope="row">
-                  <a href={`?view=ranking&simulate=1&line=${d.line}`}>
+                  <a href={`?view=ranking&legacy=1&simulate=1&line=${d.line}`}>
                     <b>{d.line}</b> {clock(d.time)}
                   </a>
                 </th>
@@ -716,8 +716,8 @@ function Experiment({
         </table>
         <p>
           {t(
-            "Schule zählt Menschen aus der Einstiegsgruppe, die für mindestens eine Startzeit neu ein öffentliches Oberstufenzentrum bis 08:00 Uhr erreichen. Betriebe zeigt je Person dieser Gruppe die durchschnittliche Zahl zusätzlich erreichbarer Gewerbeeinträge in 45 Minuten. Ob jemand zur Schule oder zur Arbeit fährt, ist unbekannt.",
-            "School counts boarding beneficiaries who newly reach a public vocational school by 08:00 for at least one start. Businesses shows the average extra registrations within 45 minutes per person in that group. We don’t know their actual destinations.",
+            "Schule zählt Menschen aus der Einstiegsgruppe, die für mindestens eine Startzeit neu ein öffentliches Oberstufenzentrum bis 08:00 Uhr erreichen. Die Spalte Gewerbe zeigt je Person dieser Gruppe die durchschnittliche Zahl zusätzlich erreichbarer Gewerbeeinträge in 45 Minuten. Ob jemand zur Schule oder zur Arbeit fährt, ist unbekannt.",
+            "School counts boarding beneficiaries who newly reach a public vocational school by 08:00 for at least one start. Registrations shows the average extra registrations within 45 minutes per person in that group. We don’t know their actual destinations.",
           )}
         </p>
         <a href="./data/destinations.csv" download>
@@ -760,7 +760,7 @@ export default function Simulation(props: Props) {
   if (failed)
     return (
       <p className="loading">
-        <a href="?view=ranking">
+        <a href="?view=ranking&legacy=1">
           {props.t(
             "Karte nicht verfügbar. Zur Rangliste",
             "Map unavailable. Back to ranking",

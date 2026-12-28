@@ -1,6 +1,7 @@
 from common import *
 
-assert not list(rows("frequencies"))
+if next(rows("frequencies"), None) is not None:
+    raise SystemExit("Frequency-based GTFS service is outside the frozen study model.")
 routes = {r["route_id"]: r for r in rows("routes")}
 stops = {r["stop_id"]: r for r in rows("stops")}
 dates = conf["dates"]
@@ -29,13 +30,18 @@ for r in rows("stop_times"):
                 r["drop_off_type"] in ("", "0"),
             )
         )
+import sys
+
+wide = "--wide" in sys.argv
 result = []
 for key, cs in calls.items():
     cs.sort()
     t = trips[key]
     r = routes[t["route_id"]]
     for shift in (0, 86400):
-        if cs[-1][2] - shift < 23400 or cs[0][3] - shift > 34200:
+        if cs[-1][2] - shift < (19500 if wide else 23400) or cs[0][3] - shift > (
+            35000 if wide else 34200
+        ):
             continue
         mask = sum(
             1 << j for j in range(3) if t["service_id"] in days[j + 3 * bool(shift)]
@@ -78,4 +84,4 @@ for key, cs in calls.items():
             )
         )
 print(len(result), "trips in analysis horizon")
-save("schedule", result)
+save("wide" if wide else "schedule", result)

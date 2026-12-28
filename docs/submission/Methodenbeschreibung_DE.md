@@ -1,0 +1,15 @@
+# Methode und Werkzeuge
+
+Wir vergleichen die Fahrplantage 5. und 7. Januar 2027 in der Zeitzone Europe/Berlin. Die Eingaben wurden am 26. Dezember 2026 eingefroren. Die ursprüngliche Uhrzeit des Abrufs wurde nicht protokolliert. Das Modell umfasst 3.897.829 von 3.913.505 Menschen des Bevölkerungsdatensatzes 2025. 14.939 Wohnblöcke gehen mit je einem repräsentativen Punkt und ihrem Bevölkerungsgewicht ein. Gebiete unter 90 Prozent Abdeckung erscheinen in der Karte ohne Rate.
+
+Wir leiten Fußwege aus einem gerichteten Netz ab. Im Grundfall zählen bis zu zwölf Minuten Fußweg bei 1,2 Metern pro Sekunde und bis zu 15 Minuten insgesamt bis zum Einstieg. Für jeden Block vereinigen wir alle erfolgreichen Startintervalle von 06:30 bis 08:30. Aus dem Zusatzbus zählen nur Sekunden, in denen vorher kein Einstieg gelang. Multipliziert mit dem Bevölkerungsgewicht und geteilt durch 7.200 ergeben diese Sekunden den Zugewinn in Einwohneräquivalenten.
+
+Der Suchraum enthält BVG-Busfahrten mit gleichem Linienmuster, gleicher Richtung und gleichen Halterechten, deren erste Abfahrten 16 bis 40 Minuten auseinanderliegen. Wir kopieren die frühere Fahrt und verschieben sie auf volle Minuten mit beidseits mindestens vier Minuten Abstand. Ein zulässiger Einstieg muss zur untersuchten Zeit passen. Alle 31.757 Kandidaten je Tag bleiben in der Auswertung, auch ohne Zugewinn. Vier Rangfolgen vergleichen Reichweite, neue Einstiegszeit, den Zugewinn in Blöcken unter 80 Prozent Ausgangserfolg und Wirkung pro planmäßiger Fahrminute. Für jeden Wohnbezirk rechnen wir die Rangfolge separat.
+
+Für die vier Berliner Zielgewinner berechnen wir auf dem gesamten Netz den Zugang zu 34 öffentlichen Oberstufenzentren und räumlich gebündelten IHK-Registrierungen. Die Hauptrunde nutzt fünf Minuten Abstand zwischen Starts. Den Gewinner für Einstiegszeit prüfen wir zusätzlich im Minutentakt. Umstiegsregeln sind je Haltestellenpaar angenähert. Der Fahrplan zeigt mögliche Fahrten ohne Aussage zu tatsächlicher Nachfrage, Schulwahl, vorhandenen Fahrzeugen oder Betriebskosten.
+
+Python und C++ übernehmen Datenaufbereitung und Modellrechnung. SciPy überprüft Distanzen im selben Fußwegenetz. TypeScript, React und Vite erzeugen die Website. Playwright und axe prüfen die Bedienung. Eine unabhängige C++-Berechnung reproduziert das Einstiegsmodell. Zwei unabhängige Auswertungen prüfen 36 öffentliche Startpunkte gegen denselben veröffentlichten VBB-Fahrplan. Physische Ortsbeobachtungen waren ausdrücklich ausgeschlossen. Der Methodenbericht beschreibt Ergebnisse und Einschränkungen. [Methodenbericht](../method-v2.md) · [Prüfbericht](../validation.md) · [Quellrepository für die geplante Veröffentlichung](https://github.com/amirm11248/taktatlas-berlin)
+
+## Offenlegung generativer KI
+
+OpenAI Codex unterstützte die Implementierung, Prüfung und Überarbeitung der Modellrechnung, der Web-App und der Dokumentation. Codex half auch bei der Formulierung dieser Unterlagen. Der fachliche und rechtliche Eigencheck der einreichenden Person steht zur Freigabe offen.

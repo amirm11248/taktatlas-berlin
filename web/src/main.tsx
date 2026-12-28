@@ -28,6 +28,7 @@ import {
   type T,
   keys,
   mapKeys,
+  breaks,
   mapValue,
   outOfHundred,
   clock,
@@ -53,6 +54,7 @@ if (prefs.get("view") === "trip" || location.hash === "#ranking") {
   history.replaceState(null, "", "?view=ranking");
   prefs.set("view", "ranking");
 }
+const Decision = lazy(() => import("./Decision"));
 const ranked = prefs.get("view") === "ranking";
 const overview =
   !["area", "day", "metric"].some((key) => prefs.has(key)) &&
@@ -317,22 +319,22 @@ function Explorer({
     t("In 15 Minuten in Bus oder Bahn?", "Can you board within 15 minutes?"),
     t("Bis acht zur Berufsschule?", "Can you reach a vocational school by 8?"),
     t(
-      "Wie viele Betriebe erreichst du in 45 Minuten?",
-      "How many businesses can you reach in 45 minutes?",
+      "Wie viele Gewerbeeinträge erreichst du in 45 Minuten?",
+      "How many business registrations can you reach in 45 minutes?",
     ),
   ][m];
   const example = [
     t(
-      "Du gehst um 07:00 Uhr los. Schaffst du es bis 07:15 Uhr in einen Bus oder eine Bahn? Fußweg und Wartezeit zählen mit.",
-      "Imagine leaving home at 7:00. Can you get on a bus or train by 7:15? Walking to the stop and waiting both count.",
+      "Beispiel für 24 Starts ab 06:30 Uhr. Du gehst um 07:00 Uhr los. Schaffst du es bis 07:15 Uhr in einen Bus oder eine Bahn? Fußweg und Wartezeit zählen mit.",
+      "One of 24 starts from 06:30. Imagine leaving at 7:00. Can you get on a bus or train by 7:15? Walking to the stop and waiting both count.",
     ),
     t(
-      "Stell dir vor, der Unterricht beginnt um 08:00 Uhr. Wir testen verschiedene Startzeiten und prüfen, ob du rechtzeitig an mindestens einer öffentlichen Berufsschule ankommst.",
-      "Imagine class starts at 8:00. We tried leaving home at different times to see if you could reach at least one public vocational school by then.",
+      "Wie viele der modellierten Starts erlauben die Ankunft an einem öffentlichen OSZ bis 08:00 Uhr? Die angenommene Frist gilt im Modell auch am Sonntag.",
+      "Can you reach a public vocational school by 08:00? This tests a modelled deadline on both days, including Sunday.",
     ),
     t(
-      "Wenn du um 07:00 Uhr losgehst, welche Betriebe erreichst du zu Fuß und mit Bus oder Bahn bis 07:45 Uhr? Wir testen das für verschiedene Startzeiten.",
-      "If you leave home at 7:00, which businesses could you reach by 7:45 on foot or by public transport? We tried this at different times.",
+      "Wenn du um 07:00 Uhr losgehst, wie viele IHK-Registrierungen erreichst du zu Fuß und mit Bus oder Bahn bis 07:45 Uhr? Wir testen das für verschiedene Startzeiten.",
+      "If you leave home at 7:00, how many IHK registrations could you reach by 7:45 on foot or by public transport? We tried this at different times.",
     ),
   ][m];
   const date = day
@@ -353,7 +355,10 @@ function Explorer({
   const value = d?.[mapKeys[m]] ?? 0;
   const citywide = selected === "Berlin";
   const district = a.district || (citywide ? "" : selected);
-  const localLink = new URLSearchParams({ view: "ranking", focus: "limited" });
+  const localLink = new URLSearchParams({
+    view: "ranking",
+    objective: "equity",
+  });
   if (district) localLink.set("district", district);
   const displayResult = (v: number) =>
     m === 2 ? num(v, de) : outOfHundred(v, de);
@@ -376,8 +381,8 @@ function Explorer({
               "It’s harder to reach school on time here than in Berlin overall.",
             ),
             t(
-              "Von hier erreichst du weniger Betriebe als im Berliner Schnitt.",
-              "You can reach fewer businesses than the Berlin average.",
+              "Von hier erreichst du weniger Gewerbeeinträge als im Berliner Schnitt.",
+              "You can reach fewer business registrations than the Berlin average.",
             ),
           ][m]
         : [
@@ -390,22 +395,22 @@ function Explorer({
               "It’s easier to reach school on time here than in Berlin overall.",
             ),
             t(
-              "Von hier erreichst du mehr Betriebe als im Berliner Schnitt.",
-              "You can reach more businesses than the Berlin average.",
+              "Von hier erreichst du mehr Gewerbeeinträge als im Berliner Schnitt.",
+              "You can reach more business registrations than the Berlin average.",
             ),
           ][m];
   const summary = [
     t(
-      "getesteten Wegen kommst du in 15 Minuten an Bord.",
-      "of our simulated morning trips let you board within 15 minutes.",
+      "modellierten Starts erlauben den Einstieg binnen 15 Minuten.",
+      "modelled starts allow boarding within 15 minutes.",
     ),
     t(
-      "getesteten Wegen erreichst du bis 08:00 Uhr eine der Schulen.",
-      "of our simulated morning trips get you to a vocational school by 08:00.",
+      "modellierten Starts erlauben die Ankunft an einem öffentlichen OSZ bis 08:00 Uhr.",
+      "modelled starts allow arrival at a public vocational school by 08:00.",
     ),
     t(
-      "angemeldete Betriebe erreichst du im Schnitt in 45 Minuten.",
-      "registered businesses are within reach on average across the morning trips we tested.",
+      "Gewerbeeinträge erreichst du im Schnitt in 45 Minuten.",
+      "business registrations are within reach on average across the modelled starts.",
     ),
   ][m];
   const explain = [
@@ -418,8 +423,8 @@ function Explorer({
       "Your own school may be farther away. Reaching any one of the schools counts.",
     ),
     t(
-      "So siehst du, wie viele mögliche Arbeitgeber in Reichweite liegen. Die Zahl sagt nichts über freie Stellen aus.",
-      "This gives you an idea of how many potential employers are nearby. It doesn’t count job openings.",
+      "Die Zahl zählt IHK-Registrierungen in erreichbaren Rasterzellen. Beschäftigte und freie Stellen brauchen eigene Daten.",
+      "The count uses IHK registrations in reachable grid cells. Employment and vacancies require separate data.",
     ),
   ][m];
   const info = t("Methode", "Method");
@@ -488,7 +493,30 @@ function Explorer({
       </header>
       <main id="content" tabIndex={-1}>
         {ranked ? (
-          <RankingPage {...{ study, t, de }} ranking={study.ranking} />
+          prefs.has("legacy") ||
+          (!prefs.has("objective") &&
+            !prefs.has("candidate") &&
+            ["simulate", "focus", "line", "time"].some((key) =>
+              prefs.has(key),
+            )) ? (
+            <>
+              <p style={{ textAlign: "center" }}>
+                {t(
+                  "Frühere Studie · 05.01.2027 · 24 Starts",
+                  "Legacy study · 5 Jan 2027 · 24 starts",
+                )}{" "}
+                ·{" "}
+                <a href="?view=ranking">
+                  → {t("Vier Ziele", "Four objectives")}
+                </a>
+              </p>
+              <RankingPage {...{ study, t, de }} ranking={study.ranking} />
+            </>
+          ) : (
+            <Suspense fallback={<p>…</p>}>
+              <Decision {...{ study, t, de }} />
+            </Suspense>
+          )
         ) : panel ? (
           <Suspense fallback={<p>…</p>}>
             <Details {...{ study, t, de }} />
@@ -529,6 +557,12 @@ function Explorer({
               <section className="intro">
                 <h1>{title}</h1>
                 <p>{example}</p>
+                <small>
+                  {t("Fahrplan", "Timetable")} ·{" "}
+                  {day === 0 ? "05.01.2027" : "10.01.2027"} ·{" "}
+                  {m === 1 ? "06:30–07:55" : "06:30–08:25"} ·{" "}
+                  {t("5-Minuten-Raster", "5-minute starts")}
+                </small>
               </section>
               <section
                 className="days"
@@ -872,7 +906,7 @@ function Explorer({
                               num(d.wait ?? 0, de, 1) +
                               t(" Minuten Wartezeit.", " minutes waiting.")
                             : t(
-                                "Wir zählen alle registrierten Betriebe im Umkreis von 45 Minuten. Mehrere Einträge an derselben Adresse zählen einzeln.",
+                                "Wir zählen alle Gewerbeeinträge im Umkreis von 45 Minuten. Mehrere Einträge an derselben Adresse zählen einzeln.",
                                 "We count each business registration within a 45-minute trip, including those at the same address.",
                               )}
                       </p>
@@ -1097,23 +1131,34 @@ function Explorer({
                       ][m]
                     }
                   </strong>
-                  <section>
-                    <small>
-                      {m === 2
-                        ? t("Weniger", "Fewer")
-                        : t("Seltener", "Less often")}
-                    </small>
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <i
-                        key={i}
-                        style={{ background: "var(--dot" + i + ")" }}
-                      />
-                    ))}
-                    <small>
-                      {m === 2
-                        ? t("Mehr", "More")
-                        : t("Häufiger", "More often")}
-                    </small>
+                  <section
+                    className="legend-bins"
+                    aria-label={t("Wertebereiche", "Value bands")}
+                  >
+                    {Array.from({ length: 5 }, (_, i) => {
+                      const limits = breaks[m];
+                      const boundary = (n: number) =>
+                        m === 2
+                          ? num(n / 1000, de) + (de ? " Tsd." : "k")
+                          : num(n, de) + "%";
+                      const text =
+                        i === 0
+                          ? "<" + boundary(limits[0])
+                          : i === 4
+                            ? "≥" + boundary(limits[3])
+                            : boundary(limits[i - 1]) +
+                              "–<" +
+                              boundary(limits[i]);
+                      return (
+                        <small key={i}>
+                          <i
+                            aria-hidden="true"
+                            style={{ background: "var(--dot" + i + ")" }}
+                          />
+                          {text}
+                        </small>
+                      );
+                    })}
                   </section>
                   <small className="nodata">
                     <i />

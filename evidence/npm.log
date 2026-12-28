@@ -1,0 +1,27 @@
+# npm audit report
+
+domutils  <=4.0.2
+Severity: high
+domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets() - https://github.com/advisories/GHSA-42h4-gpjh-8xhf
+domutils: Deeply nested documents make find() and findAll() take quadratic time - https://github.com/advisories/GHSA-qx47-vpjg-465w
+domutils: Deeply nested documents overflow the call stack during text extraction - https://github.com/advisories/GHSA-f3vc-4w2g-4762
+domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById() - https://github.com/advisories/GHSA-5pwf-qwq7-cwxj
+domutils: Comparing the positions of deeply nested nodes takes quadratic time - https://github.com/advisories/GHSA-pvqx-4ghw-x6gp
+domutils: Nested feed items multiply media objects in getFeed() - https://github.com/advisories/GHSA-67qx-9g9r-35qr
+fix available via `npm audit fix --force`
+Will install @astryxdesign/cli@0.7.11, which is a breaking change
+node_modules/htmlparser2/node_modules/domutils
+  htmlparser2  3.4.0 - 10.1.0
+  Depends on vulnerable versions of domutils
+  node_modules/htmlparser2
+    linkedom  >=0.1.0
+    Depends on vulnerable versions of htmlparser2
+    node_modules/linkedom
+      @astryxdesign/cli  >=0.7.12-canary.0085c0f
+      Depends on vulnerable versions of linkedom
+      node_modules/@astryxdesign/cli
+
+4 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

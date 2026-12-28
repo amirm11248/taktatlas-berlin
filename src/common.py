@@ -16,11 +16,21 @@ def rows(name):
 
 def sec(rawtime):
     h, m, s = map(int, rawtime.split(":"))
+    if h < 0 or not (0 <= m < 60 and 0 <= s < 60):
+        raise ValueError(f"Invalid GTFS time {rawtime!r}")
     return h * 3600 + m * 60 + s
 
 
 def active(day):
-    weekday = datetime.datetime.strptime(day, "%Y%m%d").strftime("%A").lower()
+    weekday = (
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
+    )[datetime.date.fromisoformat(day).weekday()]
     services = {
         r["service_id"]
         for r in rows("calendar")
@@ -28,9 +38,12 @@ def active(day):
     }
     for r in rows("calendar_dates"):
         if r["date"] == day:
-            (services.add if r["exception_type"] == "1" else services.discard)(
-                r["service_id"]
-            )
+            if r["exception_type"] == "1":
+                services.add(r["service_id"])
+            elif r["exception_type"] == "2":
+                services.discard(r["service_id"])
+            else:
+                raise ValueError("Invalid GTFS calendar exception")
     return services
 
 

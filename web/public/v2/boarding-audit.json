@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "verifiedTraceLegs": 28,
+  "dates": [
+    "20270105",
+    "20270107"
+  ],
+  "frozenCalls": {
+    "stopTimes": 5536778,
+    "trips": 242159,
+    "afterMidnightCalls": 205406
+  },
+  "walkLinkedPlatforms": 7208,
+  "excludedRemotePlatforms": {
+    "20270105": 17,
+    "20270107": 17
+  },
+  "checkedPlatformDepartureTimes": {
+    "20270105": 133935,
+    "20270107": 133935
+  }
+}

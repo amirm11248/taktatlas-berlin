@@ -1,0 +1,270 @@
+Sun Dec 27 10:35:37 CET 2026
+Darwin arm64
+hw.memsize: 8589934592
+v22.23.1
+Python 3.14.10
+8d2ecbef36f3d9551de397411817f7969762fe07
+d3aa55b2b98b2a575564ff5df311b7d59ff06466fdcf1b4277b923cdea31a986  web/public/data/areas.geojson
+e6c29333b69a4e74c1739d0aa8a7e14cf25f940065d49c26995f986971e95772  web/public/data/atlas.csv
+c08db678738171e4548d811d4c765b116e6fdca037d57592c1ae5cc4b59f614e  web/public/data/context.json
+fc9211b9f37cc25c172ccf0a7078ff9a8ebebcb720ac928dcce2dc908e5457cf  web/public/data/departures.csv
+b866bf32d62deae477f9e6ce811bdfb03d621ffd27fbffa04e5e6ee1fb097ee7  web/public/data/destinations.csv
+f9d1481151c7ea254de8431a7ba3f2b2de1c80e3141c42192ecfd4115d29d307  web/public/data/journeys.json
+066676265ab15b5972c85c73d700df13dee3931860ab2cefdecb402a8d9ac615  web/public/data/manifest.json
+50f47af1067679d9f9cd759de16442668e0016e533904f104683aa85dc55c423  web/public/data/map.json
+24cf30b10fc35f7c4c3e0b12ee14caf8da6097a4b05b5eaa9f039a5b8969dbcd  web/public/data/network.json.gz
+0583eebed75f97645b32471ab6363aec7a6dbedaf0aa93f127bc090e857c11e8  web/public/data/ranking.csv
+6d3bc91d11ded780f2bb044861a2ff05513b5fbb8e2e1981f84882320234c283  web/public/data/ranking.json
+73e24a8b47cda4ffdc801f87f5a47a7b4f02fb319c7d00791f8885e3457805a8  web/public/data/scenarios.csv
+912502f77e858c05c39ee6e34664f8e36a33d0995769683d3fc487947dad1d3d  web/public/data/sensitivity.csv
+b5da933d6a9804099dc482559a7e14220a99fb4cabb793188493182b23883287  web/public/data/simulation.json
+92bbbfce5ffca9b75ef8135dab40a16e6ea8016134d4fb3d6c83210804f4e79a  web/public/data/study.json
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+        0.29 real         0.20 user         0.02 sys
+            48644096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3938  page reclaims
+                 532  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 106  voluntary context switches
+                 370  involuntary context switches
+          3319386705  instructions retired
+           746379820  cycles elapsed
+            40550808  peak memory footprint
+exit=0
+python3 src/replay.py
+Interval replay agrees with all 6435 departures in both populations.
+All five runs reproduced for every interactive departure.
+        5.05 real         4.99 user         0.04 sys
+           110084096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9094  page reclaims
+                  60  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+                 968  involuntary context switches
+         84774200901  instructions retired
+         15591336110  cycles elapsed
+           103580080  peak memory footprint
+exit=0
+make -B data/cache/route
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+src/route.cpp:185:21: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  185 |     trips.push_back(move(v));
+      |                     ^
+      |                     std::
+1 warning generated.
+        1.30 real         0.65 user         0.37 sys
+           142868480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10144  page reclaims
+                4369  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+                2127  voluntary context switches
+                1443  involuntary context switches
+           168741120  instructions retired
+            83530167  cycles elapsed
+             1540456  peak memory footprint
+exit=0
+make verify
+.venv/bin/python tests/test_router.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.570s
+
+OK
+.venv/bin/python tests/check_data.py
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+Raw VBB calendar, M4 and every leg of the eight exported journeys verified.
+       10.70 real         8.91 user         0.24 sys
+            86818816  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               26080  page reclaims
+                 550  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+                 339  voluntary context switches
+               15113  involuntary context switches
+            84595557  instructions retired
+            36059126  cycles elapsed
+             1556840  peak memory footprint
+exit=0
+.venv/bin/python tests/check_walks.py
+144 origins, 2838 stop distances verified by SciPy
+        3.26 real         1.56 user         0.28 sys
+           399622144  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               46952  page reclaims
+                1047  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 789  voluntary context switches
+               10485  involuntary context switches
+         21830948730  instructions retired
+          5384220132  cycles elapsed
+           404439832  peak memory footprint
+exit=0
+npm ci --prefix web
+
+added 271 packages, and audited 278 packages in 12s
+
+51 packages are looking for funding
+  run `npm fund` for details
+
+4 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+       12.28 real         5.23 user         8.55 sys
+           333332480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               97309  page reclaims
+                2992  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  27  messages sent
+                  86  messages received
+                   0  signals received
+               12125  voluntary context switches
+              316334  involuntary context switches
+         67360145738  instructions retired
+         36928899903  cycles elapsed
+           775832888  peak memory footprint
+exit=0
+make web
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+python3 tools/package.py
+cd web && npm run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2926 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.89 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-C_WuvrpA.css                             477.95 kB │ gzip:  80.10 kB
+dist/assets/download-Dbx9cSUK.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-7IoAR3Dp.js                          15.61 kB │ gzip:   6.71 kB
+dist/assets/Details-CgtmUMDk.js                             17.35 kB │ gzip:   7.44 kB
+dist/assets/index-B-0-XMGf.js                              670.40 kB │ gzip: 216.20 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 543ms
+        3.85 real         2.46 user         0.62 sys
+           423542784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               49847  page reclaims
+                1459  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                 122  signals received
+                3622  voluntary context switches
+               17756  involuntary context switches
+           323844245  instructions retired
+           173988955  cycles elapsed
+             1524072  peak memory footprint
+exit=0
+make qa
+cd web && npm test
+
+> test
+> node qa.mjs
+
+Passed 1440 900 en-GB
+Passed 375 812 de-DE
+Passed 1024 768 en-US
+Passed 1280 720 de-DE
+Passed 320 700 fr-FR
+No script, HTTP, console or automated accessibility errors. Invalid study and stale map rejected.
+Errors: []
+       67.25 real        45.37 user        13.06 sys
+           454459392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1099355  page reclaims
+               35287  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               49649  messages sent
+               25422  messages received
+                  42  signals received
+               12378  voluntary context switches
+              577893  involuntary context switches
+            87106074  instructions retired
+            47741494  cycles elapsed
+             1524072  peak memory footprint
+exit=0

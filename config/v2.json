@@ -1,0 +1,1 @@
+{"schema":2,"snapshot":"5bf0855623e2","timezone":"Europe/Berlin","dates":["20270105","20270107"],"start":23400,"seconds":7200,"earlier":22500,"walkLimit":720,"speeds":[12,10,14],"thresholds":[900,600,1200],"priority":[80,70,90],"overheadMinutes":[0,5,10,15],"gap":[960,2400],"separation":240,"agency":"796","bus":"700","coverage":0.9}

@@ -1,0 +1,44 @@
+20270105 [12, 900, 23400, 0, 0] 31757 matched
+20270105 [12, 600, 23400, 0, 0] 31757 matched
+20270105 [12, 1200, 23400, 0, 0] 31757 matched
+20270105 [10, 900, 23400, 0, 0] 31757 matched
+20270105 [10, 600, 23400, 0, 0] 31757 matched
+20270105 [10, 1200, 23400, 0, 0] 31757 matched
+20270105 [14, 900, 23400, 0, 0] 31757 matched
+20270105 [14, 600, 23400, 0, 0] 31757 matched
+20270105 [14, 1200, 23400, 0, 0] 31757 matched
+20270105 [12, 900, 22500, 0, 0] 31757 matched
+20270105 [12, 900, 23400, 60, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 150] 31757 matched
+20270107 [12, 900, 23400, 0, 0] 31757 matched
+20270107 [12, 600, 23400, 0, 0] 31757 matched
+20270107 [12, 1200, 23400, 0, 0] 31757 matched
+20270107 [10, 900, 23400, 0, 0] 31757 matched
+20270107 [10, 600, 23400, 0, 0] 31757 matched
+20270107 [10, 1200, 23400, 0, 0] 31757 matched
+20270107 [14, 900, 23400, 0, 0] 31757 matched
+20270107 [14, 600, 23400, 0, 0] 31757 matched
+20270107 [14, 1200, 23400, 0, 0] 31757 matched
+20270107 [12, 900, 22500, 0, 0] 31757 matched
+20270107 [12, 900, 23400, 60, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 150] 31757 matched
+       27.84 real        29.00 user         0.38 sys
+           247889920  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               59386  page reclaims
+                 279  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1538  voluntary context switches
+               19801  involuntary context switches
+         34073456403  instructions retired
+          8900037751  cycles elapsed
+           250348144  peak memory footprint

@@ -182,7 +182,7 @@ int main(int argc, char **argv) {
       fscanf(f, "%d%d%d%d%d", &c.s, &c.a, &c.d, &c.p, &c.q);
     if (!(day & mask))
       v.clear();
-    trips.push_back(move(v));
+    trips.push_back(std::move(v));
   }
   if (extra >= 0) {
     trips.push_back(trips.at(extra));
@@ -193,12 +193,17 @@ int main(int argc, char **argv) {
       c.d += offset;
     }
   }
-  for (int k = 0; k < (int)trips.size(); k++)
-    for (int j = 0; j < (int)trips[k].size(); j++) {
-      auto c = trips[k][j];
+  for (int k = 0; k < (int)trips.size(); k++) {
+    const auto &calls = trips[k];
+    int lastDrop = static_cast<int>(calls.size()) - 1;
+    while (lastDrop >= 0 && !calls[lastDrop].q)
+      --lastDrop;
+    for (int j = 0; j < lastDrop; ++j) {
+      auto c = calls[j];
       if (c.p)
         deps[c.s].push_back({c.d, k, j});
     }
+  }
   for (auto &v : deps)
     stable_sort(v.begin(), v.end());
   vector<int> ids;
@@ -228,10 +233,11 @@ int main(int argc, char **argv) {
     run();
     return 0;
   }
-  thread p(run), q(run);
+  vector<thread> workers;
+  const int count = step == 60 ? 6 : 3;
+  for (int j = 1; j < count; ++j) workers.emplace_back(run);
   run();
-  p.join();
-  q.join();
+  for (auto &worker : workers) worker.join();
   for (int o : ids)
     for (auto r : output[o])
       printf("%d %d %d %d %d %d %d\n", o, r.board, r.walk, r.school, r.deadline,

@@ -88,7 +88,7 @@ export function pilotResult(study: Study, option: number, de: boolean) {
 export const names = (t: T) => [
   t("Bus & Bahn", "Transit"),
   t("Schule", "School"),
-  t("Betriebe", "Businesses"),
+  t("Gewerbe", "Registrations"),
 ];
 export const norm = (s: string) =>
   s

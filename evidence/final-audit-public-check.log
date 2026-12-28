@@ -1,0 +1,100 @@
+
+added 112 packages, and audited 119 packages in 7s
+
+18 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+python3 tests/test_router.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.677s
+
+OK
+python3 tests/test_intervals.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.082s
+
+OK
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+python3 tests/check_v2.py
+20270105 31757 140 lines, all 52 rankings and area sums passed
+20270107 31757 140 lines, all 52 rankings and area sums passed
+faa0979cc8e0f652 63514 distinct candidates, manifest, destinations and paired chronology passed
+python3 tools/package.py
+446 source archive entries verified
+cd web && npm run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2928 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.90 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-Cmynxdgn.css                             532.28 kB │ gzip:  89.29 kB
+dist/assets/download-C0pGKDok.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-CYPfq3ld.js                          15.70 kB │ gzip:   6.73 kB
+dist/assets/Decision-Ckj2-dJu.js                            18.45 kB │ gzip:   7.72 kB
+dist/assets/Details-DrdCPs5Z.js                             22.19 kB │ gzip:   9.21 kB
+dist/assets/index-EM0KerYt.js                              674.06 kB │ gzip: 217.63 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.76s
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/seconds.cpp -o data/cache/seconds
+python3 src/replay.py
+Interval replay agrees with all 6435 departures in both populations.
+All five runs reproduced for every interactive departure.
+python3 src/replay_v2.py
+20270105 [12, 900, 23400, 0, 0] 31757 matched
+20270105 [12, 600, 23400, 0, 0] 31757 matched
+20270105 [12, 1200, 23400, 0, 0] 31757 matched
+20270105 [10, 900, 23400, 0, 0] 31757 matched
+20270105 [10, 600, 23400, 0, 0] 31757 matched
+20270105 [10, 1200, 23400, 0, 0] 31757 matched
+20270105 [14, 900, 23400, 0, 0] 31757 matched
+20270105 [14, 600, 23400, 0, 0] 31757 matched
+20270105 [14, 1200, 23400, 0, 0] 31757 matched
+20270105 [12, 900, 22500, 0, 0] 31757 matched
+20270105 [12, 900, 23400, 60, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 150] 31757 matched
+20270107 [12, 900, 23400, 0, 0] 31757 matched
+20270107 [12, 600, 23400, 0, 0] 31757 matched
+20270107 [12, 1200, 23400, 0, 0] 31757 matched
+20270107 [10, 900, 23400, 0, 0] 31757 matched
+20270107 [10, 600, 23400, 0, 0] 31757 matched
+20270107 [10, 1200, 23400, 0, 0] 31757 matched
+20270107 [14, 900, 23400, 0, 0] 31757 matched
+20270107 [14, 600, 23400, 0, 0] 31757 matched
+20270107 [14, 1200, 23400, 0, 0] 31757 matched
+20270107 [12, 900, 22500, 0, 0] 31757 matched
+20270107 [12, 900, 23400, 60, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 150] 31757 matched
+Source, distribution and checksums agree for faa0979cc8e0f652
+Audited source archive reproduced byte for byte from the extracted download.

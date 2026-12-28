@@ -1,3 +1,4 @@
+import { summary } from "./generated";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -33,7 +34,10 @@ export default function Overview({
   const lead = ranking.routes[0],
     variant = lead.variants.find((v) => v.time === lead.time)!,
     sample = variant.sample!;
-  const gaps = num(study.areas.Berlin.days[0]!.poor, de);
+  const result = summary.days["20270105"],
+    gaps = num(result.city[2], de);
+  const reach = result.best[0][5] as number[],
+    access = result.best[1][5] as number[];
   const area = study.areas[lead.zones[0][0]].name;
   const leave = clock(sample.leave),
     board = clock(sample.board),
@@ -152,14 +156,14 @@ export default function Overview({
             <header className="caption opening">
               <h1 tabIndex={-1}>
                 {t(
-                  "Wo fehlt Berlin ein Bus?",
-                  "Where does Berlin need another bus?",
+                  "Wo hilft Berlin eine zusätzliche Busfahrt?",
+                  "Where would one extra bus help Berlin most?",
                 )}
               </h1>
               <p>
                 {t(
-                  `Für ${gaps} Menschen reichen 15 Minuten oft nicht, um in Bus oder Bahn einzusteigen. Wir testen, wo eine zusätzliche Fahrt hilft.`,
-                  `For ${gaps} Berliners, 15 minutes often isn’t enough to catch a bus or train. We tested where one extra trip could help.`,
+                  `5. Januar 2027 · 06:30–08:30 Uhr. Wir vergleichen ${num(result.audit.minutes, de)} mögliche Abfahrten. Welche schließt die meisten Lücken?`,
+                  `5 January 2027 · 06:30–08:30. We compare ${num(result.audit.minutes, de)} possible departures. Which closes the most gaps?`,
                 )}
               </p>
               <footer>
@@ -178,7 +182,7 @@ export default function Overview({
                   {t("So funktioniert’s", "Scroll to see how")}{" "}
                   <ArrowDown size={18} />
                 </button>
-                <a className="jump" href="?view=ranking&simulate=1">
+                <a className="jump" href="?view=ranking&objective=access">
                   {t("Selbst testen", "Try it yourself")}{" "}
                   <ArrowRight size={18} />
                 </a>
@@ -187,7 +191,11 @@ export default function Overview({
             <section className="caption gap-story" tabIndex={-1}>
               <small>
                 <Footprints size={18} />
-                {area} · {t("Dienstagmorgen", "Tuesday morning")}
+                {area} ·{" "}
+                {t(
+                  "Beispiel aus der früheren Studie",
+                  "Example from the earlier study",
+                )}
               </small>
               <h2>
                 {t("Kein Bus in 15 Minuten.", "No ride within 15 minutes.")}
@@ -277,51 +285,51 @@ export default function Overview({
       <section className="outcome">
         <section>
           <small>{t("Berlinweit", "Across Berlin")}</small>
-          <h2>
-            {t(
-              `${ranking.routes.length} Linien. Wo hilft die Fahrt am meisten?`,
-              `${ranking.routes.length} lines. Who benefits most?`,
-            )}
-          </h2>
+          <h2>{t("Eine Fahrt. Vier Ziele.", "One trip. Four priorities.")}</h2>
           <p>
             {t(
-              `Wir haben ${num(ranking.tested, de)} Abfahrten verglichen. Die größte Wirkung hätte Linie ${lead.line} um ${clock(lead.time)} Uhr. Für rund ${num(lead.people, de)} Menschen gäbe es mindestens eine neue Möglichkeit, in 15 Minuten einzusteigen.`,
-              `We tested ${num(ranking.tested, de)} departure times. Line ${lead.line} at ${clock(lead.time)} came first. About ${num(lead.people, de)} residents would gain at least one new chance to board within 15 minutes.`,
+              `Linie ${result.best[0][0]} erreicht mit einer Zusatzfahrt ${num(reach[0], de)} Menschen. Linie ${result.best[1][0]} erreicht nur ${num(access[0], de)}, öffnet aber insgesamt mehr Zeit zum Einsteigen.`,
+              `An extra trip on line ${result.best[0][0]} reaches ${num(reach[0], de)} residents. Line ${result.best[1][0]} reaches only ${num(access[0], de)}, yet opens up more time to board overall.`,
             )}
           </p>
           <p className="note">
             {t(
-              `Bei mindestens 5 von 24 getesteten Starts verfehlen ${gaps} Menschen das 15-Minuten-Ziel. Wie viele tatsächlich mitfahren würden, ist offen.`,
-              `We estimate that ${gaps} residents miss the 15-minute window for at least 5 of 24 Tuesday starts. Actual ridership is unknown.`,
+              `${gaps} von ${num(result.city[0], de)} Menschen leben in Blöcken, in denen der Einstieg binnen 15 Minuten für weniger als 80 % der Startzeit gelingt. Wir zählen Chancen, keine Fahrgäste.`,
+              `${gaps} of ${num(result.city[0], de)} residents live in blocks where boarding within 15 minutes works for less than 80% of the window. We measure opportunities, not ridership.`,
             )}
           </p>
         </section>
-        <figure
-          data-picture
-          aria-label={t("Beste Vorschläge", "Leading proposals")}
-        >
+        <figure data-picture>
           <figcaption>
             {t(
-              "Menschen, die profitieren könnten",
-              "Residents who could benefit",
+              "Je Ziel die führende Abfahrt · 05.01.2027",
+              "Leading departure by objective · 5 Jan 2027",
             )}
           </figcaption>
-          {ranking.routes.slice(0, 3).map((r, i) => (
-            <a key={r.line} href={"?view=ranking&line=" + r.line}>
+          {result.best.map((r, i) => (
+            <a
+              key={i}
+              href={
+                "?view=ranking&objective=" +
+                ["reach", "access", "equity", "efficiency"][i]
+              }
+            >
               <b>
                 <BusFront size={19} />
-                {r.line}
+                {String(r[0])}
               </b>
-              <strong>{clock(r.time)}</strong>
+              <strong>{clock(Number(r[2]))}</strong>
               <strong>
-                {num(r.people, de)} <ArrowRight size={18} />
+                {
+                  [
+                    t("Reichweite", "Reach"),
+                    t("Erreichbarkeit", "Access"),
+                    t("Häufige Lücken", "Frequent gaps"),
+                    t("Pro Fahrminute", "Per service minute"),
+                  ][i]
+                }{" "}
+                <ArrowRight size={18} />
               </strong>
-              <i
-                style={{
-                  width: (100 * r.people) / lead.people + "%",
-                  transform: `scaleX(clamp(0,calc(var(--reveal,1) * 1.4 - ${i * 0.2}),1))`,
-                }}
-              />
             </a>
           ))}
         </figure>
@@ -330,11 +338,11 @@ export default function Overview({
             {t("Alle Linien vergleichen", "Compare all lines")}{" "}
             <ArrowRight size={20} />
           </a>
-          <a href="?view=ranking&simulate=1">
+          <a href="?view=ranking&objective=access">
             <MapPinned size={20} />
             {t("Zusatzfahrt simulieren", "Simulate a bus trip")}
           </a>
-          <a href="?view=ranking&focus=limited">
+          <a href="?view=ranking&objective=equity">
             {t("Nur häufige Lücken vergleichen", "Compare frequent gaps")}{" "}
             <ArrowRight size={18} />
           </a>

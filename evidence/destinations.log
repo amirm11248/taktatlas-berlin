@@ -1,0 +1,34 @@
+reach 6457 256 27060 314614658 26640 2460 [9215, 1598855, 531484, 2007, 7199, 158766, 1456658]
+access 12541 395 29460 314634652 28740 2160 [6339, 1881747, 1205611, 2457, 6153, 751805, 1412725]
+equity 12513 395 26940 314634650 26340 2160 [4008, 1803805, 1439925, 2457, 3738, 906118, 1715577]
+efficiency 4638 353 24480 314631783 23760 540 [1650, 870963, 315053, 795, 1650, 266471, 869991]
+None 300 79.77492829100811
+6457 300 78.28627924999455
+{'id': '5bf0855623e2-20270105-314614658-420-36f135d3a9834327', 'index': 6457, 'line': '256', 'time': 27060, 'step': 300, 'pop': 3897829, 'deadlineReach': 4637, 'deadlineBefore': 53382554, 'deadlineAfter': 53387342, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258106919, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262368586332, 'registrationsDenominator': 93547896}
+12541 300 77.52689512500365
+{'id': '5bf0855623e2-20270105-314634652-720-70494d6b63106aa8', 'index': 12541, 'line': '395', 'time': 29460, 'step': 300, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 53382554, 'deadlineAfter': 53382554, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258091068, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262015262396, 'registrationsDenominator': 93547896}
+12513 300 53.74725791699893
+{'id': '5bf0855623e2-20270105-314634650-600-70494d6b63106aa8', 'index': 12513, 'line': '395', 'time': 26940, 'step': 300, 'pop': 3897829, 'deadlineReach': 4524, 'deadlineBefore': 53382554, 'deadlineAfter': 53389010, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258090611, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262008445199, 'registrationsDenominator': 93547896}
+4638 300 61.276390707993414
+{'id': '5bf0855623e2-20270105-314631783-720-29373991ec6da869', 'index': 4638, 'line': '353', 'time': 24480, 'step': 300, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 53382554, 'deadlineAfter': 53382554, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258087545, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12261960755825, 'registrationsDenominator': 93547896}
+None 60 170.8814689169958
+12541 60 134.97879895899678
+{'id': '5bf0855623e2-20270105-314634652-720-70494d6b63106aa8', 'index': 12541, 'line': '395', 'time': 29460, 'step': 60, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 259180240, 'deadlineAfter': 259180240, 'deadlineDenominator': 350804610, 'schoolsBefore': 1289730652, 'schoolsAfter': 1289753266, 'schoolsDenominator': 467739480, 'registrationsBefore': 61151853594521, 'registrationsAfter': 61152267291231, 'registrationsDenominator': 467739480}
+     2943.01 real      2709.24 user        15.35 sys
+           380452864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              258928  page reclaims
+                1268  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 862  voluntary context switches
+             2224843  involuntary context switches
+         24374032176  instructions retired
+          6949836320  cycles elapsed
+           435225416  peak memory footprint

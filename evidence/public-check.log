@@ -1,0 +1,119 @@
+
+added 271 packages, and audited 278 packages in 6s
+
+51 packages are looking for funding
+  run `npm fund` for details
+
+4 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/seconds.cpp -o data/cache/seconds
+python3 src/replay.py
+Interval replay agrees with all 6435 departures in both populations.
+All five runs reproduced for every interactive departure.
+python3 src/replay_v2.py
+20270105 [12, 900, 23400, 0, 0] 31757 matched
+20270105 [12, 600, 23400, 0, 0] 31757 matched
+20270105 [12, 1200, 23400, 0, 0] 31757 matched
+20270105 [10, 900, 23400, 0, 0] 31757 matched
+20270105 [10, 600, 23400, 0, 0] 31757 matched
+20270105 [10, 1200, 23400, 0, 0] 31757 matched
+20270105 [14, 900, 23400, 0, 0] 31757 matched
+20270105 [14, 600, 23400, 0, 0] 31757 matched
+20270105 [14, 1200, 23400, 0, 0] 31757 matched
+20270105 [12, 900, 22500, 0, 0] 31757 matched
+20270105 [12, 900, 23400, 60, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 150] 31757 matched
+20270107 [12, 900, 23400, 0, 0] 31757 matched
+20270107 [12, 600, 23400, 0, 0] 31757 matched
+20270107 [12, 1200, 23400, 0, 0] 31757 matched
+20270107 [10, 900, 23400, 0, 0] 31757 matched
+20270107 [10, 600, 23400, 0, 0] 31757 matched
+20270107 [10, 1200, 23400, 0, 0] 31757 matched
+20270107 [14, 900, 23400, 0, 0] 31757 matched
+20270107 [14, 600, 23400, 0, 0] 31757 matched
+20270107 [14, 1200, 23400, 0, 0] 31757 matched
+20270107 [12, 900, 22500, 0, 0] 31757 matched
+20270107 [12, 900, 23400, 60, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 150] 31757 matched
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+python3 tests/test_router.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.337s
+
+OK
+python3 tests/test_intervals.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.081s
+
+OK
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+python3 tests/check_v2.py
+20270105 31757 140 lines, all 52 rankings and area sums passed
+20270107 31757 140 lines, all 52 rankings and area sums passed
+327ac89194600123 63514 distinct candidates, manifest, destinations and paired chronology passed
+python3 tools/package.py
+427 source archive entries verified
+cd web && npm run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2928 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.90 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-Cwlly4Co.css                             535.51 kB │ gzip:  89.81 kB
+dist/assets/download-D_dYRCsE.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-DcSO53jy.js                          15.70 kB │ gzip:   6.73 kB
+dist/assets/Decision-CYf6Yhx6.js                            18.15 kB │ gzip:   7.62 kB
+dist/assets/Details-ji_A9-Ys.js                             21.01 kB │ gzip:   8.79 kB
+dist/assets/index-Bjjke78t.js                              673.87 kB │ gzip: 217.51 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.45s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.3s of the 4.4s build (97%).
+
+  total  %build  calls    avg   max  callback
+   3.4s     77%      7  489ms  3.4s  plugin vite:css · transform
+   3.3s     75%      1   3.3s  3.3s  plugin vite:asset · load
+      -       -      7      -     -  plugin @tailwindcss/vite:generate:build · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+Some callbacks overlapped, so the rows add up to more than 4.3s.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+Source, distribution and checksums agree for 327ac89194600123
+
+Public replay and build passed from the extracted source package. Rebuilt source ZIP matches byte for byte.

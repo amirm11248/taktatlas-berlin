@@ -1,0 +1,80 @@
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2928 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.90 kB │ gzip:   0.90 kB
+dist/assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2      9.33 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2          46.62 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-CwWlnjR_.woff2         106.08 kB
+dist/assets/maplibre-gl-worker-CLgqgpg1.mjs                506.83 kB
+dist/assets/index-Do6NzTXE.css                             532.91 kB │ gzip:  89.41 kB
+dist/assets/download-DiucuVMp.js                             0.26 kB │ gzip:   0.21 kB
+dist/assets/Simulation-DCxmA9mU.js                          15.70 kB │ gzip:   6.73 kB
+dist/assets/Decision-hJe93N10.js                            18.35 kB │ gzip:   7.69 kB
+dist/assets/Details-D5HgCFkw.js                             22.19 kB │ gzip:   9.21 kB
+dist/assets/index-DXCENvVe.js                              674.07 kB │ gzip: 217.63 kB
+dist/assets/maplibre-gl-Cph-Y6EI.js                        983.57 kB │ gzip: 260.93 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.87s
+
+> test
+> node qa.mjs
+
+Passed 1440 900 en-GB
+Passed 375 812 de-DE
+Passed 768 1024 de-DE
+Passed 1024 768 en-US
+Passed 1280 720 de-DE
+Passed 320 700 fr-FR
+No script, HTTP, console or automated accessibility errors. Invalid study and stale map rejected.
+Errors: []
+159.0.8154.113 /taktatlas-berlin/
+{
+  mobile: false,
+  query: '',
+  ready: 366.5,
+  cls: 0.00003043607232992541,
+  lcp: 368,
+  longestTask: 0
+}
+{
+  mobile: false,
+  query: '?view=ranking',
+  ready: 955.0999999940395,
+  cls: 0.00003043607232992541,
+  lcp: 528,
+  longestTask: 0
+}
+{ latency: 18, changed: true }
+{
+  mobile: true,
+  query: '',
+  ready: 1882.8999999910593,
+  cls: 0.00010278966669902207,
+  lcp: 1712,
+  longestTask: 81
+}
+{
+  mobile: true,
+  query: '?view=ranking',
+  ready: 1750.7999999970198,
+  cls: 0,
+  lcp: 1400,
+  longestTask: 91
+}
+{ latency: 33.79999999701977, changed: true }

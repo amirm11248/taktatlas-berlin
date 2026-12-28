@@ -1,0 +1,211 @@
+.venv/bin/python tools/rebuild.py
+Stage ./data/stage-esz97wzk
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/route.cpp -o data/cache/route
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/walk.cpp -o data/cache/walk
+.venv/bin/python src/schedule.py
+315124156 [('Antonplatz (Berlin)', 'de:11000:900140011::8', 25620), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::6', 25740), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::2', 25860), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::13', 25980), ('S Hackescher Markt (Berlin)', 'de:11000:900100002::1', 26880)]
+315123644 [('S Hackescher Markt (Berlin)', 'de:11000:900100002::2', 24600), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::12', 25380), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::1', 25500), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::5', 25620), ('Antonplatz (Berlin)', 'de:11000:900140011::7', 25740)]
+19703 trips in analysis horizon
+.venv/bin/python src/schedule.py --wide
+315124156 [('Antonplatz (Berlin)', 'de:11000:900140011::8', 25620), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::6', 25740), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::2', 25860), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::13', 25980), ('S Hackescher Markt (Berlin)', 'de:11000:900100002::1', 26880)]
+315123644 [('S Hackescher Markt (Berlin)', 'de:11000:900100002::2', 24600), ('Berlin, Greifswalder Str./Danziger Str.', 'de:11000:900110020::12', 25380), ('S Greifswalder Str. (Berlin)', 'de:11000:900110003::1', 25500), ('Berlin, Greifswalder Str./Ostseestr.', 'de:11000:900110016::5', 25620), ('Antonplatz (Berlin)', 'de:11000:900140011::7', 25740)]
+24807 trips in analysis horizon
+cp web/public/data/map.json data/cache/legacy-map.json
+.venv/bin/python src/geo.py
+542 areas 2805 business cells 371700 registrations in Berlin
+208269 edges 23449 map lines
+origin snap distances [  41.71677286   70.09137562   86.61955505  160.26074226 2018.12814325] OSZ max 86.28422637883659 business excluded 62
+mv data/cache/legacy-map.json web/public/data/map.json
+.venv/bin/python src/input.py
+cd data/cache && ./walk <graph >links && ./route 1 -1 0 300 1.2 0 >tue
+.venv/bin/python tests/check_walks.py
+144 origins, 2838 stop distances verified by SciPy
+.venv/bin/python src/candidates.py
+20270105 Counter({'minutes': 31757, 'outsideMinutes': 17857, 'pairs': 6038, 'gaps': 2548, 'short': 2228, 'outsidePairs': 1182, 'patterns': 758, 'routes': 222, 'lines': 140, 'long': 80}) {'excluded': ['M76', '314694920', 20400, 21240], 'retained': ['161', '314577232', 20400, 22740]}
+20270107 Counter({'minutes': 31757, 'outsideMinutes': 17857, 'pairs': 6038, 'gaps': 2548, 'short': 2228, 'outsidePairs': 1182, 'patterns': 758, 'routes': 222, 'lines': 140, 'long': 80}) {'excluded': ['M76', '314694920', 20400, 21240], 'retained': ['161', '314577232', 20400, 22740]}
+.venv/bin/python src/quality.py
+{'a_lor_plr_2021': 542, 'a_verbindungspunkte': 152704, 'b_strassenelemente': 209194, 'schulen': 929, 'ua_einwohnerdichte_2025': 26613}
+{'pop': 3913505, 'valid': 3897829, 'snapMetres': [41.716772864185145, 86.61955504634314, 160.2607422640825, 2018.1281432541389], 'excludedBlocks': 153, 'schoolCodes': 34, 'schoolMaxMetres': 86.28422637883659, 'retainedRegistrations': 370846, 'cells': 2805, 'excludedCells': 62, 'weakComponents': 18172, 'oneWay': 128481, 'wfs': {'a_lor_plr_2021': 542, 'a_verbindungspunkte': 152704, 'b_strassenelemente': 209194, 'schulen': 929, 'ua_einwohnerdichte_2025': 26613}, 'wfsReported': {'a_verbindungspunkte': 152704, 'b_strassenelemente': 209194, 'schulen': 929, 'ua_einwohnerdichte_2025': 26613}, 'platformsAtSharedPoints': 78, 'noCoordinates': 0, 'active': {'20270105': 69095, '20270110': 38232, '20270107': 69193}, 'transferTypes': Counter({'2': 48512, '1': 3898}), 'specificTransfers': 7743, 'blockIds': 31151, 'shapeWarnings': {'20270105': 45, '20270107': 45}, 'frequencyRows': 0}
+.venv/bin/python src/compare.py
+20270105 [12, 900, 23400, 0, 0]
+21299 [6339, 1881747, 1205611, 2457, 6153, 751805, 1412725]
+20270105 [12, 600, 23400, 0, 0]
+27932 [25125, 5040404, 29016, 372, 20243, 0, 30278]
+20270105 [12, 1200, 23400, 0, 0]
+11939 [2065, 949434, 640295, 1222, 2065, 538693, 949434]
+20270105 [10, 900, 23400, 0, 0]
+24971 [14089, 3445667, 1012109, 2312, 12649, 666197, 1061312]
+20270105 [10, 600, 23400, 0, 0]
+28199 [56686, 5714802, 13098, 150, 36066, 0, 471428]
+20270105 [10, 1200, 23400, 0, 0]
+16041 [6912, 2792170, 667265, 2312, 6824, 500633, 687222]
+20270105 [14, 900, 23400, 0, 0]
+17239 [7905, 1398006, 688047, 2982, 6711, 423955, 1258542]
+20270105 [14, 600, 23400, 0, 0]
+27307 [21802, 4297046, 56916, 372, 16972, 0, 71792]
+20270105 [14, 1200, 23400, 0, 0]
+8695 [2806, 995125, 995125, 2806, 2806, 995125, 995125]
+20270105 [12, 900, 22500, 0, 0]
+20808 [8252, 2455209, 207237, 678, 6474, 549, 398926]
+20270105 [12, 900, 23400, 60, 0]
+19049 [6153, 28952, 19647, 2457, 0, 12580, 22534]
+20270105 [12, 900, 23400, 300, 0]
+14299 [4883, 6783, 4071, 2452, 0, 2143, 4938]
+20270105 [12, 900, 23400, 300, 150]
+15182 [6465, 6715, 2301, 2051, 0, 1148, 4655]
+20270107 [12, 900, 23400, 0, 0]
+21299 [6339, 1881747, 1205611, 2457, 6153, 751805, 1412725]
+20270107 [12, 600, 23400, 0, 0]
+27932 [25125, 5040404, 29016, 372, 20243, 0, 30278]
+20270107 [12, 1200, 23400, 0, 0]
+11939 [2065, 949434, 640295, 1222, 2065, 538693, 949434]
+20270107 [10, 900, 23400, 0, 0]
+24971 [14089, 3445667, 1012109, 2312, 12649, 666197, 1061312]
+20270107 [10, 600, 23400, 0, 0]
+28199 [56686, 5714802, 13098, 150, 36066, 0, 471428]
+20270107 [10, 1200, 23400, 0, 0]
+16041 [6912, 2792170, 667265, 2312, 6824, 500633, 687222]
+20270107 [14, 900, 23400, 0, 0]
+17239 [7905, 1398006, 688047, 2982, 6711, 423955, 1258542]
+20270107 [14, 600, 23400, 0, 0]
+27307 [21802, 4297046, 56916, 372, 16972, 0, 71792]
+20270107 [14, 1200, 23400, 0, 0]
+8695 [2806, 995125, 995125, 2806, 2806, 995125, 995125]
+20270107 [12, 900, 22500, 0, 0]
+20808 [8252, 2455209, 207237, 678, 6474, 549, 398926]
+20270107 [12, 900, 23400, 60, 0]
+19049 [6153, 28952, 19647, 2457, 0, 12580, 22534]
+20270107 [12, 900, 23400, 300, 0]
+14299 [4883, 6783, 4071, 2452, 0, 2143, 4938]
+20270107 [12, 900, 23400, 300, 150]
+15182 [6465, 6715, 2301, 2051, 0, 1148, 4655]
+.venv/bin/python src/publish_v2.py
+20270105 [3897829, 27392363141, 131311, 376211489] [['256', 6457, 27060, 'Zentralfriedhof (Berlin)', 2460, [9215, 1598855, 531484, 2007, 7199]], ['395', 12541, 29460, 'Wodanstr. (Berlin)', 2160, [6339, 1881747, 1205611, 2457, 6153]], ['395', 12513, 26940, 'Wodanstr. (Berlin)', 2160, [4008, 1803805, 1439925, 2457, 3738]], ['353', 4638, 24480, 'Campus Buch (Berlin)', 540, [1650, 870963, 315053, 795, 1650]]]
+20270107 [3897829, 27392363141, 131311, 376211489] [['256', 6457, 27060, 'Zentralfriedhof (Berlin)', 2460, [9215, 1598855, 531484, 2007, 7199]], ['395', 12541, 29460, 'Wodanstr. (Berlin)', 2160, [6339, 1881747, 1205611, 2457, 6153]], ['395', 12513, 26940, 'Wodanstr. (Berlin)', 2160, [4008, 1803805, 1439925, 2457, 3738]], ['353', 4638, 24480, 'Campus Buch (Berlin)', 540, [1650, 870963, 315053, 795, 1650]]]
+.venv/bin/python src/destinations_v2.py
+reach 6457 256 27060 314614658 26640 2460 [9215, 1598855, 531484, 2007, 7199, 158766, 1456658]
+access 12541 395 29460 314634652 28740 2160 [6339, 1881747, 1205611, 2457, 6153, 751805, 1412725]
+equity 12513 395 26940 314634650 26340 2160 [4008, 1803805, 1439925, 2457, 3738, 906118, 1715577]
+efficiency 4638 353 24480 314631783 23760 540 [1650, 870963, 315053, 795, 1650, 266471, 869991]
+None 300 61.351193291993695
+6457 300 59.2106042910018
+{'id': '5bf0855623e2-20270105-314614658-420-36f135d3a9834327', 'index': 6457, 'line': '256', 'time': 27060, 'step': 300, 'pop': 3897829, 'deadlineReach': 4637, 'deadlineBefore': 53382554, 'deadlineAfter': 53387342, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258106919, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262368586332, 'registrationsDenominator': 93547896}
+12541 300 56.49096650000138
+{'id': '5bf0855623e2-20270105-314634652-720-70494d6b63106aa8', 'index': 12541, 'line': '395', 'time': 29460, 'step': 300, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 53382554, 'deadlineAfter': 53382554, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258091068, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262015262396, 'registrationsDenominator': 93547896}
+12513 300 52.42278825001267
+{'id': '5bf0855623e2-20270105-314634650-600-70494d6b63106aa8', 'index': 12513, 'line': '395', 'time': 26940, 'step': 300, 'pop': 3897829, 'deadlineReach': 4524, 'deadlineBefore': 53382554, 'deadlineAfter': 53389010, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258090611, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12262008445199, 'registrationsDenominator': 93547896}
+4638 300 50.76712725000107
+{'id': '5bf0855623e2-20270105-314631783-720-29373991ec6da869', 'index': 4638, 'line': '353', 'time': 24480, 'step': 300, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 53382554, 'deadlineAfter': 53382554, 'deadlineDenominator': 70160922, 'schoolsBefore': 258087545, 'schoolsAfter': 258087545, 'schoolsDenominator': 93547896, 'registrationsBefore': 12261941499541, 'registrationsAfter': 12261960755825, 'registrationsDenominator': 93547896}
+None 60 166.63470741698984
+12541 60 187.404538917006
+{'id': '5bf0855623e2-20270105-314634652-720-70494d6b63106aa8', 'index': 12541, 'line': '395', 'time': 29460, 'step': 60, 'pop': 3897829, 'deadlineReach': 0, 'deadlineBefore': 259180240, 'deadlineAfter': 259180240, 'deadlineDenominator': 350804610, 'schoolsBefore': 1289730652, 'schoolsAfter': 1289753266, 'schoolsDenominator': 467739480, 'registrationsBefore': 61151853594521, 'registrationsAfter': 61152267291231, 'registrationsDenominator': 467739480}
+.venv/bin/python tests/timetable.py
+36 comparisons 36 exact matches
+.venv/bin/python tests/schools.py
+36 comparable, median 0.0 seconds, within 480 36 rides Counter({1: 11, 2: 11, 3: 8, 0: 6}) all-arrival mismatches []
+.venv/bin/python tests/raw_audit.py
+{
+  "schema": 2,
+  "verifiedTraceLegs": 28,
+  "dates": [
+    "20270105",
+    "20270107"
+  ],
+  "frozenCalls": {
+    "stopTimes": 5536778,
+    "trips": 242159,
+    "afterMidnightCalls": 205406
+  },
+  "walkLinkedPlatforms": 7208,
+  "excludedRemotePlatforms": {
+    "20270105": 17,
+    "20270107": 17
+  },
+  "checkedPlatformDepartureTimes": {
+    "20270105": 133935,
+    "20270107": 133935
+  }
+}
+.venv/bin/python tests/representative.py
+542 areas 2805 business cells 371700 registrations in Berlin
+208269 edges 23449 map lines
+origin snap distances [  43.77240635   73.2381326    90.38394774  163.5406898  2013.73011198] OSZ max 86.28422637883659 business excluded 62
+{'schema': 2, 'commonBlocks': 14918, 'commonPopulation': 3894167, 'movedOver100m': 153, 'longestMoves': [['06300524', 273, 3, 34], ['09501736', 247, 11, 47], ['05100317', 241, 83, 76], ['03200207', 236, 72, 5], ['08301037', 233, 29, 45]], 'original': [['256', 27060, 9215, 1598855], ['395', 29460, 6339, 1881747]], 'alternative': [['256', 27060, 9601, 1384583], ['395', 26940, 4015, 1790187]]}
+.venv/bin/python src/evidence.py
+.venv/bin/python src/seal.py
+faa0979cc8e0f652
+/Applications/Xcode.app/Contents/Developer/usr/bin/make verify-public replay
+python3 tests/test_router.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+OK
+python3 tests/test_intervals.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.073s
+
+OK
+python3 tests/check_data.py --public
+Verified ranked alternatives and departure estimates for 92 lines.
+Verified all district rankings and 6,435 city totals.
+Checked all 1110 area/day records including missing values.
+All 15 simulations match the downloadable departures and gains.
+python3 tests/check_v2.py
+20270105 31757 140 lines, all 52 rankings and area sums passed
+20270107 31757 140 lines, all 52 rankings and area sums passed
+faa0979cc8e0f652 63514 distinct candidates, manifest, destinations and paired chronology passed
+mkdir -p data/cache
+c++ -std=c++17 -O3 -pthread src/seconds.cpp -o data/cache/seconds
+python3 src/replay.py
+Interval replay agrees with all 6435 departures in both populations.
+All five runs reproduced for every interactive departure.
+python3 src/replay_v2.py
+20270105 [12, 900, 23400, 0, 0] 31757 matched
+20270105 [12, 600, 23400, 0, 0] 31757 matched
+20270105 [12, 1200, 23400, 0, 0] 31757 matched
+20270105 [10, 900, 23400, 0, 0] 31757 matched
+20270105 [10, 600, 23400, 0, 0] 31757 matched
+20270105 [10, 1200, 23400, 0, 0] 31757 matched
+20270105 [14, 900, 23400, 0, 0] 31757 matched
+20270105 [14, 600, 23400, 0, 0] 31757 matched
+20270105 [14, 1200, 23400, 0, 0] 31757 matched
+20270105 [12, 900, 22500, 0, 0] 31757 matched
+20270105 [12, 900, 23400, 60, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 0] 31757 matched
+20270105 [12, 900, 23400, 300, 150] 31757 matched
+20270107 [12, 900, 23400, 0, 0] 31757 matched
+20270107 [12, 600, 23400, 0, 0] 31757 matched
+20270107 [12, 1200, 23400, 0, 0] 31757 matched
+20270107 [10, 900, 23400, 0, 0] 31757 matched
+20270107 [10, 600, 23400, 0, 0] 31757 matched
+20270107 [10, 1200, 23400, 0, 0] 31757 matched
+20270107 [14, 900, 23400, 0, 0] 31757 matched
+20270107 [14, 600, 23400, 0, 0] 31757 matched
+20270107 [14, 1200, 23400, 0, 0] 31757 matched
+20270107 [12, 900, 22500, 0, 0] 31757 matched
+20270107 [12, 900, 23400, 60, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 0] 31757 matched
+20270107 [12, 900, 23400, 300, 150] 31757 matched
+All v2 output hashes reproduced faa0979cc8e0f652
+     1433.03 real      3543.49 user        31.94 sys
+           800079872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2614015  page reclaims
+               24086  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  33  signals received
+               23573  voluntary context switches
+             2826340  involuntary context switches
+            85071529  instructions retired
+            47186419  cycles elapsed
+             1540456  peak memory footprint

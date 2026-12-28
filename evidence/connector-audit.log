@@ -1,0 +1,13 @@
+Connectors with at least 5 m inside a mapped water polygon: 29
+Included by the base connector-distance criterion: 20
+Nikolassee, Steglitz-Zehlendorf: 393.3 m connector, 341.6 m mapped water overlap, excluded
+Wannsee, Steglitz-Zehlendorf: 537.7 m connector, 260.7 m mapped water overlap, excluded
+Heiligensee, Reinickendorf: 409.6 m connector, 230.8 m mapped water overlap, excluded
+Heiligensee, Reinickendorf: 361.4 m connector, 191.3 m mapped water overlap, excluded
+Eiswerder, Spandau: 101.8 m connector, 74.0 m mapped water overlap, included
+Polygon overlap is a warning. Grade separation, bridges, and physical access were not observed.
+Population in flagged modelled blocks: 828
+reach same winner: True 256 27060 before: [9215, 1598855, 531484] sensitivity: [9215, 1598855, 531484]
+access same winner: True 395 29460 before: [6339, 1881747, 1205611] sensitivity: [6339, 1881747, 1205611]
+equity same winner: True 395 26940 before: [4008, 1803805, 1439925] sensitivity: [4008, 1803805, 1439925]
+efficiency same winner: True 353 24480 before: [1650, 870963, 315053] sensitivity: [1650, 870963, 315053]
